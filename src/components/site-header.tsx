@@ -106,9 +106,6 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <span className="sh-nav-tag">
-              {locale === "ar" ? "جديد" : "NEW"}
-            </span>
           </nav>
 
           <div className="sh-header-actions">

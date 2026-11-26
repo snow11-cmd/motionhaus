@@ -213,20 +213,6 @@ body::before {
   transform: scaleX(1);
 }
 
-.sh-nav-tag {
-  align-self: flex-start;
-  margin-top: 1px;
-  padding: 4px 7px;
-  border-radius: 999px;
-  background: var(--ink-4);
-  color: var(--bone);
-  font-family: var(--font-mono);
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1;
-}
-
 .sh-header-actions {
   display: flex;
   flex: 0 0 auto;
@@ -3921,7 +3907,6 @@ html[lang="ar"] .sh-search-trigger kbd {
 .sh-justadded-label,
 .sh-justadded-meta,
 .sh-justadded-cta,
-.sh-nav-tag,
 .sh-hero-meta,
 .sh-start-badge,
 .sh-hero-scroll,
@@ -4078,7 +4063,6 @@ html[lang="ar"] .sh-browser-foot div > span,
 html[lang="ar"] .sh-justadded-label,
 html[lang="ar"] .sh-justadded-meta,
 html[lang="ar"] .sh-justadded-cta,
-html[lang="ar"] .sh-nav-tag,
 html[lang="ar"] .sh-hero-meta,
 html[lang="ar"] .sh-hero-stat span,
 html[lang="ar"] .sh-start-badge,
@@ -4932,7 +4916,6 @@ html[lang="ar"] .mh-journal-card-title {
   background: var(--red);
 }
 
-.sh-nav-tag,
 .mh-plan-flag {
   border-color: var(--red);
   background: var(--red);

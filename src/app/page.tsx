@@ -187,13 +187,13 @@ const copy = {
         },
         {
           name: "Studio",
-          price: "$900",
+          price: "$800",
           note: "Up to four pages, one system.",
           featured: false,
         },
         {
           name: "Orbit",
-          price: "$1,400",
+          price: "$1,200",
           note: "A single 3D landing page.",
           featured: false,
         },
@@ -414,13 +414,13 @@ const copy = {
         },
         {
           name: "الاستوديو",
-          price: "$900",
+          price: "$800",
           note: "حتى أربع صفحات ونظام واحد.",
           featured: false,
         },
         {
           name: "المدار",
-          price: "$1,400",
+          price: "$1,200",
           note: "صفحة هبوط ثلاثية الأبعاد.",
           featured: false,
         },

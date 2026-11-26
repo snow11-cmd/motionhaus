@@ -26,8 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: locale === "ar" ? "الأسعار" : "Pricing",
     description:
       locale === "ar"
-        ? "خمس نقاط بداية ثابتة لتصميم المواقع من AbdoLabs: الإطلاق $400، الاستوديو $900، المدار $1,400، الحركة $2,880، والتوقيع $5,850. مواقع ثلاثية الأبعاد وحركة ودعم كامل للعربية."
-        : "Five fixed starting points for custom websites by AbdoLabs: Launch $400, Studio $900, Orbit $1,400, Motion $2,880 and Signature $5,850. 3D, motion and bilingual builds.",
+        ? "خمس نقاط بداية ثابتة لتصميم المواقع من AbdoLabs: الإطلاق $400، الاستوديو $800، المدار $1,200، الحركة $2,880، والتوقيع $5,850. مواقع ثلاثية الأبعاد وحركة ودعم كامل للعربية."
+        : "Five fixed starting points for custom websites by AbdoLabs: Launch $400, Studio $800, Orbit $1,200, Motion $2,880 and Signature $5,850. 3D, motion and bilingual builds.",
   };
 }
 
@@ -92,7 +92,7 @@ const copy = {
           {
             name: "Studio",
             label: "02 / Multi-page",
-            price: "$900",
+            price: "$800",
             cadence: "fixed project",
             timeline: "2–3 weeks",
             description:
@@ -123,7 +123,7 @@ const copy = {
           {
             name: "Orbit",
             label: "03 / 3D landing",
-            price: "$1,400",
+            price: "$1,200",
             cadence: "fixed project",
             timeline: "3–4 weeks",
             description:
@@ -285,7 +285,7 @@ const copy = {
           {
             name: "الاستوديو",
             label: "02 / متعدد الصفحات",
-            price: "$900",
+            price: "$800",
             cadence: "مشروع بسعر ثابت",
             timeline: "2–3 أسابيع",
             description:
@@ -316,7 +316,7 @@ const copy = {
           {
             name: "المدار",
             label: "03 / هبوط ثلاثي الأبعاد",
-            price: "$1,400",
+            price: "$1,200",
             cadence: "مشروع بسعر ثابت",
             timeline: "3–4 أسابيع",
             description:
