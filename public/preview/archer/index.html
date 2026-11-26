@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ARCHER — Private Aviation</title>
+<meta name="description" content="Beyond luxury. Private jet charter with an itinerary made to measure — your space, your pace, entirely your own." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#0A0908; --panel:#141210; --gold:#C9A66B; --gold-2:#E3C68F;
+  --cream:#F3EEE4; --cream-2:#EAE1CF;
+  --paper:#F3F0EA; --ink-2:rgba(243,240,234,.62); --ink-3:rgba(243,240,234,.32); --line:rgba(243,240,234,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{font-family:'Inter',ui-sans-serif,system-ui,sans-serif;background:var(--ink);color:var(--paper);
+  overflow-x:clip;-webkit-font-smoothing:antialiased}
+.display{font-family:'Fraunces',ui-serif,serif}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(20px,4.5vw,80px)}
+
+/* ── Nav ─────────────────────────────────────────────────────────────── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;
+  justify-content:space-between;padding:26px clamp(20px,4.5vw,80px);mix-blend-mode:difference}
+.logo{font-family:'Fraunces',serif;font-weight:500;font-size:19px;letter-spacing:0.28em;color:#fff}
+.nav-right{display:flex;align-items:center;gap:28px}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;
+  font-size:12.5px;font-weight:500;letter-spacing:.04em}
+.nav-cta svg{transition:transform .2s ease}
+.nav-cta:hover svg{transform:translate(2px,-2px)}
+.nav-menu{width:22px;height:14px;position:relative;cursor:pointer}
+.nav-menu span{position:absolute;left:0;right:0;height:1px;background:#fff}
+.nav-menu span:first-child{top:0}
+.nav-menu span:last-child{bottom:0}
+
+/* ── Hero ────────────────────────────────────────────────────────────── */
+#hero-runway{position:relative;height:380vh}
+#hero-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--ink)}
+.hero-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+#hero-jet{opacity:1}
+#hero-window{opacity:0}
+#hero-scrim{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(6,5,4,.55) 0%,rgba(6,5,4,.08) 30%,rgba(6,5,4,.14) 58%,rgba(6,5,4,.86) 100%);
+  pointer-events:none;z-index:2}
+#hero-content{position:relative;z-index:5;height:100%;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:0 clamp(20px,4.5vw,80px) clamp(52px,8vh,88px)}
+.hx{opacity:0;transform:translateY(26px);filter:blur(6px);
+  transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter 1s cubic-bezier(.16,1,.3,1)}
+#hero-content.hero-run .hx{opacity:1;transform:none;filter:blur(0)}
+.hero-eyebrow.hx{transition-delay:.05s}
+.hero-h1-word{display:inline-block;transform-origin:50% 100%;opacity:0;
+  transform:translateY(24px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+#hero-content.hero-run .hero-h1-word{opacity:1;transform:none}
+.hero-h1-word:nth-of-type(1){transition-delay:.18s}
+.hero-h1-word:nth-of-type(2){transition-delay:.3s}
+.hero-sub.hx{transition-delay:.5s}
+.hero-bottom.hx{transition-delay:.64s}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;width:fit-content;
+  border:1px solid rgba(201,166,107,.45);background:rgba(201,166,107,.08);backdrop-filter:blur(6px);
+  border-radius:4px;padding:8px 16px;font-size:11px;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold-2)}
+.hero-h1{font-family:'Fraunces',serif;font-weight:500;color:var(--paper);
+  font-size:clamp(46px,8.4vw,124px);line-height:.98;letter-spacing:-0.01em;margin-top:22px}
+.hero-h1 em{font-style:normal;color:var(--gold-2)}
+.hero-sub{max-width:40ch;margin-top:24px;font-size:clamp(14px,1.2vw,16px);line-height:1.7;color:var(--ink-2);font-weight:300}
+.hero-bottom{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#191204;
+  border-radius:2px;padding:16px 30px;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;
+  transition:background-color .25s ease,transform .25s ease}
+.hero-cta:hover{background:var(--gold-2);transform:translateY(-2px)}
+.hero-hint{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+@media (max-width:640px){.hero-hint{display:none}}
+
+/* ── Reveal ──────────────────────────────────────────────────────────── */
+.r{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.r.in{opacity:1;transform:none}
+
+/* ── Section shell ───────────────────────────────────────────────────── */
+.sec{position:relative;padding:clamp(90px,13vh,150px) 0}
+.sec-cream{background:var(--cream);color:#191510}
+.sec-dark{background:var(--ink)}
+.kicker{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.kicker::before{content:'';width:26px;height:1px;background:var(--gold)}
+.sec-cream .kicker{color:#8a6d3a}
+.sec-h{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(30px,4.6vw,56px);
+  line-height:1.06;letter-spacing:-0.01em;max-width:16ch}
+.sec-h em{font-style:normal;color:var(--gold)}
+.sec-cream .sec-h em{color:#9a7a42}
+.sec-lede{margin-top:20px;max-width:54ch;font-size:15.5px;line-height:1.75;color:var(--ink-2);font-weight:300}
+.sec-cream .sec-lede{color:rgba(25,21,16,.64)}
+
+/* ── Aircraft spec plate ─────────────────────────────────────────────── */
+.spec-plate{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(25,21,16,.12)}
+.spec-plate .s{background:var(--cream);padding:26px 22px}
+.spec-plate .s b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:15px;color:#191510}
+.spec-plate .s span{margin-top:8px;display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(25,21,16,.5)}
+@media (max-width:820px){.spec-plate{grid-template-columns:repeat(2,1fr)}}
+
+.aircraft-photo{margin-top:56px;border-radius:2px;overflow:hidden;aspect-ratio:16/8}
+.aircraft-photo img{width:100%;height:100%;object-fit:cover}
+
+/* ── Life on board rows ──────────────────────────────────────────────── */
+.board-rows{margin-top:56px;border-top:1px solid var(--line)}
+.board-row{display:grid;grid-template-columns:80px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.board-row .n{font-family:'Fraunces',serif;font-size:14px;color:var(--gold)}
+.board-row h3{font-family:'Fraunces',serif;font-weight:500;font-size:22px}
+.board-row p{margin-top:8px;font-size:14px;line-height:1.65;color:var(--ink-2);max-width:56ch;font-weight:300}
+@media (max-width:700px){.board-row{grid-template-columns:1fr}}
+
+/* ── Destinations ────────────────────────────────────────────────────── */
+.dest-row{margin-top:52px;display:flex;flex-wrap:wrap;gap:0;border-top:1px solid rgba(25,21,16,.14)}
+.dest-item{flex:1;min-width:140px;padding:20px 22px 20px 0;border-bottom:1px solid rgba(25,21,16,.14);
+  font-family:'Fraunces',serif;font-size:19px;color:#191510}
+.dest-item span{display:block;margin-top:4px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(25,21,16,.42);font-weight:500}
+
+/* ── Perspective ─────────────────────────────────────────────────────── */
+.persp-grid{margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.persp-from .lbl,.persp-to .lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);margin-bottom:14px;display:block}
+.persp-from h3,.persp-to h3{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(30px,5vw,58px);line-height:1}
+.persp-to h3{color:var(--gold-2)}
+@media (max-width:700px){.persp-grid{grid-template-columns:1fr;gap:28px}}
+
+/* ── Testimonial marquee ─────────────────────────────────────────────── */
+.quote-wrap{margin-top:56px;overflow:hidden;position:relative}
+.quote-track{display:flex;gap:28px;width:max-content;animation:qscroll 42s linear infinite}
+.quote-wrap:hover .quote-track{animation-play-state:paused}
+@keyframes qscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.quote-card{flex:0 0 360px;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:28px}
+.quote-card p{font-family:'Fraunces',serif;font-weight:400;font-size:17px;line-height:1.55;color:var(--paper)}
+.quote-card .who{margin-top:18px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.quote-note{margin-top:18px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ── CTA ─────────────────────────────────────────────────────────────── */
+.cta-wrap{text-align:center}
+.cta-h{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(34px,6vw,72px);line-height:1.02;letter-spacing:-0.01em}
+.cta-h em{font-style:normal;color:var(--gold)}
+.cta-btn{display:inline-flex;margin-top:34px;background:var(--gold);color:#191204;border-radius:2px;
+  padding:17px 36px;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;
+  transition:background-color .25s ease,transform .25s ease}
+.cta-btn:hover{background:var(--gold-2);transform:translateY(-2px)}
+
+/* ── Footer ──────────────────────────────────────────────────────────── */
+footer{border-top:1px solid var(--line);padding:48px 0}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;
+  font-size:11.5px;letter-spacing:.04em;color:var(--ink-3)}
+</style>
+<meta name="author" content="AbdoLabs" />
+<meta name="copyright" content="© 2026 AbdoLabs. Original work. All rights reserved." />
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+<meta name="rights" content="Display-only showcase. Source files are not distributed or licensed for reuse." />
+<script src="../abdo-watermark.js" defer></script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo">ARCHER</div>
+  <div class="nav-right">
+    <a class="nav-cta" href="#cta">Enquire <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <div class="nav-menu"><span></span><span></span></div>
+  </div>
+</nav>
+
+<div id="hero-runway">
+  <div id="hero-pin">
+    <img id="hero-jet" class="hero-layer" src="assets/jet.jpg" alt="" />
+    <img id="hero-window" class="hero-layer" src="assets/window.jpg" alt="" />
+    <div id="hero-scrim"></div>
+    <div id="hero-content">
+      <span class="hero-eyebrow hx">Private aviation</span>
+      <h1 class="hero-h1">
+        <span class="hero-h1-word">Beyond</span> <span class="hero-h1-word"><em>luxury.</em></span>
+      </h1>
+      <p class="hero-sub hx">The world is yours. A journey shaped around your life — go where you
+        want, when you want, with space to enjoy every moment in between.</p>
+      <div class="hero-bottom hx">
+        <a class="hero-cta" href="#cta">Plan your flight →</a>
+        <span class="hero-hint">Scroll to explore</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="sec sec-cream" id="aircraft">
+    <div class="wrap">
+      <p class="kicker r">The signature aircraft</p>
+      <h2 class="sec-h r">Your space.<br><em>Your pace.</em></h2>
+      <p class="sec-lede r">Every detail on board is considered — a cabin built for the way you
+        actually want to travel, not the way a schedule forces you to.</p>
+      <div class="spec-plate">
+        <div class="s r"><b>12 guests</b><span>Cabin concept</span></div>
+        <div class="s r"><b>Long range</b><span>Flight class</span></div>
+        <div class="s r"><b>Entirely private</b><span>Your space</span></div>
+        <div class="s r"><b>Made to measure</b><span>Your itinerary</span></div>
+      </div>
+      <div class="aircraft-photo r"><img src="assets/jet.jpg" alt="ARCHER 01 in flight over golden-hour clouds" /></div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" id="board">
+    <div class="wrap">
+      <p class="kicker r">Life on board</p>
+      <h2 class="sec-h r">Every detail,<br><em>entirely yours.</em></h2>
+      <div class="board-rows">
+        <div class="board-row r">
+          <div class="n">01</div>
+          <div><h3>A space of your own</h3><p>Close the door on the everyday. Settle into a private
+            cabin with room to think, connect, or simply enjoy the journey.</p></div>
+        </div>
+        <div class="board-row r">
+          <div class="n">02</div>
+          <div><h3>Entirely on your schedule</h3><p>No terminal, no queue, no waiting on someone
+            else's timetable — departure is set around your day, not the other way round.</p></div>
+        </div>
+        <div class="board-row r">
+          <div class="n">03</div>
+          <div><h3>Considered in every detail</h3><p>From the temperature of the cabin to the glass
+            in your hand, nothing on board is left to chance.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-cream" id="destinations">
+    <div class="wrap">
+      <p class="kicker r">Where you can go</p>
+      <h2 class="sec-h r">Your world.<br><em>Closer.</em></h2>
+      <div class="dest-row">
+        <div class="dest-item r">London<span>Base</span></div>
+        <div class="dest-item r">Dubai<span>6h 40m</span></div>
+        <div class="dest-item r">Geneva<span>1h 35m</span></div>
+        <div class="dest-item r">Singapore<span>12h 50m</span></div>
+        <div class="dest-item r">New York<span>7h 10m</span></div>
+        <div class="dest-item r">Sydney<span>20h 40m</span></div>
+        <div class="dest-item r">Tokyo<span>11h 50m</span></div>
+        <div class="dest-item r">Paris<span>1h 20m</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark">
+    <div class="wrap">
+      <div class="persp-grid">
+        <div class="persp-from r"><span class="lbl">From</span><h3>Here.</h3></div>
+        <div class="persp-to r"><span class="lbl">To</span><h3>Anywhere.</h3></div>
+      </div>
+      <p class="sec-lede r" style="margin-top:32px">Some journeys change your destination. Others
+        change your perspective. Distance becomes an invitation — a new one is always closer than
+        you think.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-dark">
+    <div class="wrap">
+      <p class="kicker r">Guest perspectives</p>
+      <h2 class="sec-h r">The journey,<br><em>in their words.</em></h2>
+    </div>
+    <div class="quote-wrap r">
+      <div class="quote-track" id="qtrack">
+        <div class="quote-card"><p>"A morning meeting in London, dinner in Geneva. For once, the journey fitted around the day I wanted to have."</p><div class="who">Charlotte Hayes — London · Geneva</div></div>
+        <div class="quote-card"><p>"The quiet made the difference. A proper conversation with my team, and the feeling of arriving one step ahead."</p><div class="who">Marcus Bennett — New York · London</div></div>
+        <div class="quote-card"><p>"Nothing felt hurried. From settling into the cabin to the last few minutes above Tokyo, the rhythm was completely different."</p><div class="who">Isabelle Chen — Singapore · Tokyo</div></div>
+        <div class="quote-card"><p>"Our plans changed. Our flight changed with them. That flexibility is worth far more than convenience."</p><div class="who">Alexander Farah — Dubai · Paris</div></div>
+        <div class="quote-card"><p>"I closed my laptop, watched the clouds, and actually switched off. It was the first part of the trip I wanted to last longer."</p><div class="who">Rohan Mehta — London · Dubai</div></div>
+      </div>
+    </div>
+    <div class="wrap"><p class="quote-note">Sample guest stories</p></div>
+  </section>
+
+  <section class="sec cta-wrap" id="cta">
+    <div class="wrap">
+      <p class="kicker r" style="justify-content:center">Where will you go next?</p>
+      <h2 class="cta-h r">Make it <em>extraordinary.</em></h2>
+      <a class="cta-btn r" href="#">Plan your flight →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>ARCHER — Private Aviation</span>
+    <span>hello@archer.aero</span>
+    <span>© 2026 Archer</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var heroContent = document.getElementById('hero-content');
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ heroContent.classList.add('hero-run'); });
+  });
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: .1 });
+  document.querySelectorAll('.r').forEach(function(el,i){
+    el.style.transitionDelay = (Math.min(i%4,3)*70) + 'ms';
+    io.observe(el);
+  });
+
+  // duplicate quote track for seamless marquee
+  var track = document.getElementById('qtrack');
+  track.innerHTML += track.innerHTML;
+
+  var jetImg = document.getElementById('hero-jet');
+  var winImg = document.getElementById('hero-window');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function scrollProgress(){
+    var runway = document.getElementById('hero-runway');
+    var max = runway.offsetHeight - window.innerHeight;
+    if (max <= 0) return 0;
+    return Math.min(1, Math.max(0, window.scrollY / max));
+  }
+
+  var smooth = 0, lastInteraction = -Infinity, idleStart = performance.now();
+  var IDLE_MS = 1100, AMBIENT_PERIOD_MS = 7000;
+
+  function render(p){
+    // jet: scales up slightly and fades out over the first 55%
+    var jetT = Math.min(1, p / 0.55);
+    var jetScale = 1 + jetT * 0.1;
+    var jetOpacity = Math.max(0, 1 - jetT);
+    jetImg.style.transform = 'scale(' + jetScale.toFixed(4) + ')';
+    jetImg.style.opacity = jetOpacity.toFixed(3);
+
+    // window: starts zoomed in slightly, settles to 1, fades in starting at 25%
+    var winT = Math.max(0, Math.min(1, (p - 0.25) / 0.65));
+    var winScale = 1.18 - winT * 0.18;
+    var winOpacity = winT;
+    winImg.style.transform = 'scale(' + winScale.toFixed(4) + ')';
+    winImg.style.opacity = winOpacity.toFixed(3);
+  }
+
+  if (!reduced){
+    (function tick(now){
+      requestAnimationFrame(tick);
+      now = now || performance.now();
+      var scrollPos = scrollProgress();
+      var idle = (now - lastInteraction) > IDLE_MS;
+      var target;
+      if (idle && scrollPos < 0.02){
+        var phase = ((now - idleStart) % AMBIENT_PERIOD_MS) / AMBIENT_PERIOD_MS;
+        target = phase < 0.5 ? phase * 2 : 2 - phase * 2;
+        target *= 0.4;
+      } else {
+        target = scrollPos;
+      }
+      smooth += (target - smooth) * 0.13;
+      if (Math.abs(target - smooth) < 0.0006) smooth = target;
+      render(smooth);
+    })();
+  } else {
+    render(0);
+  }
+
+  var nav = document.getElementById('nav');
+  function syncNav(){ nav.style.mixBlendMode = window.scrollY > window.innerHeight * 0.85 ? 'normal' : 'difference'; }
+  window.addEventListener('scroll', syncNav, { passive: true });
+
+  // The library card records this tour, and the two want opposite pacing. On the
+  // page a 24s hero is deliberate — long enough to read the whole hero before
+  // the page moves on. Recorded onto a 31s looping card it is 79% of the loop
+  // with barely any movement, which reads as a frozen thumbnail. `?preview=1`
+  // (used only by the capture script) takes the brisk pacing; visitors get the
+  // slow one.
+  var PREVIEW_TOUR = /[?&]preview=1/.test(location.search);
+  var AUTO_SCROLL_IDLE_MS = 1600,
+      // 10000 is not a taste call: the sequence is 96 frames extracted at
+      // 9.6fps, so a 10s hero leg draws each frame exactly once, at the speed
+      // it was shot. 24000 gives 4 frames/sec, which is the stepping and the
+      // frozen-card report; 9000 gives 10.7, which runs ahead of the source and
+      // drops frames. Either way the clip stops playing as the clip.
+      HERO_MS = PREVIEW_TOUR ? 10000 : 24000,
+      CONTENT_MS = PREVIEW_TOUR ? 1800 : 1500,
+      UP_MS = PREVIEW_TOUR ? 2500 : 3000,
+      AUTO_SCROLL_PAUSE_MS = PREVIEW_TOUR ? 600 : 1000;
+  var autoScrollCancelled = false;
+  function markInteraction(){ lastInteraction = performance.now(); }
+  function cancelAutoScroll(){
+    if (autoScrollCancelled) return;
+    autoScrollCancelled = true;
+    document.documentElement.style.scrollBehavior = '';
+  }
+  window.addEventListener('wheel', function(){ markInteraction(); cancelAutoScroll(); }, { passive:true });
+  window.addEventListener('touchstart', function(){ markInteraction(); cancelAutoScroll(); }, { passive:true });
+  window.addEventListener('keydown', function(e){
+    if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(e.key) !== -1) { markInteraction(); cancelAutoScroll(); }
+  });
+  function autoScrollTour(){
+    if (autoScrollCancelled || reduced) return;
+    var heroRunwayEl = document.getElementById('hero-runway');
+    var heroEnd = heroRunwayEl ? Math.max(0, heroRunwayEl.offsetHeight - window.innerHeight) : 0;
+    var bottom = document.body.scrollHeight - window.innerHeight;
+    if (bottom <= 0) return;
+    heroEnd = Math.min(heroEnd, bottom);
+    document.documentElement.style.scrollBehavior = 'auto';
+    function leg(from, target, ms, thenFn){
+      var start = performance.now();
+      function step(now){
+        if (autoScrollCancelled) return;
+        var p = Math.min(1, (now - start) / ms);
+        var e = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+        window.scrollTo({ top: from + (target - from) * e, left: 0, behavior: 'auto' });
+        if (p < 1) requestAnimationFrame(step);
+        else thenFn();
+      }
+      requestAnimationFrame(step);
+    }
+    function goDown(){
+      leg(0, heroEnd, HERO_MS, function(){
+        leg(heroEnd, bottom, CONTENT_MS, function(){
+          setTimeout(function(){ if (!autoScrollCancelled) goUp(); }, AUTO_SCROLL_PAUSE_MS);
+        });
+      });
+    }
+    function goUp(){
+      leg(bottom, 0, UP_MS, function(){
+        setTimeout(function(){ if (!autoScrollCancelled) goDown(); }, AUTO_SCROLL_PAUSE_MS);
+      });
+    }
+    goDown();
+  }
+  (function waitToStartTour(){
+    if (autoScrollCancelled) return;
+    if (performance.now() - lastInteraction > AUTO_SCROLL_IDLE_MS) { autoScrollTour(); return; }
+    requestAnimationFrame(waitToStartTour);
+  })();
+})();
+</script>
+</body>
+</html>

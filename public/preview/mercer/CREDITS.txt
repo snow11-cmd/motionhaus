@@ -1,0 +1,40 @@
+ABDOLABS / Mercer
+A homeware shop template.
+
+DESIGN BASE
+Shop Homepage by Start Bootstrap
+https://startbootstrap.com/template/shop-homepage
+Licensed under the MIT License.
+Copyright (c) 2013-2023 Start Bootstrap LLC.
+
+The full MIT permission notice is retained in LICENSE.txt and in the header of
+assets/css/styles.css. Keep both notices in any copy or substantial portion of
+the software.
+
+INCLUDED SOFTWARE
+Bootstrap v5.2.3
+Copyright 2011-2022 The Bootstrap Authors
+Copyright 2011-2022 Twitter, Inc.
+Licensed under the MIT License.
+https://github.com/twbs/bootstrap/blob/main/LICENSE
+
+ADAPTATION
+Adapted by AbdoLabs, 2026.
+Changes: new brand, copy and information architecture; original SVG artwork;
+new color palette and typography; layout and responsive adjustments; removed
+the original demo images and Bootstrap Icons; self-hosted fonts.
+
+FONTS
+Fraunces, DM Sans - SIL Open Font License 1.1
+https://openfontlicense.org
+
+ARTWORK
+All SVG artwork in images/ was created for AbdoLabs. (c) 2026 AbdoLabs.
+You may use it as part of this template. Do not imply endorsement.
+
+ATTRIBUTION
+Keep the Start Bootstrap copyright and MIT notice in this file and in the CSS
+header when you redistribute the template. Do not imply that Start Bootstrap
+or AbdoLabs endorses your project.
+
+This template is provided as-is, without warranty of any kind.

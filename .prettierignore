@@ -1,0 +1,20 @@
+# Generated output
+.next/
+out/
+build/
+coverage/
+
+# Dependencies and lockfiles
+node_modules/
+package-lock.json
+
+# Next.js generated files
+next-env.d.ts
+AGENTS.md
+
+# Vendored preview builds: third-party, minified or already built assets.
+# Reformatting these could change their runtime behaviour.
+public/preview/
+public/covers/
+public/downloads/
+screenshots/

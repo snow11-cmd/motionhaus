@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#0a0a0a"/>
+  <g stroke="#f1ede4" stroke-opacity=".08">
+    <path d="M0 150h1440M0 300h1440M0 450h1440M0 600h1440M0 750h1440"/>
+    <path d="M180 0v900M360 0v900M540 0v900M720 0v900M900 0v900M1080 0v900M1260 0v900"/>
+  </g>
+  <circle cx="1120" cy="300" r="220" fill="none" stroke="#ff5a2a" stroke-opacity=".65"/>
+  <circle cx="1120" cy="300" r="170" fill="#ff5a2a" fill-opacity=".08"/>
+  <circle cx="1120" cy="300" r="4" fill="#ff5a2a"/>
+  <text x="90" y="710" fill="#f1ede4" font-family="Georgia, 'Times New Roman', serif" font-size="210" letter-spacing="-8">NOCTURNE</text>
+  <text x="96" y="780" fill="#b7b1a7" font-family="Arial, sans-serif" font-size="18" letter-spacing="6">AGENCY / AFTER HOURS</text>
+  <text x="96" y="120" fill="#f1ede4" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">STUDIO CONCEPT — 2026</text>
+  <path d="M90 830h1260" stroke="#f1ede4" stroke-opacity=".18"/>
+</svg>

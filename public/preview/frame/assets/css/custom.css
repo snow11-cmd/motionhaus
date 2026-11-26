@@ -1,0 +1,198 @@
+/* Frame — AbdoLabs adaptation. Original theme layer. */
+
+:root {
+	--black: #0d0c0a;
+	--black-2: #14120f;
+	--bone: #f0ece3;
+	--muted: #a49c8f;
+	--gold: #e0b15f;
+	--line: rgba(240, 236, 227, 0.14);
+}
+
+html,
+body {
+	background: var(--black);
+	color: var(--bone);
+}
+
+body,
+input,
+select,
+textarea {
+	font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+	font-weight: 500;
+	letter-spacing: -0.03em;
+}
+
+p {
+	color: var(--muted);
+}
+
+a {
+	color: var(--bone);
+}
+
+a:hover {
+	color: var(--gold);
+}
+
+#main {
+	background: var(--black);
+	border-left: 1px solid var(--line);
+	text-align: left;
+}
+
+#main .toggle {
+	background-image: url("images/close-small-alt.svg");
+}
+
+#header {
+	padding: 3.25em 2.25em 1.75em 2.25em;
+	border-bottom: 1px solid var(--line);
+}
+
+#header h1 {
+	margin: 0.1em 0 0.35em;
+	color: var(--bone);
+	font-size: 4.2em;
+	font-weight: 500;
+	line-height: 0.85;
+	letter-spacing: -0.055em;
+}
+
+#header p {
+	max-width: 17rem;
+	margin-bottom: 1.5rem;
+	color: var(--muted);
+	font-size: 0.8rem;
+	line-height: 1.7;
+}
+
+.mh-kicker {
+	display: inline-block;
+	color: var(--gold);
+	font-family: "Manrope", sans-serif;
+	font-size: 0.55rem;
+	font-weight: 700;
+	letter-spacing: 0.22em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.mh-social {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mh-social li {
+	margin: 0;
+	padding: 0;
+}
+
+.mh-social a {
+	color: var(--bone);
+	font-size: 0.6rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	border: 0;
+}
+
+.mh-social a:hover {
+	color: var(--gold);
+}
+
+#thumbnails {
+	padding: 0;
+}
+
+#thumbnails article {
+	background: var(--black-2);
+}
+
+#thumbnails article .thumbnail img {
+	filter: saturate(0.92);
+	transition: filter 0.3s ease, transform 0.5s ease;
+}
+
+#thumbnails article .thumbnail:hover img {
+	filter: saturate(1.05);
+	transform: scale(1.015);
+}
+
+#thumbnails article .thumbnail:before {
+	box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+#footer {
+	padding: 1.75em 2.25em 2em;
+	border-top: 1px solid var(--line);
+}
+
+.mh-credit {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.6rem;
+	line-height: 1.8;
+}
+
+.mh-credit a {
+	color: var(--muted);
+	border-bottom: 1px solid var(--line);
+}
+
+.mh-credit a:hover {
+	color: var(--gold);
+	border-bottom-color: transparent;
+}
+
+#viewer .slide .caption h2,
+#viewer .slide .caption h3 {
+	font-family: "Cormorant Garamond", Georgia, serif;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+}
+
+#viewer .slide .caption p {
+	color: rgba(240, 236, 227, 0.65);
+}
+
+@media screen and (max-width: 980px) {
+	#main {
+		background: rgba(13, 12, 10, 0.96);
+	}
+}
+
+@media screen and (max-width: 480px) {
+	#main {
+		background: var(--black);
+		text-align: left;
+	}
+
+	#header {
+		padding: 2.5em 1.5em 1.5em;
+	}
+
+	#header h1 {
+		font-size: 3.6em;
+	}
+
+	#footer {
+		padding: 1.5em;
+	}
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#1d3cff"/>
+  <g stroke="#f1ede4" stroke-opacity=".18">
+    <path d="M0 180h1440M0 360h1440M0 540h1440M0 720h1440"/>
+    <path d="M180 0v900M360 0v900M540 0v900M720 0v900M900 0v900M1080 0v900M1260 0v900"/>
+  </g>
+  <path d="M960 180l180 180-180 180-180-180z" fill="#f1ede4" fill-opacity=".08" stroke="#f1ede4" stroke-opacity=".6"/>
+  <path d="M960 180v360M780 360h360" stroke="#f1ede4" stroke-opacity=".35"/>
+  <text x="90" y="600" fill="#f1ede4" font-family="Arial, Helvetica, sans-serif" font-size="280" font-weight="700" letter-spacing="-14">KITE</text>
+  <text x="96" y="675" fill="#f1ede4" fill-opacity=".7" font-family="Arial, sans-serif" font-size="18" letter-spacing="6">SAAS / ONE CLEAR SCROLL</text>
+  <text x="96" y="120" fill="#f1ede4" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">STUDIO CONCEPT — 2026</text>
+  <circle cx="1300" cy="120" r="12" fill="#ff5a2a"/>
+  <path d="M90 830h1260" stroke="#f1ede4" stroke-opacity=".25"/>
+</svg>

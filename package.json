@@ -1,17 +1,26 @@
 {
-  "name": "motionhaus",
+  "name": "abdolabs",
   "version": "0.1.0",
   "private": true,
+  "author": "Abdo Osmani (AbdoLabs)",
+  "copyright": "Copyright © 2026 Abdo Osmani (AbdoLabs). All rights reserved.",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "copyright": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/add-copyright.ps1"
   },
   "dependencies": {
-    "next": "16.4.3",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.118.0",
+    "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "stripe": "^23.0.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
@@ -20,6 +29,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
+    "prettier": "^3.9.10",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

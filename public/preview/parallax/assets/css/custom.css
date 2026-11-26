@@ -1,0 +1,377 @@
+/* Parallax — AbdoLabs adaptation. Original theme layer. */
+
+:root {
+	--void: #061923;
+	--deep: #0a2836;
+	--panel: #0c3140;
+	--bone: #e8f2ed;
+	--muted: #9bb5b0;
+	--orange: #ff6b35;
+	--mint: #7fe0d0;
+	--line: rgba(232, 242, 237, 0.16);
+}
+
+html,
+body {
+	background: var(--void);
+	color: var(--bone);
+}
+
+body,
+input,
+select,
+textarea {
+	font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+	font-weight: 500;
+	letter-spacing: -0.045em;
+}
+
+h1 {
+	font-size: clamp(5rem, 14vw, 11rem);
+	line-height: 0.82;
+}
+
+h2 {
+	font-size: clamp(2.1rem, 4vw, 3.4rem);
+	line-height: 1.02;
+}
+
+p {
+	color: var(--muted);
+}
+
+a {
+	color: var(--bone);
+}
+
+a:hover {
+	color: var(--orange);
+}
+
+#sidebar {
+	background: var(--void);
+	border-right: 1px solid var(--line);
+}
+
+#sidebar nav a {
+	color: rgba(232, 242, 237, 0.36);
+	font-size: 0.58em;
+	letter-spacing: 0.24em;
+}
+
+#sidebar nav a:before {
+	background: var(--deep);
+}
+
+#sidebar nav a:after {
+	background-image: linear-gradient(to right, var(--mint), var(--orange));
+}
+
+#sidebar nav a:hover {
+	color: var(--bone);
+}
+
+#sidebar nav a.active {
+	color: var(--orange);
+}
+
+#intro {
+	background-image: url("../../images/intro.svg");
+	background-position: center center;
+	background-size: cover;
+}
+
+#intro:before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		90deg,
+		rgba(6, 25, 35, 0.94) 0%,
+		rgba(6, 25, 35, 0.72) 38%,
+		rgba(6, 25, 35, 0.18) 100%
+	);
+	pointer-events: none;
+}
+
+#intro > .inner {
+	position: relative;
+	z-index: 1;
+	padding-top: 6em;
+	padding-bottom: 6em;
+}
+
+#intro h1 {
+	margin-bottom: 1.2rem;
+}
+
+#intro p {
+	max-width: 32rem;
+	color: var(--bone);
+	font-size: clamp(1rem, 1.6vw, 1.35rem);
+	line-height: 1.55;
+}
+
+.mh-kicker {
+	display: inline-block;
+	margin-bottom: 1.1rem;
+	color: var(--mint);
+	font-family: "Manrope", sans-serif;
+	font-size: 0.6rem;
+	font-weight: 700;
+	letter-spacing: 0.22em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.mh-intro-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem 1.6rem;
+	margin-top: 2.4rem;
+	padding-top: 1.1rem;
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 0.6rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.wrapper.style1 {
+	background-color: var(--deep);
+}
+
+.wrapper.style2 {
+	background-color: var(--deep);
+}
+
+.wrapper.style3 {
+	background-color: #071e2a;
+}
+
+.wrapper.style1-alt {
+	background-color: var(--void);
+}
+
+.spotlights > section > .content {
+	background: var(--deep);
+}
+
+.spotlights > section:nth-child(2) {
+	background-color: rgba(255, 255, 255, 0.015);
+}
+
+.spotlights > section:nth-child(3) {
+	background-color: rgba(0, 0, 0, 0.12);
+}
+
+.spotlights > section > .image:before {
+	background: rgba(6, 25, 35, 0.9);
+}
+
+.spotlights > section > .image img {
+	filter: saturate(0.95);
+}
+
+.spotlights .content h2 {
+	margin-bottom: 1rem;
+}
+
+.spotlights .content p {
+	max-width: 30rem;
+}
+
+.features section .mh-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.5rem;
+	height: 3.5rem;
+	margin-bottom: 1.15rem;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	color: var(--mint);
+	background: rgba(127, 224, 208, 0.04);
+}
+
+.features section .mh-icon svg {
+	width: 1.55rem;
+	height: 1.55rem;
+}
+
+.features section h3 {
+	margin-bottom: 0.65rem;
+	font-size: 1.1rem;
+}
+
+.features section p {
+	font-size: 0.84rem;
+	line-height: 1.65;
+}
+
+.wrapper.style3 h2 {
+	color: var(--bone);
+}
+
+.wrapper.style3 > .inner > p {
+	max-width: 42rem;
+}
+
+ul.contact h3 {
+	color: var(--mint);
+	font-family: "Manrope", sans-serif;
+	font-size: 0.6rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+}
+
+ul.contact a,
+ul.contact span {
+	color: var(--muted);
+	font-size: 0.86rem;
+}
+
+ul.contact a:hover {
+	color: var(--orange);
+}
+
+.mh-social {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mh-social li {
+	margin: 0;
+}
+
+.mh-social a {
+	color: var(--bone);
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	border: 0;
+}
+
+.mh-social a:hover {
+	color: var(--orange);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+	background: rgba(232, 242, 237, 0.045);
+	border: 1px solid var(--line);
+	color: var(--bone);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+	border-color: var(--mint);
+	box-shadow: 0 0 0 3px rgba(127, 224, 208, 0.12);
+}
+
+label {
+	color: var(--muted);
+	font-size: 0.6rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+input[type="submit"],
+.button {
+	background: transparent;
+	box-shadow: inset 0 0 0 1px var(--line);
+	color: var(--bone) !important;
+}
+
+input[type="submit"]:after,
+.button:after {
+	background-image: linear-gradient(to right, var(--mint), var(--orange));
+}
+
+input[type="submit"]:hover,
+.button:hover {
+	background: var(--orange);
+	box-shadow: none;
+	color: var(--void) !important;
+}
+
+input[type="submit"].primary,
+.button.primary {
+	background: var(--orange);
+	box-shadow: none;
+	color: var(--void) !important;
+}
+
+input[type="submit"].primary:hover,
+.button.primary:hover {
+	background: var(--mint);
+}
+
+#footer {
+	background: var(--void);
+	border-top: 1px solid var(--line);
+}
+
+.mh-credit {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.62rem;
+	line-height: 1.8;
+}
+
+.mh-credit a {
+	color: var(--muted);
+	border-bottom: 1px solid var(--line);
+}
+
+.mh-credit a:hover {
+	color: var(--orange);
+	border-bottom-color: transparent;
+}
+
+@media screen and (max-width: 1280px) {
+	#sidebar {
+		background: rgba(6, 25, 35, 0.96);
+		border-right: 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	#intro > .inner {
+		padding-top: 4em;
+		padding-bottom: 4em;
+	}
+}
+
+@media screen and (max-width: 736px) {
+	#intro > .inner {
+		padding: 3em 1.5em 2em;
+	}
+
+	h1 {
+		font-size: clamp(4rem, 20vw, 7rem);
+	}
+
+	.mh-intro-meta {
+		margin-top: 1.5rem;
+	}
+}

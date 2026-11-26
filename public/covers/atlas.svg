@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <rect width="1440" height="900" fill="#08251d"/>
+  <g stroke="#c8ff4d" stroke-opacity=".12">
+    <path d="M0 180h1440M0 360h1440M0 540h1440M0 720h1440"/>
+    <path d="M180 0v900M360 0v900M540 0v900M720 0v900M900 0v900M1080 0v900M1260 0v900"/>
+  </g>
+  <path d="M90 700L260 560l150 40 150-210 170 90 160-170 170 70 160-140 130 40" fill="none" stroke="#c8ff4d" stroke-width="4"/>
+  <path d="M90 700L260 560l150 40 150-210 170 90 160-170 170 70 160-140 130 40v390H90z" fill="#c8ff4d" fill-opacity=".07"/>
+  <text x="90" y="390" fill="#f1ede4" font-family="Arial, Helvetica, sans-serif" font-size="220" font-weight="700" letter-spacing="-10">ATLAS</text>
+  <text x="96" y="455" fill="#c8ff4d" font-family="Arial, sans-serif" font-size="17" letter-spacing="6">FINTECH / SIGNAL OVER NOISE</text>
+  <text x="96" y="120" fill="#f1ede4" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">STUDIO CONCEPT — 2026</text>
+  <path d="M90 830h1260" stroke="#f1ede4" stroke-opacity=".25"/>
+  <text x="96" y="865" fill="#8ea59a" font-family="Arial, sans-serif" font-size="14" letter-spacing="3">MARKET / 09:41 UTC</text>
+</svg>

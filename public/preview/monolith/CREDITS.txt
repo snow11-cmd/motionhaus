@@ -1,0 +1,31 @@
+ABDOLABS / Monolith
+An architecture portfolio template.
+
+DESIGN BASE
+Dimension by HTML5 UP
+https://html5up.net/dimension
+Licensed under Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+Original copyright (c) HTML5 UP / @ajlkn.
+
+ADAPTATION
+Adapted by AbdoLabs, 2026.
+Changes: new brand, copy and information architecture; original SVG artwork;
+new color palette and typography; layout and responsive adjustments; removed
+Font Awesome and the original demo images; self-hosted fonts.
+
+FONTS
+Syne, Manrope - SIL Open Font License 1.1
+https://openfontlicense.org
+
+ARTWORK
+All SVG artwork in images/ was created for AbdoLabs. (c) 2026 AbdoLabs.
+You may use it as part of this template. Do not imply endorsement.
+
+ATTRIBUTION
+When you publish a site based on this template, keep a visible credit to
+"Dimension by HTML5 UP" and "Adapted by AbdoLabs" in the footer or a credits
+page, and retain this file. CC BY 3.0 does not allow you to imply that the
+original author or AbdoLabs endorses your project.
+
+This template is provided as-is, without warranty of any kind.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <defs>
+    <radialGradient id="bg" cx=".65" cy=".45" r=".75">
+      <stop offset="0" stop-color="#412b65"/>
+      <stop offset=".45" stop-color="#191428"/>
+      <stop offset="1" stop-color="#08080b"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".42" cy=".36" r=".62">
+      <stop offset="0" stop-color="#ffd6a3"/>
+      <stop offset=".3" stop-color="#ff7a45"/>
+      <stop offset=".7" stop-color="#7b4bff"/>
+      <stop offset="1" stop-color="#1a1030"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <circle cx="1050" cy="420" r="280" fill="url(#halo)"/>
+  <circle cx="1050" cy="420" r="360" fill="none" stroke="#ffd6a3" stroke-opacity=".25"/>
+  <circle cx="1050" cy="420" r="430" fill="none" stroke="#ffd6a3" stroke-opacity=".1" stroke-dasharray="2 14"/>
+  <text x="90" y="620" fill="#f1ede4" font-family="Georgia, 'Times New Roman', serif" font-size="230" letter-spacing="-8">HALO</text>
+  <text x="96" y="690" fill="#d5c7e8" font-family="Arial, sans-serif" font-size="17" letter-spacing="6">3D / AN OBJECT YOU CAN ALMOST TOUCH</text>
+  <text x="96" y="120" fill="#f1ede4" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">STUDIO CONCEPT — 2026</text>
+  <path d="M90 830h1260" stroke="#f1ede4" stroke-opacity=".22"/>
+</svg>
