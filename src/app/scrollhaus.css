@@ -4732,6 +4732,7 @@ html.sh-motion-paused .mh-loader-tile {
   --red: #d11f30;
   --red-deep: #a91524;
   --red-soft: rgba(209, 31, 48, 0.18);
+  --red-text: #ff8a94;
   --line: rgba(184, 196, 214, 0.16);
   --line-strong: rgba(184, 196, 214, 0.3);
   --ink-line: rgba(38, 54, 77, 0.6);
