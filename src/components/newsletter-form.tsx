@@ -11,19 +11,41 @@ import { getUi } from "@/lib/i18n";
 import { ArrowRight, CheckIcon } from "./icons";
 import { useLocale } from "./locale-provider";
 
+type Status = "idle" | "sending" | "success" | "error";
+
 export function NewsletterForm() {
   const locale = useLocale();
   const copy = getUi(locale);
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [company, setCompany] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!email.trim()) return;
-    setSubmitted(true);
+    const value = email.trim();
+    if (!value || status === "sending") return;
+
+    setStatus("sending");
+
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: value, locale, company }),
+      });
+
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
+
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   };
 
-  if (submitted) {
+  if (status === "success") {
     return (
       <div className="mh-newsletter-success" role="status">
         <CheckIcon />
@@ -33,22 +55,47 @@ export function NewsletterForm() {
   }
 
   return (
-    <form className="mh-newsletter" onSubmit={onSubmit}>
-      <label htmlFor="newsletter-email" className="sr-only">
-        {copy.newsletter.label}
-      </label>
-      <input
-        id="newsletter-email"
-        type="email"
-        required
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
-        placeholder={copy.newsletter.placeholder}
-        autoComplete="email"
-      />
-      <button type="submit" aria-label={copy.newsletter.subscribe}>
-        <ArrowRight />
-      </button>
-    </form>
+    <>
+      <form className="mh-newsletter" onSubmit={onSubmit} noValidate>
+        <label htmlFor="newsletter-email" className="sr-only">
+          {copy.newsletter.label}
+        </label>
+        <input
+          id="newsletter-email"
+          type="email"
+          required
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+            if (status === "error") setStatus("idle");
+          }}
+          placeholder={copy.newsletter.placeholder}
+          autoComplete="email"
+          disabled={status === "sending"}
+        />
+        <input
+          className="mh-newsletter-honeypot"
+          type="text"
+          name="company"
+          value={company}
+          onChange={(event) => setCompany(event.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
+        <button
+          type="submit"
+          aria-label={copy.newsletter.subscribe}
+          disabled={status === "sending"}
+        >
+          <ArrowRight />
+        </button>
+      </form>
+      {status === "error" ? (
+        <p className="mh-newsletter-error" role="alert">
+          {copy.newsletter.error}
+        </p>
+      ) : null}
+    </>
   );
 }

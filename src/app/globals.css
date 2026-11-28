@@ -990,6 +990,32 @@ html[dir="rtl"] .mh-plan-head {
   color: var(--sage);
 }
 
+.mh-newsletter input:disabled,
+.mh-newsletter button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.mh-newsletter .mh-newsletter-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mh-newsletter-error {
+  max-width: 360px;
+  margin-top: 8px;
+  color: var(--red);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .mh-footer-columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

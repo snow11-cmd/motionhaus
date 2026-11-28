@@ -3878,8 +3878,29 @@ html[lang="ar"] .sh-search-trigger kbd {
 }
 
 @media (max-width: 380px) {
-  .sh-header .mh-lang-toggle {
-    display: none;
+  .sh-header .mh-lang-toggle,
+  .sh-search-trigger,
+  .sh-menu-trigger {
+    width: 38px;
+    height: 38px;
+  }
+
+  .sh-header-actions {
+    gap: 6px;
+  }
+
+  .sh-brand {
+    gap: 7px;
+  }
+
+  .sh-brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+  }
+
+  .sh-brand-word {
+    font-size: 17px;
   }
 
   .sh-hero-title {

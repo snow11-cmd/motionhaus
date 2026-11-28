@@ -110,6 +110,26 @@ create policy "Users can read their own subscription"
 -- writes subscription state.
 
 -- ---------------------------------------------------------------------------
+-- Newsletter subscribers
+-- ---------------------------------------------------------------------------
+
+create table if not exists public.newsletter_subscribers (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique check (char_length(email) between 3 and 254),
+  locale text not null default 'en' check (locale in ('en', 'ar')),
+  source text not null default 'footer',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists newsletter_subscribers_created_idx
+  on public.newsletter_subscribers (created_at desc);
+
+alter table public.newsletter_subscribers enable row level security;
+
+-- No public policies: the /api/newsletter route writes with the service-role
+-- key. Read the list from the Supabase dashboard or with the service role.
+
+-- ---------------------------------------------------------------------------
 -- Existing users
 -- ---------------------------------------------------------------------------
 

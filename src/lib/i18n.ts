@@ -72,6 +72,7 @@ const en = {
     placeholder: "Email address",
     subscribe: "Subscribe",
     success: "You’re on the list. One dispatch a month, no noise.",
+    error: "Couldn’t subscribe just now. Please try again.",
   },
   search: {
     title: "Search selected work",
@@ -186,6 +187,7 @@ export type UiCopy = {
     placeholder: string;
     subscribe: string;
     success: string;
+    error: string;
   };
   search: {
     title: string;
@@ -291,6 +293,7 @@ const ar: UiCopy = {
     placeholder: "البريد الإلكتروني",
     subscribe: "اشترك",
     success: "أنت على القائمة. رسالة واحدة شهريًا، بلا ضجيج.",
+    error: "تعذّر الاشتراك الآن. حاول مرة أخرى.",
   },
   search: {
     title: "ابحث في الأعمال المختارة",
