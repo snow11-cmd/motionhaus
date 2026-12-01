@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local design review artifacts
 /.review/
+
+# supabase CLI temp files
+supabase/.temp/
