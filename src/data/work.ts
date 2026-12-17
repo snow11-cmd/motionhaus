@@ -10,6 +10,8 @@ import type { Locale } from "@/lib/i18n";
 export interface WorkProject {
   slug: string;
   href: string;
+  demoHref: string;
+  previewUrl: string;
   image: string;
   imagePosition?: string;
   year: string;
@@ -19,12 +21,19 @@ export interface WorkProject {
   tags: Record<Locale, string[]>;
   cta: Record<Locale, string>;
   services: Record<Locale, string>;
+  sector: Record<Locale, string>;
+  stack: Record<Locale, string>;
+  deliverable: Record<Locale, string>;
+  accent: string;
+  stage: string;
 }
 
 export const workProjects: WorkProject[] = [
   {
     slug: "nahla-coffee",
     href: "/work/nahla-coffee",
+    demoHref: "/demo/nahla-coffee",
+    previewUrl: "nahlacoffee.example",
     image: "/work/nahla/hero.jpg",
     year: "2026",
     name: { en: "Nahla Coffee", ar: "نهلة كوفي" },
@@ -40,15 +49,71 @@ export const workProjects: WorkProject[] = [
       en: ["Bilingual EN / AR", "Menu", "Visit info", "Mobile-first"],
       ar: ["عربي / إنجليزي", "منيو", "معلومات الزيارة", "مصمم للجوال"],
     },
-    cta: { en: "Open the café demo", ar: "افتح نموذج المقهى" },
+    cta: { en: "Preview the café demo", ar: "عاين نموذج المقهى" },
     services: {
       en: "Art direction, copy structure, design, front-end build",
       ar: "إدارة فنية، ترتيب المحتوى، تصميم، تطوير واجهة",
     },
+    sector: {
+      en: "Hospitality / Café · Al Wasl, Dubai",
+      ar: "ضيافة / مقهى · شارع الوصل، دبي",
+    },
+    stack: {
+      en: "Next.js, TypeScript, hand-written CSS, next/image",
+      ar: "Next.js، TypeScript، CSS مكتوب يدويًا، next/image",
+    },
+    deliverable: {
+      en: "One-page bilingual café concept",
+      ar: "موقع نموذج لمقهى من صفحة واحدة وبلغتين",
+    },
+    accent: "#b5542a",
+    stage: "#1e1611",
+  },
+  {
+    slug: "naar",
+    href: "/work/naar",
+    demoHref: "/demo/naar",
+    previewUrl: "naar.example",
+    image: "/work/naar/table.jpg",
+    year: "2026",
+    name: { en: "Naar", ar: "نار" },
+    meta: {
+      en: "Wood-fired restaurant · Al Quoz, Dubai · Concept",
+      ar: "مطعم على الحطب · القوز، دبي · نموذج",
+    },
+    summary: {
+      en: "A dark, confident restaurant site built around fire: a menu that reads like a reason to book, a moody room and a clear path to the table.",
+      ar: "موقع مطعم داكن وواثق يتمحور حول النار: منيو يقرأ كسبب للحجز، أجواء مكان دافئة، ومسار واضح إلى الطاولة.",
+    },
+    tags: {
+      en: ["Restaurant menu", "Reservations", "Dark art direction", "Bilingual EN / AR"],
+      ar: ["منيو مطعم", "حجوزات", "إدارة فنية داكنة", "عربي / إنجليزي"],
+    },
+    cta: { en: "Preview the restaurant demo", ar: "عاين نموذج المطعم" },
+    services: {
+      en: "Art direction, menu structure, design, front-end build",
+      ar: "إدارة فنية، هيكلة المنيو، تصميم، تطوير واجهة",
+    },
+    sector: {
+      en: "Hospitality / Restaurant · Al Quoz, Dubai",
+      ar: "ضيافة / مطعم · القوز، دبي",
+    },
+    stack: {
+      en: "Next.js, TypeScript, hand-written CSS, next/image",
+      ar: "Next.js، TypeScript، CSS مكتوب يدويًا، next/image",
+    },
+    deliverable: {
+      en: "One-page bilingual restaurant concept",
+      ar: "موقع نموذج لمطعم من صفحة واحدة وبلغتين",
+    },
+    accent: "#d8642f",
+    stage: "#0d0b0a",
   },
   {
     slug: "atelier-nord",
     href: "/work/atelier-nord",
+    demoHref: "/demo/atelier-nord",
+    previewUrl: "ateliernord.example",
     image: "/work/atelier/hero.jpg",
     year: "2026",
     name: { en: "Atelier Nord", ar: "أتولييه نور" },
@@ -64,15 +129,112 @@ export const workProjects: WorkProject[] = [
       en: ["Lookbook", "Catalogue", "Editorial layout", "Responsive"],
       ar: ["لوك بوك", "كتالوج", "تخطيط تحريري", "متجاوب"],
     },
-    cta: { en: "Open the fashion demo", ar: "افتح نموذج الأزياء" },
+    cta: { en: "Preview the fashion demo", ar: "عاين نموذج الأزياء" },
     services: {
       en: "Visual direction, typography, design, front-end build",
       ar: "إدارة بصرية، طباعة، تصميم، تطوير واجهة",
     },
+    sector: {
+      en: "Fashion / Clothing label",
+      ar: "أزياء / علامة ملابس",
+    },
+    stack: {
+      en: "Next.js, TypeScript, hand-written CSS, next/image",
+      ar: "Next.js، TypeScript، CSS مكتوب يدويًا، next/image",
+    },
+    deliverable: {
+      en: "One-page bilingual lookbook concept",
+      ar: "موقع نموذج للوك بوك من صفحة واحدة وبلغتين",
+    },
+    accent: "#a9825b",
+    stage: "#141311",
+  },
+  {
+    slug: "sila",
+    href: "/work/sila",
+    demoHref: "/demo/sila",
+    previewUrl: "sila.example",
+    image: "/work/sila/look-01.jpg",
+    imagePosition: "center 30%",
+    year: "2026",
+    name: { en: "Sila", ar: "صلة" },
+    meta: {
+      en: "3D clothing label · Dubai · Concept",
+      ar: "علامة ملابس ثلاثية الأبعاد · دبي · نموذج",
+    },
+    summary: {
+      en: "A fashion label with an interactive 3D drape at its centre: drag the cloth, switch its colour, then move through the collection and fabric notes.",
+      ar: "علامة أزياء يتصدّرها قماش ثلاثي الأبعاد تفاعلي: اسحب القماش، بدّل لونه، ثم تنقّل في التشكيلة وملاحظات الأقمشة.",
+    },
+    tags: {
+      en: ["WebGL / 3D", "Interactive cloth", "Lookbook", "Bilingual EN / AR"],
+      ar: ["WebGL / ثلاثي الأبعاد", "قماش تفاعلي", "لوك بوك", "عربي / إنجليزي"],
+    },
+    cta: { en: "Preview the 3D fashion demo", ar: "عاين نموذج الأزياء ثلاثي الأبعاد" },
+    services: {
+      en: "3D direction, WebGL development, art direction, design, front-end build",
+      ar: "إدارة ثلاثية الأبعاد، تطوير WebGL، إدارة فنية، تصميم، تطوير واجهة",
+    },
+    sector: {
+      en: "Fashion / 3D retail · Dubai",
+      ar: "أزياء / تجزئة ثلاثية الأبعاد · دبي",
+    },
+    stack: {
+      en: "Next.js, TypeScript, Three.js / WebGL, hand-written CSS",
+      ar: "Next.js، TypeScript، Three.js / WebGL، CSS مكتوب يدويًا",
+    },
+    deliverable: {
+      en: "One-page 3D fashion concept with live cloth study",
+      ar: "موقع نموذج للأزياء من صفحة واحدة مع دراسة قماش حيّة",
+    },
+    accent: "#c07a4f",
+    stage: "#17130f",
+  },
+  {
+    slug: "mada-interiors",
+    href: "/work/mada-interiors",
+    demoHref: "/demo/mada-interiors",
+    previewUrl: "mada.example",
+    image: "/work/mada/wall.jpg",
+    year: "2026",
+    name: { en: "Mada Interiors", ar: "مدى للتصميم الداخلي" },
+    meta: {
+      en: "Interior design studio · Dubai · Concept",
+      ar: "استوديو تصميم داخلي · دبي · نموذج",
+    },
+    summary: {
+      en: "A restrained, gallery-like portfolio for an interiors studio: fictional Dubai projects, a materials ethos and an enquiry path that feels like the start of a conversation.",
+      ar: "بورتفوليو هادئ يشبه صالة عرض لاستوديو تصميم داخلي: مشاريع دبي افتراضية، فلسفة مواد، ومسار استفسار يبدو كبداية حوار.",
+    },
+    tags: {
+      en: ["Portfolio", "Project index", "Editorial layout", "Bilingual EN / AR"],
+      ar: ["بورتفوليو", "فهرس مشاريع", "تخطيط تحريري", "عربي / إنجليزي"],
+    },
+    cta: { en: "Preview the interiors demo", ar: "عاين نموذج التصميم الداخلي" },
+    services: {
+      en: "Art direction, copy structure, design, front-end build",
+      ar: "إدارة فنية، ترتيب المحتوى، تصميم، تطوير واجهة",
+    },
+    sector: {
+      en: "Interiors / Architecture · Dubai",
+      ar: "تصميم داخلي / عمارة · دبي",
+    },
+    stack: {
+      en: "Next.js, TypeScript, hand-written CSS, next/image",
+      ar: "Next.js، TypeScript، CSS مكتوب يدويًا، next/image",
+    },
+    deliverable: {
+      en: "Four-section bilingual studio concept",
+      ar: "موقع نموذج لاستوديو من أربعة أقسام وبلغتين",
+    },
+    accent: "#a8754c",
+    stage: "#1e1a17",
   },
   {
     slug: "nour-clinic",
     href: "/work/nour-clinic",
+    demoHref: "/demo/nour-clinic",
+    previewUrl: "nourclinic.example",
     image: "/work/nour/hero.jpg",
     year: "2026",
     name: { en: "Nour Clinic", ar: "نور كلينك" },
@@ -81,18 +243,32 @@ export const workProjects: WorkProject[] = [
       ar: "طب عائلة وأسنان · دبي · نموذج",
     },
     summary: {
-      en: "Calm, credible healthcare design: services, doctors, visiting hours and an appointment journey that stays simple.",
-      ar: "تصميم طبي هادئ وموثوق: الخدمات، الأطباء، ساعات الزيارة، وتجربة حجز تبقى بسيطة.",
+      en: "Calm, credible healthcare design: services, fictional doctors, visiting hours and an appointment journey that stays simple.",
+      ar: "تصميم طبي هادئ وموثوق: الخدمات، أطباء افتراضيون، ساعات الزيارة، وتجربة حجز تبقى بسيطة.",
     },
     tags: {
       en: ["Services", "Doctors", "Appointment journey", "Bilingual EN / AR"],
       ar: ["الخدمات", "الأطباء", "مسار الحجز", "عربي / إنجليزي"],
     },
-    cta: { en: "Open the clinic demo", ar: "افتح نموذج العيادة" },
+    cta: { en: "Preview the clinic demo", ar: "عاين نموذج العيادة" },
     services: {
       en: "Content structure, art direction, design, front-end build",
       ar: "هيكلة المحتوى، إدارة فنية، تصميم، تطوير واجهة",
     },
+    sector: {
+      en: "Healthcare / Clinic · Jumeirah, Dubai",
+      ar: "رعاية صحية / عيادة · جميرا، دبي",
+    },
+    stack: {
+      en: "Next.js, TypeScript, hand-written CSS, next/image",
+      ar: "Next.js، TypeScript، CSS مكتوب يدويًا، next/image",
+    },
+    deliverable: {
+      en: "One-page bilingual clinic concept",
+      ar: "موقع نموذج لعيادة من صفحة واحدة وبلغتين",
+    },
+    accent: "#3f816d",
+    stage: "#12211c",
   },
 ];
 

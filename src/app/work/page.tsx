@@ -19,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: locale === "ar" ? "الأعمال المختارة" : "Selected work",
     description:
       locale === "ar"
-        ? "نماذج أعمال حقيقية من تصميم وتطوير عبدو عثماني: مقهى في دبي، علامة أزياء، وعيادة طبية — عربية وإنجليزية ومصممة من الصفر."
-        : "Selected concept builds by Abdo Osmani: a Dubai café, a fashion label and a family clinic — designed and coded from scratch in English and Arabic.",
+        ? "ستة نماذج أعمال من تصميم وتطوير عبدو عثماني: مقهى ومطعم في دبي، علامتا أزياء إحداهما ثلاثية الأبعاد، استوديو تصميم داخلي، وعيادة — معاينات حية داخل المتصفح."
+        : "Six concept builds by Abdo Osmani: a Dubai café and restaurant, two fashion labels including a 3D cloth study, an interiors studio and a clinic — each previewable live in the browser.",
   };
 }
 
@@ -29,10 +29,11 @@ const copy = {
     kicker: "Selected work / 2026",
     title1: "Work made to be",
     titleEm: "looked at closely.",
-    sub: "Three self-initiated concept builds across hospitality, fashion and healthcare. Each one is a real, working page — designed, written and coded from scratch. Open them and judge the details.",
+    sub: "Six self-initiated concept builds across hospitality, fashion, 3D, interiors and healthcare. Each one runs live inside its own case page — open a project, scroll the real demo in the browser and judge the details.",
     noteLabel: "A note on these projects",
-    note: "These are concept builds I made to show how I think in different industries, not paid client work. Client projects will be added here as they launch.",
-    open: "Open the full demo",
+    note: "These are concept builds I made to show how I think in different industries, not paid client work. Every business, menu, price and person shown is fictional and labelled inside the demo. Client projects will be added here as they launch.",
+    open: "Open case & live preview",
+    live: "Live preview",
     year: "Year",
     scope: "What I did",
     contact: {
@@ -47,10 +48,11 @@ const copy = {
     kicker: "أعمال مختارة / 2026",
     title1: "أعمال تستحق",
     titleEm: "نظرة متأنية.",
-    sub: "ثلاثة نماذج طوّرتها بنفسي في الضيافة والأزياء والرعاية الصحية. كل واحد منها صفحة حقيقية تعمل — صمّمتها وكتبت محتواها وبرمجتها من الصفر. افتحها واحكم على التفاصيل.",
+    sub: "ستة نماذج طوّرتها بنفسي في الضيافة والأزياء والتقنية ثلاثية الأبعاد والتصميم الداخلي والرعاية الصحية. كل نموذج يعمل حيًّا داخل صفحته — افتح المشروع، وتصفّح الموقع الحقيقي مباشرة في المتصفح، واحكم على التفاصيل.",
     noteLabel: "ملاحظة عن هذه المشاريع",
-    note: "هذه نماذج طوّرتها لأريك كيف أفكّر في مجالات مختلفة، وليست مشاريع عملاء مدفوعة. ستُضاف مشاريع العملاء هنا فور إطلاقها.",
-    open: "افتح النموذج كاملًا",
+    note: "هذه نماذج طوّرتها لأريك كيف أفكّر في مجالات مختلفة، وليست مشاريع عملاء مدفوعة. كل نشاط ومنيو وسعر وشخص معروض هنا افتراضي وموسوم داخل النموذج. ستُضاف مشاريع العملاء هنا فور إطلاقها.",
+    open: "افتح التفاصيل والمعاينة الحية",
+    live: "معاينة حيّة",
     year: "السنة",
     scope: "ما قمت به",
     contact: {
@@ -90,7 +92,16 @@ export default async function WorkPage() {
                   fill
                   priority={index === 0}
                   sizes="(max-width: 900px) 92vw, 56vw"
+                  style={
+                    project.imagePosition
+                      ? { objectPosition: project.imagePosition }
+                      : undefined
+                  }
                 />
+                <span className="al-case-live">
+                  <i aria-hidden="true" />
+                  {t.live}
+                </span>
               </Link>
               <div className="al-case-body">
                 <div className="al-case-top">

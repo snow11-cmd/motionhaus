@@ -103,6 +103,7 @@ const copy = {
         "Works on any phone",
       ],
       cta: "Open the café demo",
+      secondary: "Or preview Naar, the restaurant concept",
       note: "Want a tailored preview for your café first? I can mock up your homepage before you commit.",
       alt: "Nahla Coffee concept — plated breakfast and coffee",
     },
@@ -249,6 +250,7 @@ const copy = {
         "يعمل على أي هاتف",
       ],
       cta: "افتح نموذج المقهى",
+      secondary: "أو عاين «نار»، نموذج المطعم",
       note: "تريد نموذجًا مخصصًا لمقهاك أولًا؟ أستطيع تجهيز واجهة تجريبية قبل أن تلتزم.",
       alt: "نموذج نهلة كوفي — فطور وقهوة",
     },
@@ -503,6 +505,10 @@ export default async function CafesPage() {
               href="/work/nahla-coffee"
             >
               {t.demo.cta}
+              <ArrowUpRight />
+            </Link>
+            <Link className="cf-demo-alt" href="/work/naar">
+              {t.demo.secondary}
               <ArrowUpRight />
             </Link>
             <span className="cf-demo-note">{t.demo.note}</span>

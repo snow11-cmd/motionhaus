@@ -7,8 +7,7 @@
 
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ContactButtons } from "@/components/contact-buttons";
+import { DemoBar, DemoOutro } from "@/components/demo-chrome";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { getLocale } from "@/lib/locale-server";
 
@@ -332,23 +331,19 @@ export default async function NahlaCoffeeDemo() {
 
   return (
     <div className="al-page">
-      <div className="dm-bar">
-        <span className="dm-bar-label">
-          <strong>{t.barLabel}</strong>
-          <span>{t.barText}</span>
-        </span>
-        <span className="dm-bar-links">
-          <Link href="/work">{t.barWork}</Link>
-          <Link href="/#contact">{t.barCta} ↗</Link>
-        </span>
-      </div>
+      <DemoBar
+        label={t.barLabel}
+        text={t.barText}
+        workLabel={t.barWork}
+        ctaLabel={t.barCta}
+      />
 
       <div className="dm dm-nahla">
         <div className="dm-wrap">
           <nav className="dm-nav" aria-label="Nahla Coffee concept">
-            <Link href="/work/nahla-coffee" className="dm-logo">
+            <a href="#top" className="dm-logo">
               Nahla
-            </Link>
+            </a>
             <div className="dm-nav-links">
               {t.nav.map((label, index) => (
                 <a key={label} href={navHrefs[index]}>
@@ -553,38 +548,16 @@ export default async function NahlaCoffeeDemo() {
         </section>
       </div>
 
-      <section className="al-contact">
-        <div className="al-wrap">
-          <div className="al-contact-inner">
-            <div className="al-contact-main">
-              <span className="al-kicker al-kicker--light">
-                {t.contact.kicker}
-              </span>
-              <h2 className="al-contact-title">
-                {t.contact.title1} <em>{t.contact.titleEm}</em>
-              </h2>
-            </div>
-            <div className="al-contact-side">
-              <p>{t.contact.body}</p>
-              <ContactButtons subject={t.contact.subject} />
-              <span className="al-contact-note">{t.contact.note}</span>
-              <Link href="/cafes" className="al-contact-link">
-                {t.contact.cafes}
-                <ArrowUpRight />
-              </Link>
-              <br />
-              <Link
-                href="/work"
-                className="al-contact-link"
-                style={{ marginInlineStart: 18 }}
-              >
-                {t.contact.back}
-                <ArrowRight />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <DemoOutro
+        kicker={t.contact.kicker}
+        title1={t.contact.title1}
+        titleEm={t.contact.titleEm}
+        body={t.contact.body}
+        ctaLabel={t.barCta}
+        workLabel={t.contact.back}
+        note={t.contact.note}
+        extraLink={{ href: "/cafes", label: t.contact.cafes }}
+      />
     </div>
   );
 }

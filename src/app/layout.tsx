@@ -18,10 +18,12 @@ import {
 } from "next/font/google";
 import { AuthProvider } from "@/components/auth-provider";
 import { FavoritesProvider } from "@/components/favorites-provider";
+import { DemoHide } from "@/components/demo-hide";
 import { LocaleProvider } from "@/components/locale-provider";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { StudioIntro } from "@/components/studio-intro";
 import { getLocale } from "@/lib/locale-server";
 import "./globals.css";
 import "./redesign.css";
@@ -29,6 +31,7 @@ import "./scrollhaus.css";
 import "./studio.css";
 import "./studio-pages.css";
 import "./studio-demos.css";
+import "./studio-work.css";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -206,12 +209,17 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <LocaleProvider locale={locale}>
           <AuthProvider>
             <FavoritesProvider>
-              <a className="mh-skip-link" href="#main-content">
-                {locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}
-              </a>
+              <StudioIntro />
+              <DemoHide>
+                <a className="mh-skip-link" href="#main-content">
+                  {locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}
+                </a>
+              </DemoHide>
               <SiteHeader />
               <main id="main-content">{children}</main>
-              <SiteFooter locale={locale} />
+              <DemoHide>
+                <SiteFooter locale={locale} />
+              </DemoHide>
               <ScrollReveal />
             </FavoritesProvider>
           </AuthProvider>

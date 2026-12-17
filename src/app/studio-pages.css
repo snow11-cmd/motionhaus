@@ -613,6 +613,28 @@
   color: #e8a173;
 }
 
+.cf-demo-alt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-top: 14px;
+  color: #e8a173;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.cf-demo-alt:hover {
+  text-decoration: underline;
+}
+
+.cf-demo-alt svg {
+  width: 14px;
+  height: 14px;
+}
+
 .cf-demo-note {
   display: block;
   margin-top: 14px;

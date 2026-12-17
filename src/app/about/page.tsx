@@ -37,9 +37,9 @@ const copy = {
       p2: "You don't need an agency, three freelancers and a project manager to get a good website. You need one person who understands what the business does, makes the design decisions and ships the code properly. That's the whole idea behind AbdoLabs.",
       h2b: "Who I build for",
       p3: "Cafés and restaurants. Clinics and hospitals. Clothing labels, salons, studios and independent businesses of every kind. Different industries need different things from a website — a menu, a booking, a lookbook, a reason to trust you — so I start with what your customer needs to do and build around that.",
-      inlineLink: "See three full concept builds",
+      inlineLink: "See six full concept builds",
       noteLabel: "A note on the work on this site",
-      note: "The three projects in my portfolio are self-initiated concept builds, clearly labelled as concepts. They are real, working pages I designed and coded from scratch to show how I think — not paid client work dressed up as something else. Client projects are added as they launch.",
+      note: "The six projects in my portfolio are self-initiated concept builds, clearly labelled as concepts. They are real, working pages I designed and coded from scratch to show how I think — not paid client work dressed up as something else. Client projects are added as they launch.",
     },
     aside: {
       name: "Abdo Osmani",
@@ -116,9 +116,9 @@ const copy = {
       p2: "لست بحاجة إلى وكالة وثلاثة مستقلين ومدير مشروع لتحصل على موقع جيد. تحتاج شخصًا واحدًا يفهم ما يفعله العمل، ويتخذ قرارات التصميم، ويطلق الكود كما يجب. هذه هي الفكرة كلها وراء AbdoLabs.",
       h2b: "لمن أبني",
       p3: "المقاهي والمطاعم. العيادات والمستشفيات. علامات الملابس والصالونات والاستوديوهات والأعمال المستقلة من كل نوع. كل مجال يحتاج شيئًا مختلفًا من موقعه — منيو، حجز، لوك بوك، سبب للثقة — لذلك أبدأ بما يحتاجه عميلك فعله وأبني حوله.",
-      inlineLink: "شاهد ثلاثة نماذج كاملة",
+      inlineLink: "شاهد ستة نماذج كاملة",
       noteLabel: "ملاحظة عن الأعمال المعروضة هنا",
-      note: "المشاريع الثلاثة في أعمالي هي نماذج طوّرتها بنفسي، وموسومة بوضوح كنماذج. هي صفحات حقيقية تعمل، صمّمتها وكتبت كودها من الصفر لأريك طريقة تفكيري — وليست مشاريع عملاء مدفوعة تتنكّر في ثوب آخر. تُضاف مشاريع العملاء فور إطلاقها.",
+      note: "المشاريع الستة في أعمالي هي نماذج طوّرتها بنفسي، وموسومة بوضوح كنماذج. هي صفحات حقيقية تعمل، صمّمتها وكتبت كودها من الصفر لأريك طريقة تفكيري — وليست مشاريع عملاء مدفوعة تتنكّر في ثوب آخر. تُضاف مشاريع العملاء فور إطلاقها.",
     },
     aside: {
       name: "عبدو عثماني",

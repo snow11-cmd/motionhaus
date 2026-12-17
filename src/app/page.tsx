@@ -32,8 +32,8 @@ const copy = {
       secondary: "Email me",
       shots: [
         "Nahla Coffee — café concept",
-        "Atelier Nord — fashion",
-        "Nour Clinic — clinic",
+        "Naar — restaurant concept",
+        "Sila — 3D fashion concept",
       ],
       facts: [
         "Fixed quote before we start",
@@ -44,8 +44,8 @@ const copy = {
     },
     work: {
       kicker: "01 — Selected work",
-      title1: "Three businesses.",
-      titleEm: "Three different jobs to do.",
+      title1: "Six concept builds.",
+      titleEm: "Six different jobs to do.",
       body: "Self-initiated concept builds — real, working pages I designed and coded from scratch to show how I think across industries. Open them, scroll them, judge the details.",
       open: "Open live",
       allLink: "See all work",
@@ -263,8 +263,8 @@ const copy = {
       secondary: "راسلني",
       shots: [
         "نهلة كوفي — نموذج مقهى",
-        "أتولييه نور — أزياء",
-        "نور كلينك — عيادة",
+        "نار — نموذج مطعم",
+        "صلة — نموذج أزياء ثلاثي الأبعاد",
       ],
       facts: [
         "سعر ثابت قبل البدء",
@@ -275,8 +275,8 @@ const copy = {
     },
     work: {
       kicker: "٠١ — أعمال مختارة",
-      title1: "ثلاثة أنشطة.",
-      titleEm: "ثلاث مشكلات مختلفة.",
+      title1: "ستة نماذج.",
+      titleEm: "وست مشكلات مختلفة.",
       body: "نماذج أعمال طوّرتها بنفسي — صفحات حقيقية تعمل، صمّمتها وبرمجتها من الصفر لأريك كيف أفكّر في مجالات مختلفة. افتحها، تصفّحها، واحكم على التفاصيل.",
       open: "افتح النموذج",
       allLink: "شاهد كل الأعمال",
@@ -483,8 +483,16 @@ const copy = {
 } as const;
 
 const heroShots = [
-  { href: "/work/atelier-nord", image: "/work/atelier/hero.jpg" },
-  { href: "/work/nour-clinic", image: "/work/nour/hero.jpg" },
+  {
+    href: "/work/naar",
+    image: "/work/naar/table.jpg",
+    position: "center 55%",
+  },
+  {
+    href: "/work/sila",
+    image: "/work/sila/look-01.jpg",
+    position: "center 28%",
+  },
 ];
 
 export default async function Home() {
@@ -552,6 +560,7 @@ export default async function Home() {
                       alt={t.hero.shots[index + 1]}
                       fill
                       sizes="(max-width: 900px) 44vw, 22vw"
+                      style={{ objectPosition: shot.position }}
                     />
                     <span className="al-hero-tag">{t.hero.shots[index + 1]}</span>
                   </Link>

@@ -6,6 +6,7 @@
  */
 
 import Link from "next/link";
+import { workProjects } from "@/data/work";
 import { CONTACT } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import { ArrowUpRight } from "./icons";
@@ -84,9 +85,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <div>
               <h3>{text.workTitle}</h3>
               <Link href="/work">{text.allWork}</Link>
-              <Link href="/work/nahla-coffee">Nahla Coffee</Link>
-              <Link href="/work/atelier-nord">Atelier Nord</Link>
-              <Link href="/work/nour-clinic">Nour Clinic</Link>
+              {workProjects.map((project) => (
+                <Link key={project.slug} href={project.href}>
+                  {project.name[locale]}
+                </Link>
+              ))}
             </div>
             <div>
               <h3>{text.studioTitle}</h3>

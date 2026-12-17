@@ -5,10 +5,11 @@
  * https://abdolabs.studio
  */
 
+/* eslint-disable @next/next/no-html-link-for-pages -- internal links use target="_top" to leave the preview iframe. */
+
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ContactButtons } from "@/components/contact-buttons";
+import { DemoBar, DemoOutro } from "@/components/demo-chrome";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { getLocale } from "@/lib/locale-server";
 
@@ -256,23 +257,19 @@ export default async function AtelierNordDemo() {
 
   return (
     <div className="al-page">
-      <div className="dm-bar">
-        <span className="dm-bar-label">
-          <strong>{t.barLabel}</strong>
-          <span>{t.barText}</span>
-        </span>
-        <span className="dm-bar-links">
-          <Link href="/work">{t.barWork}</Link>
-          <Link href="/#contact">{t.barCta} ↗</Link>
-        </span>
-      </div>
+      <DemoBar
+        label={t.barLabel}
+        text={t.barText}
+        workLabel={t.barWork}
+        ctaLabel={t.barCta}
+      />
 
       <div className="dm dm-atelier">
         <div className="dm-wrap">
           <nav className="dm-nav" aria-label="Atelier Nord concept">
-            <Link href="/work/atelier-nord" className="dm-logo">
+            <a href="#top" className="dm-logo">
               Atelier Nord
-            </Link>
+            </a>
             <div className="dm-nav-links">
               {t.nav.map((label, index) => (
                 <a key={label} href={navHrefs[index]}>
@@ -402,14 +399,14 @@ export default async function AtelierNordDemo() {
               <p>{t.enquire.p1}</p>
               <p>{t.enquire.p2}</p>
               <div className="dm-actions">
-                <Link className="dm-btn" href="/#contact">
+                <a className="dm-btn" href="/#contact" target="_top">
                   {t.barCta}
                   <ArrowUpRight />
-                </Link>
-                <Link className="dm-btn dm-btn--ghost" href="/work">
+                </a>
+                <a className="dm-btn dm-btn--ghost" href="/work" target="_top">
                   {t.contact.back}
                   <ArrowRight />
-                </Link>
+                </a>
               </div>
             </div>
             <aside className="dm-panel">
@@ -431,29 +428,15 @@ export default async function AtelierNordDemo() {
         </section>
       </div>
 
-      <section className="al-contact">
-        <div className="al-wrap">
-          <div className="al-contact-inner">
-            <div className="al-contact-main">
-              <span className="al-kicker al-kicker--light">
-                {t.contact.kicker}
-              </span>
-              <h2 className="al-contact-title">
-                {t.contact.title1} <em>{t.contact.titleEm}</em>
-              </h2>
-            </div>
-            <div className="al-contact-side">
-              <p>{t.contact.body}</p>
-              <ContactButtons subject={t.contact.subject} />
-              <span className="al-contact-note">{t.contact.note}</span>
-              <Link href="/work" className="al-contact-link">
-                {t.contact.back}
-                <ArrowRight />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <DemoOutro
+        kicker={t.contact.kicker}
+        title1={t.contact.title1}
+        titleEm={t.contact.titleEm}
+        body={t.contact.body}
+        ctaLabel={t.barCta}
+        workLabel={t.contact.back}
+        note={t.contact.note}
+      />
     </div>
   );
 }

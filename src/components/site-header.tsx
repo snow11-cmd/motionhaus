@@ -90,6 +90,10 @@ export function SiteHeader() {
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
+  // Standalone demo routes render without the portfolio header so they can
+  // fill an embedded preview frame or open as their own site.
+  if (pathname === "/demo" || pathname?.startsWith("/demo/")) return null;
+
   return (
     <header className="al-header">
       <div className="al-header-inner">
