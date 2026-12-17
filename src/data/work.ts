@@ -66,8 +66,8 @@ export const workProjects: WorkProject[] = [
       en: "One-page bilingual café concept",
       ar: "موقع نموذج لمقهى من صفحة واحدة وبلغتين",
     },
-    accent: "#b5542a",
-    stage: "#1e1611",
+    accent: "#a8790b",
+    stage: "#fbf5e6",
   },
   {
     slug: "naar",
@@ -106,8 +106,8 @@ export const workProjects: WorkProject[] = [
       en: "One-page bilingual restaurant concept",
       ar: "موقع نموذج لمطعم من صفحة واحدة وبلغتين",
     },
-    accent: "#d8642f",
-    stage: "#0d0b0a",
+    accent: "#c0202a",
+    stage: "#151517",
   },
   {
     slug: "atelier-nord",
@@ -146,8 +146,8 @@ export const workProjects: WorkProject[] = [
       en: "One-page bilingual lookbook concept",
       ar: "موقع نموذج للوك بوك من صفحة واحدة وبلغتين",
     },
-    accent: "#a9825b",
-    stage: "#141311",
+    accent: "#7a1f2b",
+    stage: "#f4e9e6",
   },
   {
     slug: "sila",
@@ -163,12 +163,12 @@ export const workProjects: WorkProject[] = [
       ar: "علامة ملابس ثلاثية الأبعاد · دبي · نموذج",
     },
     summary: {
-      en: "A fashion label with an interactive 3D drape at its centre: drag the cloth, switch its colour, then move through the collection and fabric notes.",
-      ar: "علامة أزياء يتصدّرها قماش ثلاثي الأبعاد تفاعلي: اسحب القماش، بدّل لونه، ثم تنقّل في التشكيلة وملاحظات الأقمشة.",
+      en: "A fashion label built around an interactive 3D fit room: turn a heavyweight T-shirt and relaxed trousers in several colourways, inspect seams and read the measurements, then move through the collection and fabric notes.",
+      ar: "علامة أزياء تقوم حول غرفة قياس ثلاثية الأبعاد تفاعلية: أدر تيشيرت ثقيل الوزن وبنطلون مريح بدرجات ألوان عديدة، افحص الخياطة واقرأ المقاسات، ثم تنقّل في التشكيلة وملاحظات الأقمشة.",
     },
     tags: {
-      en: ["WebGL / 3D", "Interactive cloth", "Lookbook", "Bilingual EN / AR"],
-      ar: ["WebGL / ثلاثي الأبعاد", "قماش تفاعلي", "لوك بوك", "عربي / إنجليزي"],
+      en: ["WebGL / 3D", "Fit room · tee & trousers", "Lookbook", "Bilingual EN / AR"],
+      ar: ["WebGL / ثلاثي الأبعاد", "غرفة قياس · تيشيرت وبنطلون", "لوك بوك", "عربي / إنجليزي"],
     },
     cta: { en: "Preview the 3D fashion demo", ar: "عاين نموذج الأزياء ثلاثي الأبعاد" },
     services: {
@@ -180,15 +180,15 @@ export const workProjects: WorkProject[] = [
       ar: "أزياء / تجزئة ثلاثية الأبعاد · دبي",
     },
     stack: {
-      en: "Next.js, TypeScript, Three.js / WebGL, hand-written CSS",
-      ar: "Next.js، TypeScript، Three.js / WebGL، CSS مكتوب يدويًا",
+      ar: "Next.js، TypeScript، Three.js / WebGL، هندسة مجسّمات قطع بيدويًا، CSS مكتوب يدويًا",
+      en: "Next.js, TypeScript, Three.js / WebGL, procedural garment geometry, hand-written CSS",
     },
     deliverable: {
-      en: "One-page 3D fashion concept with live cloth study",
-      ar: "موقع نموذج للأزياء من صفحة واحدة مع دراسة قماش حيّة",
+      ar: "موقع نموذج للأزياء من صفحة واحدة مع غرفة قياس قطع حيّة",
+      en: "One-page 3D fashion concept with a live garment fit room",
     },
-    accent: "#c07a4f",
-    stage: "#17130f",
+    accent: "#0b20a8",
+    stage: "#111216",
   },
   {
     slug: "mada-interiors",
@@ -227,8 +227,8 @@ export const workProjects: WorkProject[] = [
       en: "Four-section bilingual studio concept",
       ar: "موقع نموذج لاستوديو من أربعة أقسام وبلغتين",
     },
-    accent: "#a8754c",
-    stage: "#1e1a17",
+    accent: "#17495e",
+    stage: "#eef0ed",
   },
   {
     slug: "nour-clinic",
@@ -267,8 +267,8 @@ export const workProjects: WorkProject[] = [
       en: "One-page bilingual clinic concept",
       ar: "موقع نموذج لعيادة من صفحة واحدة وبلغتين",
     },
-    accent: "#3f816d",
-    stage: "#12211c",
+    accent: "#2e6b58",
+    stage: "#f2f5f0",
   },
 ];
 

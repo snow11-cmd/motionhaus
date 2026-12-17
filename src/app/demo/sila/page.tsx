@@ -23,23 +23,23 @@ export async function generateMetadata(): Promise<Metadata> {
         : "Sila — 3D clothing label website concept",
     description:
       locale === "ar"
-        ? "نموذج موقع علامة ملابس من تصميم وتطوير عبدو عثماني: ستارة قماش ثلاثية الأبعاد تفاعلية، تشكيلة تحريرية، حكاية قماش ومسار استفسار — بالعربية والإنجليزية."
-        : "A 3D clothing label website concept by Abdo Osmani: an interactive WebGL cloth study, an editorial collection, fabric notes and a calm made-to-order enquiry path.",
+        ? "نموذج موقع علامة ملابس من تصميم وتطوير عبدو عثماني: غرفة قياس ثلاثية الأبعاد لتيشيرت وبنطلون تفاعليين، تشكيلة تحريرية، حكاية قماش ومسار استفسار — بالعربية والإنجليزية."
+        : "A 3D clothing label website concept by Abdo Osmani: an interactive WebGL fit room with a turnable T-shirt and trousers, an editorial collection, fabric notes and a calm made-to-order enquiry path.",
   };
 }
 
 const drapeColors = {
   en: [
-    { name: "Bone", hex: "#d8b791" },
-    { name: "Clay", hex: "#b4653a" },
-    { name: "Moss", hex: "#6f7257" },
-    { name: "Noir", hex: "#2a2622" },
+    { name: "Porcelain", hex: "#edeae3" },
+    { name: "Cobalt", hex: "#0b20a8" },
+    { name: "Ink", hex: "#14161b" },
+    { name: "Sage", hex: "#78836f" },
   ],
   ar: [
-    { name: "عاج", hex: "#d8b791" },
-    { name: "طين", hex: "#b4653a" },
-    { name: "زيتوني", hex: "#6f7257" },
-    { name: "فحمي", hex: "#2a2622" },
+    { name: "عاجي", hex: "#edeae3" },
+    { name: "كوبالت", hex: "#0b20a8" },
+    { name: "حبري", hex: "#14161b" },
+    { name: "زيتوني", hex: "#78836f" },
   ],
 };
 
@@ -50,20 +50,27 @@ const copy = {
       "Sila is a fictional clothing label. Designed, written and coded by Abdo Osmani.",
     barWork: "← All work",
     barCta: "Get a site like this",
-    nav: ["Collection", "Cloth", "Enquire"],
+    nav: ["Collection", "Fit room", "Cloth", "Enquire"],
     navCta: "Start an enquiry",
     hero: {
-      kicker: "3D cloth study · Dubai · Concept",
+      kicker: "Interactive 3D · Fit room · Concept",
       title1: "Cloth that moves",
       titleEm: "before you do.",
-      sub: "Sila is a concept clothing label built around one idea: let people touch the fabric online. Drag the drape, switch its colourway, then walk through a small, deliberate collection.",
-      primary: "Explore the collection",
-      secondary: "Start an enquiry",
+      sub: "Sila is a concept clothing label built around one idea: let people inspect the garment online. Turn a real-time T-shirt and relaxed trousers in the fit room, switch colourways, then walk through a small, deliberate collection.",
+      primary: "Open the 3D fit room",
+      secondary: "Explore the collection",
       meta: [
-        "Real-time WebGL drape",
-        "Four colourways",
+        "Turnable tee & trousers",
+        "Colourways & size charts",
         "Made to order, small batch",
       ],
+    },
+    fitband: {
+      kicker: "The fit room · Live 3D",
+      title1: "Turn the tee.",
+      titleEm: "Inspect the trouser.",
+      body: "Two everyday pieces built as real garments in 3D: drag to rotate, flip front to back, zoom on seams, switch colourways and read flat measurements and size charts before you enquire.",
+      cta: "Open the fit room",
     },
     drape: {
       canvasAlt:
@@ -80,8 +87,8 @@ const copy = {
       colorLabel: "Colour",
     },
     strip: [
-      "Interactive 3D drape",
-      "Four colourways",
+      "Turnable tee & trousers in 3D",
+      "Five tee colourways",
       "Made to order",
       "Small-batch atelier",
     ],
@@ -134,7 +141,7 @@ const copy = {
       title1: "We start with",
       titleEm: "the fall of the fabric.",
       p1: "Every Sila piece begins as a length of cloth pinned on a stand. We choose fabrics for how they move — silk that catches low light, wool that holds a shoulder, knit that softens after a few wears.",
-      p2: "Production stays small: runs of forty, cut and finished by one atelier, repaired for as long as you wear them. The 3D study in the hero is a sketch of that idea — a hand-built cloth surface, not a product photo.",
+      p2: "Production stays small: runs of forty, cut and finished by one atelier, repaired for as long as you wear them. The 3D study in the hero is a sketch of that idea — a hand-built cloth surface, not a product photo. The fit room takes the same approach to actual garments: a tee and a trouser you can turn, flip and measure.",
       alt: "White silk rippling in soft light",
       notes: [
         {
@@ -192,20 +199,27 @@ const copy = {
       "صلة علامة ملابس افتراضية. صُمّم الموقع وكُتب وطُوّر من قِبل عبدو عثماني.",
     barWork: "← كل الأعمال",
     barCta: "أريد موقعًا مثل هذا",
-    nav: ["التشكيلة", "القماش", "استفسار"],
+    nav: ["التشكيلة", "غرفة القياس", "القماش", "استفسار"],
     navCta: "ابدأ استفسارًا",
     hero: {
-      kicker: "دراسة قماش ثلاثية الأبعاد · دبي · نموذج",
+      kicker: "ثلاثي الأبعاد تفاعلي · غرفة القياس · نموذج",
       title1: "قماشٌ يتحرّك",
       titleEm: "قبلك.",
-      sub: "صلة علامة ملابس افتراضية تقوم على فكرة واحدة: دع الناس يلمسون القماش عبر الإنترنت. اسحب الستارة، بدّل لونها، ثم تجوّل في تشكيلة صغيرة ومدروسة.",
-      primary: "اكتشف التشكيلة",
-      secondary: "ابدأ استفسارًا",
+      sub: "صلة علامة ملابس افتراضية تقوم على فكرة واحدة: دع الناس يفحصون القطعة عبر الإنترنت. أدر تيشيرتًا وبنطلونًا مريحًا في غرفة القياس، بدّل الألوان، ثم تجوّل في تشكيلة صغيرة ومدروسة.",
+      primary: "افتح غرفة القياس ثلاثية الأبعاد",
+      secondary: "اكتشف التشكيلة",
       meta: [
-        "ستارة حيّة بتقنية WebGL",
-        "أربع درجات لون",
+        "تيشيرت وبنطلون قابلان للتدوير",
+        "ألوان ودليل مقاسات",
         "حسب الطلب، بكميات صغيرة",
       ],
+    },
+    fitband: {
+      kicker: "غرفة القياس · ثلاثي الأبعاد حيّ",
+      title1: "أدر التيشيرت.",
+      titleEm: "وافحص البنطلون.",
+      body: "قطعتان يوميتان مبنيّتان كمجسّمين حقيقيين: اسحب للتدوير، اقلب القطعة من الأمام إلى الخلف، قرّب على الخياطة، بدّل اللون واقرأ المقاسات المسطّحة ودليل القياس قبل الاستفسار.",
+      cta: "افتح غرفة القياس",
     },
     drape: {
       canvasAlt:
@@ -222,8 +236,8 @@ const copy = {
       colorLabel: "اللون",
     },
     strip: [
-      "ستارة ثلاثية الأبعاد تفاعلية",
-      "أربع درجات لون",
+      "تيشيرت وبنطلون قابلان للتدوير",
+      "خمس درجات للتيشيرت",
       "حسب الطلب",
       "ورشة بكميات صغيرة",
     ],
@@ -276,7 +290,7 @@ const copy = {
       title1: "نبدأ من",
       titleEm: "انسدال القماش.",
       p1: "كل قطعة في صلة تبدأ كقطعة قماش مثبّتة على حامل. نختار الأقمشة حسب حركتها — حرير يلتقط الضوء الخافت، صوف يحافظ على الكتف، وتريكو يلين بعد ارتداءات قليلة.",
-      p2: "الإنتاج يبقى صغيرًا: دفعات من أربعين قطعة، تُقص وتُنهى في ورشة واحدة، وتُصلَّح ما دمت ترتديها. دراسة الأبعاد في الأعلى رسم لتلك الفكرة — سطح قماش مبني يدويًا، لا صورة منتج.",
+      p2: "الإنتاج يبقى صغيرًا: دفعات من أربعين قطعة، تُقص وتُنهى في ورشة واحدة، وتُصلَّح ما دمت ترتديها. دراسة الأبعاد في الأعلى رسم لتلك الفكرة — سطح قماش مبني يدويًا، لا صورة منتج. وغرفة القياس تتبع النهج نفسه مع قطع حقيقية: تيشيرت وبنطلون يمكنك تدويرهما وقلبهما وقياسهما.",
       alt: "حرير أبيض يتموّج في ضوء ناعم",
       notes: [
         {
@@ -333,7 +347,12 @@ const copy = {
 export default async function SilaDemo() {
   const locale = await getLocale();
   const t = copy[locale];
-  const navHrefs = ["#collection", "#cloth", "#enquire"];
+  const navHrefs = [
+    "#collection",
+    "/demo/sila/fit",
+    "#cloth",
+    "#enquire",
+  ];
 
   return (
     <div className="al-page">
@@ -374,13 +393,13 @@ export default async function SilaDemo() {
               </h1>
               <p className="sil-sub">{t.hero.sub}</p>
               <div className="dm-actions">
-                <a className="dm-btn" href="#collection">
+                <a className="dm-btn" href="/demo/sila/fit">
                   {t.hero.primary}
-                  <ArrowDown />
-                </a>
-                <a className="dm-btn dm-btn--ghost" href="#enquire">
-                  {t.hero.secondary}
                   <ArrowUpRight />
+                </a>
+                <a className="dm-btn dm-btn--ghost" href="#collection">
+                  {t.hero.secondary}
+                  <ArrowDown />
                 </a>
               </div>
               <ul className="sil-hero-meta">
@@ -403,6 +422,24 @@ export default async function SilaDemo() {
             ))}
           </div>
         </div>
+
+        <section className="sil-fitband" id="fit">
+          <div className="dm-wrap sil-fitband-grid">
+            <div>
+              <span className="dm-kicker">{t.fitband.kicker}</span>
+              <h2 className="sil-sec-title">
+                {t.fitband.title1} <em>{t.fitband.titleEm}</em>
+              </h2>
+            </div>
+            <div className="sil-fitband-side">
+              <p>{t.fitband.body}</p>
+              <a className="dm-btn" href="/demo/sila/fit">
+                {t.fitband.cta}
+                <ArrowUpRight />
+              </a>
+            </div>
+          </div>
+        </section>
 
         <section className="sil-collection" id="collection">
           <div className="dm-wrap">

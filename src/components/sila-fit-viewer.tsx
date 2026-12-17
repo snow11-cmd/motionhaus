@@ -1,0 +1,902 @@
+"use client";
+/**
+ * Copyright © 2026 Abdo Osmani (AbdoLabs). All rights reserved.
+ * Designed and developed by Abdo Osmani.
+ * Unauthorized copying, redistribution, resale or reuse is prohibited.
+ * https://abdolabs.studio
+ */
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import type { FitCopy, FitGarment } from "@/data/sila-fit";
+import { buildGarment } from "./sila-garments";
+
+type FitView = "tee" | "trousers" | "set";
+type FitStatus = "loading" | "ready" | "fallback";
+
+interface SilaFitViewerProps {
+  tee: FitGarment;
+  trousers: FitGarment;
+  labels: FitCopy["viewer"];
+}
+
+interface SpotEntry {
+  id: string;
+  garment: "tee" | "trousers";
+  point: [number, number, number];
+}
+
+/**
+ * Interactive 3D fit room for the Sila concept demo.
+ * Two hand-built garments (T-shirt + relaxed trousers) on a slow turntable:
+ * drag to turn, zoom, flip front/back, switch colourways, inspect details
+ * and read measurements. Falls back to a still when WebGL is unavailable.
+ */
+export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const markerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const viewRef = useRef<FitView>("tee");
+  const pausedRef = useRef(false);
+  const teeColorRef = useRef(tee.colors[tee.defaultColor]?.hex ?? "#edeae3");
+  const trouserColorRef = useRef(
+    trousers.colors[trousers.defaultColor]?.hex ?? "#dcd3c2",
+  );
+  const rotYRef = useRef(0);
+  const rotXRef = useRef(0.04);
+  const zoomRef = useRef(1);
+  const resetTickRef = useRef(0);
+
+  const [status, setStatus] = useState<FitStatus>("loading");
+  const [view, setView] = useState<FitView>("tee");
+  const [teeColor, setTeeColor] = useState(tee.defaultColor);
+  const [trouserColor, setTrouserColor] = useState(trousers.defaultColor);
+  const [paused, setPaused] = useState(false);
+  const [activeSpot, setActiveSpot] = useState<string | null>(null);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    const stage = host.parentElement;
+    if (!stage) return;
+    const hostEl: HTMLDivElement = host;
+    const stageEl: HTMLElement = stage;
+
+    let disposed = false;
+    let frame = 0;
+    let readyTimer = 0;
+    let renderer: import("three").WebGLRenderer | null = null;
+    let resizeObserver: ResizeObserver | null = null;
+    let envTexture: import("three").Texture | null = null;
+    const disposables: { dispose: () => void }[] = [];
+    const cleanupListeners: (() => void)[] = [];
+
+    const fallback = () => {
+      if (disposed) return;
+      window.setTimeout(() => {
+        if (!disposed) setStatus("fallback");
+      }, 0);
+    };
+
+    let startsPaused = false;
+    try {
+      startsPaused = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+    } catch {
+      startsPaused = false;
+    }
+    if (startsPaused) {
+      pausedRef.current = true;
+      window.setTimeout(() => {
+        if (!disposed) setPaused(true);
+      }, 0);
+    }
+
+    const spots: SpotEntry[] = [
+      ...tee.hotspots.map((spot) => ({
+        id: spot.id,
+        garment: "tee" as const,
+        point: spot.point,
+      })),
+      ...trousers.hotspots.map((spot) => ({
+        id: spot.id,
+        garment: "trousers" as const,
+        point: spot.point,
+      })),
+    ];
+
+    async function init() {
+      let THREE: typeof import("three");
+      let RoomEnvironment: typeof import("three/examples/jsm/environments/RoomEnvironment.js").RoomEnvironment;
+      try {
+        [THREE, { RoomEnvironment }] = await Promise.all([
+          import("three"),
+          import("three/examples/jsm/environments/RoomEnvironment.js"),
+        ]);
+      } catch {
+        fallback();
+        return;
+      }
+      if (disposed) return;
+
+      let gl: import("three").WebGLRenderer;
+      try {
+        gl = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: false,
+          powerPreference: "high-performance",
+        });
+      } catch {
+        fallback();
+        return;
+      }
+      if (disposed) {
+        gl.dispose();
+        return;
+      }
+
+      renderer = gl;
+      gl.setClearColor(0xebe8e1, 1);
+      gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      gl.toneMapping = THREE.ACESFilmicToneMapping;
+      gl.toneMappingExposure = 1.02;
+      gl.outputColorSpace = THREE.SRGBColorSpace;
+      gl.shadowMap.enabled = true;
+      gl.shadowMap.type = THREE.PCFSoftShadowMap;
+      gl.domElement.setAttribute("aria-hidden", "true");
+      gl.domElement.style.display = "block";
+      gl.domElement.style.width = "100%";
+      gl.domElement.style.height = "100%";
+      hostEl.appendChild(gl.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xebe8e1);
+
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.set(0, 0.4, 7.2);
+      camera.lookAt(0, 0.05, 0);
+
+      // Neutral studio IBL — no warm cast, so the colourways read true.
+      const pmrem = new THREE.PMREMGenerator(gl);
+      const room = new RoomEnvironment();
+      envTexture = pmrem.fromScene(room, 0.04).texture;
+      scene.environment = envTexture;
+      pmrem.dispose();
+      disposables.push(envTexture);
+
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d4ca, 1.05);
+      scene.add(hemi);
+
+      const key = new THREE.DirectionalLight(0xfff8ee, 2.1);
+      key.position.set(3.2, 4.4, 4.6);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.camera.near = 1;
+      key.shadow.camera.far = 16;
+      key.shadow.camera.left = -4;
+      key.shadow.camera.right = 4;
+      key.shadow.camera.top = 4;
+      key.shadow.camera.bottom = -4;
+      key.shadow.bias = -0.0006;
+      key.shadow.radius = 4;
+      scene.add(key);
+
+      const fill = new THREE.DirectionalLight(0xdfe7ff, 0.85);
+      fill.position.set(-4.2, 2.2, 3.2);
+      scene.add(fill);
+
+      const rim = new THREE.DirectionalLight(0xffffff, 1.1);
+      rim.position.set(-1.4, 3.0, -4.4);
+      scene.add(rim);
+
+      // Soft contact shadow under the pieces.
+      const shadowCanvas = document.createElement("canvas");
+      shadowCanvas.width = 256;
+      shadowCanvas.height = 256;
+      const context = shadowCanvas.getContext("2d");
+      if (context) {
+        const gradient = context.createRadialGradient(
+          128,
+          128,
+          10,
+          128,
+          128,
+          124,
+        );
+        gradient.addColorStop(0, "rgba(31, 30, 27, 0.34)");
+        gradient.addColorStop(0.55, "rgba(31, 30, 27, 0.13)");
+        gradient.addColorStop(1, "rgba(31, 30, 27, 0)");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, 256, 256);
+        const shadowMap = new THREE.CanvasTexture(shadowCanvas);
+        const shadowGeo = new THREE.PlaneGeometry(7.4, 3.2);
+        const shadowMat = new THREE.MeshBasicMaterial({
+          map: shadowMap,
+          transparent: true,
+          depthWrite: false,
+        });
+        const shadow = new THREE.Mesh(shadowGeo, shadowMat);
+        shadow.rotation.x = -Math.PI / 2;
+        shadow.position.set(0, -2.16, 0);
+        scene.add(shadow);
+        disposables.push(shadowMap, shadowGeo, shadowMat);
+      }
+
+      const fabricMaterial = (
+        hex: string,
+        roughness: number,
+        sheen: number,
+      ) =>
+        new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(hex),
+          roughness,
+          metalness: 0,
+          sheen,
+          sheenRoughness: 0.55,
+          sheenColor: new THREE.Color(0xffffff),
+          side: THREE.DoubleSide,
+        });
+
+      const trimColor = (hex: string) =>
+        new THREE.Color(hex).multiplyScalar(0.78);
+
+      const teeFabric = fabricMaterial(teeColorRef.current, 0.72, 1);
+      const teeTrim = new THREE.MeshStandardMaterial({
+        color: trimColor(teeColorRef.current),
+        roughness: 0.8,
+        metalness: 0,
+      });
+      const trouserFabric = fabricMaterial(trouserColorRef.current, 0.8, 0.55);
+      const trouserTrim = new THREE.MeshStandardMaterial({
+        color: trimColor(trouserColorRef.current),
+        roughness: 0.86,
+        metalness: 0,
+      });
+
+      const teeGroup = buildGarment(THREE, "tee", teeFabric, teeTrim);
+      const trouserGroup = buildGarment(
+        THREE,
+        "trousers",
+        trouserFabric,
+        trouserTrim,
+      );
+      const turntable = new THREE.Group();
+      turntable.add(teeGroup, trouserGroup);
+      scene.add(turntable);
+
+      for (const group of [teeGroup, trouserGroup]) {
+        group.traverse((child) => {
+          if (child instanceof THREE.Mesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            disposables.push(child.geometry);
+          }
+        });
+      }
+      disposables.push(teeFabric, teeTrim, trouserFabric, trouserTrim);
+
+      // Anchors for the numbered detail markers.
+      const anchors: { id: string; garment: "tee" | "trousers"; object: import("three").Object3D }[] = [];
+      for (const spot of spots) {
+        const anchor = new THREE.Object3D();
+        anchor.position.set(...spot.point);
+        (spot.garment === "tee" ? teeGroup : trouserGroup).add(anchor);
+        anchors.push({ id: spot.id, garment: spot.garment, object: anchor });
+      }
+
+      // View staging.
+      const teeHome = new THREE.Vector3(0, 0.16, 0);
+      const trouserHome = new THREE.Vector3(0, -0.08, 0);
+      const teeSet = new THREE.Vector3(-1.0, 0.42, 0.32);
+      const trouserSet = new THREE.Vector3(1.0, 0.12, -0.28);
+      const lookTarget = new THREE.Vector3(0, 0.08, 0);
+
+      const applyView = (mode: FitView) => {
+        const set = mode === "set";
+        teeGroup.visible = mode !== "trousers";
+        trouserGroup.visible = mode !== "tee";
+        teeGroup.position.copy(set ? teeSet : teeHome);
+        trouserGroup.position.copy(set ? trouserSet : trouserHome);
+        teeGroup.scale.setScalar(set ? 0.8 : 1);
+        trouserGroup.scale.setScalar(set ? 0.86 : 1);
+        lookTarget.set(0, mode === "trousers" ? -0.06 : set ? 0.2 : 0.1, 0);
+      };
+      applyView("tee");
+
+      // Interaction state.
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let inView = true;
+      let time = 0;
+      let lastTime = performance.now();
+      let announced = false;
+      let lastTeeHex = teeColorRef.current;
+      let lastTrouserHex = trouserColorRef.current;
+      const teeTarget = new THREE.Color(teeColorRef.current);
+      const trouserTarget = new THREE.Color(trouserColorRef.current);
+      const teeTrimTarget = trimColor(teeColorRef.current);
+      const trouserTrimTarget = trimColor(trouserColorRef.current);
+      const spotVector = new THREE.Vector3();
+      const centerVector = new THREE.Vector3();
+      const toCamera = new THREE.Vector3();
+
+      const dom = gl.domElement;
+
+      const onPointerDown = (event: PointerEvent) => {
+        dragging = true;
+        lastX = event.clientX;
+        lastY = event.clientY;
+        stageEl.classList.add("is-dragging");
+        try {
+          dom.setPointerCapture(event.pointerId);
+        } catch {
+          // Pointer capture is best-effort.
+        }
+      };
+
+      const onPointerMove = (event: PointerEvent) => {
+        if (!dragging) return;
+        const dx = event.clientX - lastX;
+        const dy = event.clientY - lastY;
+        lastX = event.clientX;
+        lastY = event.clientY;
+        rotYRef.current += dx * 0.0105;
+        rotXRef.current = Math.max(
+          -0.42,
+          Math.min(0.5, rotXRef.current + dy * 0.0045),
+        );
+      };
+
+      const endDrag = (event: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        stageEl.classList.remove("is-dragging");
+        try {
+          dom.releasePointerCapture(event.pointerId);
+        } catch {
+          // Ignore if capture was already released.
+        }
+      };
+
+      dom.addEventListener("pointerdown", onPointerDown);
+      stageEl.addEventListener("pointermove", onPointerMove);
+      dom.addEventListener("pointerup", endDrag);
+      dom.addEventListener("pointercancel", endDrag);
+      cleanupListeners.push(() => {
+        dom.removeEventListener("pointerdown", onPointerDown);
+        stageEl.removeEventListener("pointermove", onPointerMove);
+        dom.removeEventListener("pointerup", endDrag);
+        dom.removeEventListener("pointercancel", endDrag);
+      });
+
+      const resize = () => {
+        const width = Math.max(1, hostEl.clientWidth);
+        const height = Math.max(1, hostEl.clientHeight);
+        gl.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(hostEl);
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+          },
+          { threshold: 0.05 },
+        );
+        io.observe(stageEl);
+        cleanupListeners.push(() => io.disconnect());
+      }
+
+      const updateMarkers = () => {
+        for (const anchor of anchors) {
+          const element = markerRefs.current[anchor.id];
+          if (!element) continue;
+          const wanted =
+            (viewRef.current === "tee" && anchor.garment === "tee") ||
+            (viewRef.current === "trousers" && anchor.garment === "trousers");
+          if (!wanted) {
+            element.style.opacity = "0";
+            element.style.pointerEvents = "none";
+            continue;
+          }
+          anchor.object.getWorldPosition(spotVector);
+          (anchor.garment === "tee" ? teeGroup : trouserGroup).getWorldPosition(
+            centerVector,
+          );
+          toCamera.copy(camera.position).sub(spotVector).normalize();
+          const facing = spotVector
+            .clone()
+            .sub(centerVector)
+            .normalize()
+            .dot(toCamera);
+          spotVector.project(camera);
+          const x = (spotVector.x * 0.5 + 0.5) * hostEl.clientWidth;
+          const y = (-spotVector.y * 0.5 + 0.5) * hostEl.clientHeight;
+          const onScreen =
+            spotVector.z > -1 &&
+            spotVector.z < 1 &&
+            x > -30 &&
+            x < hostEl.clientWidth + 30 &&
+            y > -30 &&
+            y < hostEl.clientHeight + 30;
+          if (facing < -0.12 || !onScreen) {
+            element.style.opacity = "0";
+            element.style.pointerEvents = "none";
+            continue;
+          }
+          element.style.opacity = "1";
+          element.style.pointerEvents = "auto";
+          element.style.left = `${x}px`;
+          element.style.top = `${y}px`;
+        }
+      };
+
+      let appliedTick = resetTickRef.current;
+      let lastView = viewRef.current;
+
+      const loop = (now: number) => {
+        if (disposed) return;
+        frame = window.requestAnimationFrame(loop);
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        if (!inView || document.hidden) return;
+
+        if (viewRef.current !== lastView) {
+          lastView = viewRef.current;
+          applyView(lastView);
+        }
+        if (resetTickRef.current !== appliedTick) {
+          appliedTick = resetTickRef.current;
+          rotYRef.current = 0;
+          rotXRef.current = 0.04;
+          zoomRef.current = 1;
+        }
+
+        if (!pausedRef.current && !dragging) {
+          rotYRef.current += dt * 0.24;
+        }
+        turntable.rotation.y +=
+          (rotYRef.current - turntable.rotation.y) * Math.min(1, dt * 9);
+        turntable.rotation.x +=
+          (rotXRef.current - turntable.rotation.x) * Math.min(1, dt * 8);
+
+        const base =
+          viewRef.current === "set" ? 8.9 : viewRef.current === "tee" ? 7.0 : 7.5;
+        const narrow = camera.aspect < 0.86 ? 1.16 : 1;
+        const targetZ = (base * narrow) / zoomRef.current;
+        camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 4);
+        camera.lookAt(lookTarget);
+
+        if (teeColorRef.current !== lastTeeHex) {
+          lastTeeHex = teeColorRef.current;
+          teeTarget.set(lastTeeHex);
+          teeTrimTarget.copy(trimColor(lastTeeHex));
+        }
+        if (trouserColorRef.current !== lastTrouserHex) {
+          lastTrouserHex = trouserColorRef.current;
+          trouserTarget.set(lastTrouserHex);
+          trouserTrimTarget.copy(trimColor(lastTrouserHex));
+        }
+        const colorEase = Math.min(1, dt * 6);
+        teeFabric.color.lerp(teeTarget, colorEase);
+        teeTrim.color.lerp(teeTrimTarget, colorEase);
+        trouserFabric.color.lerp(trouserTarget, colorEase);
+        trouserTrim.color.lerp(trouserTrimTarget, colorEase);
+
+        time += dt;
+        turntable.position.y = Math.sin(time * 0.6) * 0.018;
+        updateMarkers();
+        gl.render(scene, camera);
+
+        if (!announced) {
+          announced = true;
+          readyTimer = window.setTimeout(() => {
+            if (!disposed) setStatus("ready");
+          }, 0);
+        }
+      };
+
+      frame = window.requestAnimationFrame(loop);
+    }
+
+    init();
+
+    return () => {
+      disposed = true;
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(readyTimer);
+      cleanupListeners.forEach((off) => off());
+      resizeObserver?.disconnect();
+      stageEl.classList.remove("is-dragging");
+      disposables.forEach((item) => item.dispose());
+      if (renderer) {
+        renderer.dispose();
+        if (renderer.domElement.parentElement === host) {
+          hostEl.removeChild(renderer.domElement);
+        }
+      }
+    };
+  }, [tee, trousers]);
+
+  const chooseView = (next: FitView) => {
+    viewRef.current = next;
+    setView(next);
+    setActiveSpot(null);
+  };
+
+  const chooseTeeColor = (index: number) => {
+    teeColorRef.current = tee.colors[index].hex;
+    setTeeColor(index);
+  };
+
+  const chooseTrouserColor = (index: number) => {
+    trouserColorRef.current = trousers.colors[index].hex;
+    setTrouserColor(index);
+  };
+
+  const togglePause = () => {
+    const next = !pausedRef.current;
+    pausedRef.current = next;
+    setPaused(next);
+  };
+
+  const flip = (side: "front" | "back") => {
+    const goal = side === "back" ? Math.PI : 0;
+    const turns = Math.round((rotYRef.current - goal) / (Math.PI * 2));
+    rotYRef.current = goal + turns * Math.PI * 2;
+  };
+
+  const zoomBy = (factor: number) => {
+    zoomRef.current = Math.min(1.7, Math.max(0.62, zoomRef.current * factor));
+  };
+
+  const resetView = () => {
+    resetTickRef.current += 1;
+  };
+
+  const toggleSpot = (id: string) => {
+    setActiveSpot((current) => (current === id ? null : id));
+  };
+
+  const activeGarment = view === "trousers" ? trousers : tee;
+
+  return (
+    <div className={`sfit sfit--${status} sfit--${view}`}>
+      <div
+        className="sfit-views"
+        role="tablist"
+        aria-label={labels.viewsLabel}
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={view === "tee"}
+          className={view === "tee" ? "is-active" : undefined}
+          onClick={() => chooseView("tee")}
+        >
+          {labels.viewTee}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={view === "trousers"}
+          className={view === "trousers" ? "is-active" : undefined}
+          onClick={() => chooseView("trousers")}
+        >
+          {labels.viewTrousers}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={view === "set"}
+          className={view === "set" ? "is-active" : undefined}
+          onClick={() => chooseView("set")}
+        >
+          {labels.viewSet}
+        </button>
+      </div>
+
+      <div className="sfit-grid">
+        <div className="sfit-stage-wrap">
+          <div className="sfit-stage">
+            <div
+              className="sfit-canvas"
+              ref={hostRef}
+              role="img"
+              aria-label={labels.canvasAlt}
+            />
+
+            <div
+              className="sfit-fallback"
+              aria-hidden={status !== "fallback"}
+            >
+              <Image
+                src="/work/sila/fabric.jpg"
+                alt={status === "fallback" ? labels.fallbackAlt : ""}
+                fill
+                sizes="(max-width: 900px) 94vw, 58vw"
+              />
+              {status === "fallback" ? (
+                <span>{labels.fallbackNote}</span>
+              ) : null}
+            </div>
+
+            {status === "loading" ? (
+              <div className="sfit-loading" role="status">
+                <span aria-hidden="true" />
+                {labels.loading}
+              </div>
+            ) : null}
+
+            <div className="sfit-topline">
+              <span className="sfit-live">
+                <i aria-hidden="true" />
+                {labels.live}
+              </span>
+              {status === "ready" ? (
+                <button
+                  type="button"
+                  className="sfit-pause"
+                  onClick={togglePause}
+                  aria-pressed={paused}
+                >
+                  {paused ? labels.play : labels.pause}
+                </button>
+              ) : null}
+            </div>
+
+            {status === "ready"
+              ? (view === "tee" ? tee : view === "trousers" ? trousers : null)
+                  ?.hotspots.map((spot) => (
+                    <button
+                      key={spot.id}
+                      type="button"
+                      ref={(node) => {
+                        markerRefs.current[spot.id] = node;
+                      }}
+                      className={`sfit-marker${
+                        activeSpot === spot.id ? " is-active" : ""
+                      }`}
+                      aria-label={`${labels.detailsAria}: ${spot.title}`}
+                      aria-pressed={activeSpot === spot.id}
+                      onClick={() => toggleSpot(spot.id)}
+                    >
+                      {spot.num}
+                    </button>
+                  ))
+              : null}
+
+            {status === "ready" ? (
+              <div className="sfit-hint" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                >
+                  <path d="M4 12h16" />
+                  <path d="m7 9-3 3 3 3M17 9l3 3-3 3" />
+                </svg>
+                {labels.drag}
+              </div>
+            ) : null}
+
+            {status === "ready" ? (
+              <div className="sfit-controls" aria-label={labels.controlsLabel}>
+                <div className="sfit-control-group">
+                  <button type="button" onClick={() => flip("front")}>
+                    {labels.front}
+                  </button>
+                  <button type="button" onClick={() => flip("back")}>
+                    {labels.back}
+                  </button>
+                </div>
+                <div className="sfit-control-group">
+                  <button
+                    type="button"
+                    onClick={() => zoomBy(1.22)}
+                    aria-label={labels.zoomIn}
+                  >
+                    +
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => zoomBy(0.82)}
+                    aria-label={labels.zoomOut}
+                  >
+                    −
+                  </button>
+                  <button
+                    type="button"
+                    onClick={resetView}
+                    aria-label={labels.reset}
+                  >
+                    ⟲
+                  </button>
+                </div>
+              </div>
+            ) : null}
+          </div>
+          <p className="sfit-zoom-note">{labels.zoomHint}</p>
+        </div>
+
+        <aside className="sfit-panel">
+          {view === "set" ? (
+            <>
+              <span className="sfit-kicker">{labels.setKicker}</span>
+              <h2 className="sfit-name">{labels.setName}</h2>
+              <span className="sfit-price">{labels.setPrice}</span>
+              <p className="sfit-desc">{labels.setDescription}</p>
+            </>
+          ) : (
+            <>
+              <span className="sfit-kicker">{activeGarment.kicker}</span>
+              <h2 className="sfit-name">{activeGarment.name}</h2>
+              <span className="sfit-price">{activeGarment.price}</span>
+              <p className="sfit-desc">{activeGarment.description}</p>
+              <dl className="sfit-specs">
+                {activeGarment.specs.map((spec) => (
+                  <div key={spec.label}>
+                    <dt>{spec.label}</dt>
+                    <dd>{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+
+          <div className="sfit-swatches">
+            {view !== "trousers" ? (
+              <div className="sfit-swatch-group">
+                <span className="sfit-swatch-label">
+                  {labels.colorLabel} · {tee.name}
+                </span>
+                <div
+                  className="sfit-swatch-row"
+                  role="group"
+                  aria-label={`${labels.paletteLabel}: ${tee.name}`}
+                >
+                  {tee.colors.map((color, index) => (
+                    <button
+                      key={color.name}
+                      type="button"
+                      className={index === teeColor ? "is-active" : undefined}
+                      style={{ backgroundColor: color.hex }}
+                      aria-label={`${labels.colorLabel}: ${color.name}`}
+                      aria-pressed={index === teeColor}
+                      onClick={() => chooseTeeColor(index)}
+                    >
+                      <span>{color.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {view !== "tee" ? (
+              <div className="sfit-swatch-group">
+                <span className="sfit-swatch-label">
+                  {labels.colorLabel} · {trousers.name}
+                </span>
+                <div
+                  className="sfit-swatch-row"
+                  role="group"
+                  aria-label={`${labels.paletteLabel}: ${trousers.name}`}
+                >
+                  {trousers.colors.map((color, index) => (
+                    <button
+                      key={color.name}
+                      type="button"
+                      className={
+                        index === trouserColor ? "is-active" : undefined
+                      }
+                      style={{ backgroundColor: color.hex }}
+                      aria-label={`${labels.colorLabel}: ${color.name}`}
+                      aria-pressed={index === trouserColor}
+                      onClick={() => chooseTrouserColor(index)}
+                    >
+                      <span>{color.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </aside>
+      </div>
+
+      <section className="sfit-details" aria-labelledby="sfit-details-title">
+        <div className="sfit-details-head">
+          <h3 id="sfit-details-title">{labels.detailsKicker}</h3>
+          <p>{labels.detailsHint}</p>
+        </div>
+        <div className="sfit-detail-grid">
+          {(view === "set"
+            ? [tee, trousers]
+            : [activeGarment]
+          ).map((garment) =>
+            garment.hotspots.map((spot) => (
+              <button
+                key={spot.id}
+                type="button"
+                className={`sfit-detail${
+                  activeSpot === spot.id ? " is-active" : ""
+                }`}
+                aria-pressed={activeSpot === spot.id}
+                onClick={() => toggleSpot(spot.id)}
+              >
+                <span className="sfit-detail-num">{spot.num}</span>
+                <span className="sfit-detail-copy">
+                  <strong>{spot.title}</strong>
+                  <small>{spot.body}</small>
+                </span>
+              </button>
+            )),
+          )}
+        </div>
+      </section>
+
+      <section className="sfit-measure" aria-label={labels.measureTitle}>
+        <div className="sfit-measure-head">
+          <h3>{labels.measureTitle}</h3>
+          <p>{labels.measureNote}</p>
+        </div>
+        <div className="sfit-measure-grid">
+          {(view === "set" ? [tee, trousers] : [activeGarment]).map(
+            (garment) => (
+              <article className="sfit-measure-card" key={garment.key}>
+                <header>
+                  <span>{garment.kicker}</span>
+                  <strong>{garment.measureTitle}</strong>
+                </header>
+                <ul className="sfit-measure-list">
+                  {garment.measurements.map((measure) => (
+                    <li key={measure.label}>
+                      <span>{measure.label}</span>
+                      <strong>
+                        {measure.value}
+                        <small> cm</small>
+                      </strong>
+                    </li>
+                  ))}
+                </ul>
+                <div className="sfit-chart">
+                  <span className="sfit-chart-title">{garment.chart.title}</span>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">cm</th>
+                        {garment.chart.columns.map((column) => (
+                          <th scope="col" key={column}>
+                            {column}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {garment.chart.rows.map((row) => (
+                        <tr key={row.label}>
+                          <th scope="row">{row.label}</th>
+                          {row.values.map((value, index) => (
+                            <td key={`${row.label}-${index}`}>{value}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            ),
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

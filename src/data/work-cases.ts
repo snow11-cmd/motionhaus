@@ -340,13 +340,13 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
   },
   sila: {
     en: {
-      headline: "Cloth that moves before you do.",
+      headline: "Garments you can turn before you buy.",
       intro:
-        "Sila is a fictional clothing label built around one idea: let people touch the fabric online. Its hero is a real-time 3D drape — rendered in the browser, turned by hand, recoloured with a tap — followed by a tight editorial collection.",
+        "Sila is a fictional clothing label built around one idea: let people inspect the garment online. Inside the page sits a 3D fit room — a heavyweight T-shirt and relaxed trousers you can turn, flip, zoom and recolour — followed by a tight editorial collection.",
       brief: {
         title: "The brief",
         body: [
-          "Most fashion sites show still images and ask you to imagine the drape. Sila was a chance to add motion and materiality: a 3D study that feels like silk in a dark studio, not a spinning product mockup.",
+          "Most fashion sites show still images and ask you to imagine the fit. Sila was a chance to add motion and materiality: real garment geometry in a neutral studio, not a spinning product mockup.",
           "Just as important: the page had to stay quick and honest — clear concept labelling, real editorial photography and an enquiry path instead of a pretend checkout.",
         ],
       },
@@ -355,7 +355,7 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
         points: [
           {
             title: "A 3D scene with a job",
-            body: "The cloth responds to drag and colour changes. It is the hero, not a gimmick, and it falls back to a still image for reduced motion or no WebGL.",
+            body: "The tee and trousers respond to drag, flip, zoom and colour changes. Numbered hotspots call out seams and construction, sizes and measurements sit beside the viewer, and it falls back to a still image for reduced motion or no WebGL.",
           },
           {
             title: "Quiet fashion typography",
@@ -369,11 +369,15 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
       },
       inside: {
         kicker: "Inside the build",
-        title: "One drape, four looks, no fake cart.",
+        title: "A fit room, a cloth study, four looks, no fake cart.",
         items: [
           {
+            title: "Interactive 3D fit room",
+            body: "Procedurally built T-shirt and trousers with ribbed collar, waistband, pockets and creases — turnable, flippable, zoomable, in several colourways each, with hotspots, measurements and size charts.",
+          },
+          {
             title: "Interactive 3D drape",
-            body: "A hand-built parametric cloth surface with real-time folds, warm studio lighting and four colourways you can switch.",
+            body: "A hand-built parametric cloth surface with real-time folds, cool studio lighting and four colourways you can switch.",
           },
           {
             title: "Collection rail",
@@ -391,13 +395,13 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
       },
     },
     ar: {
-      headline: "قماشٌ يتحرّك قبلك.",
+      headline: "قطعٌ تديرها بيدك قبل أن تشتريها.",
       intro:
-        "صلة علامة ملابس افتراضية تقوم على فكرة واحدة: دع الناس يلمسون القماش عبر الإنترنت. بطل الصفحة ستارة ثلاثية الأبعاد تُرسم مباشرة في المتصفح — تديرها بيدك وتغيّر لونها بلمسة — ثم تتبعها تشكيلة تحريرية مكثفة.",
+        "صلة علامة ملابس افتراضية تقوم على فكرة واحدة: دع الناس يفحصون القطعة عبر الإنترنت. وداخل الصفحة غرفة قياس ثلاثية الأبعاد — تيشيرت ثقيل الوزن وبنطلون مريح يمكنك تدويرهما وقلبهما وتكبيرهما وتغيير ألوانهما — ثم تتبعها تشكيلة تحريرية مكثفة.",
       brief: {
         title: "الفكرة",
         body: [
-          "معظم مواقع الأزياء تعرض صورًا ثابتة وتطلب منك أن تتخيل انسياب القماش. كانت صلة فرصة لإضافة الحركة والملمس: دراسة ثلاثية الأبعاد تشبه الحرير في استوديو مظلم، لا مجسم منتج يدور بلا معنى.",
+          "معظم مواقع الأزياء تعرض صورًا ثابتة وتطلب منك أن تتخيّل المقاس. كانت صلة فرصة لإضافة الحركة والملمس: هندسة قطع حقيقية في استوديو محايد، لا مجسّم منتج يدور بلا معنى.",
           "وبنفس الأهمية: أن تبقى الصفحة سريعة وصادقة — تنويه واضح بأنه نموذج، صور تحريرية حقيقية، ومسار استفسار بدل سلة شراء وهمية.",
         ],
       },
@@ -406,7 +410,7 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
         points: [
           {
             title: "مشهد ثلاثي الأبعاد له وظيفة",
-            body: "القماش يتفاعل مع السحب وتغيير اللون. هو البطل لا مجرد زينة، مع صورة ثابتة بديلة عند تقليل الحركة أو غياب WebGL.",
+            body: "التيشيرت والبنطلون يتفاعلان مع السحب والقلب والتكبير وتغيير اللون. ونقاط معلّمة تبرز الخياطة والبناء، وبجانب العارض المقاسات وجداول الأحجام، مع صورة ثابتة بديلة عند تقليل الحركة أو غياب WebGL.",
           },
           {
             title: "طباعة أزياء هادئة",
@@ -420,11 +424,15 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
       },
       inside: {
         kicker: "داخل التصميم",
-        title: "ستارة واحدة، أربع إطلالات، وبلا سلة وهمية.",
+        title: "غرفة قياس، ودراسة قماش، وأربع إطلالات، وبلا سلة وهمية.",
         items: [
           {
-            title: "ستارة ثلاثية الأبعاد تفاعلية",
-            body: "سطح قماش مبني رياضيًا بطيات حيّة وإضاءة استوديو دافئة وأربع درجات لون يمكن تبديلها.",
+            title: "غرفة قياس ثلاثية الأبعاد تفاعلية",
+            body: "تيشيرت وبنطلون مبنيان هندسيًا بياقة مضلّعة وخصر وجيوب وكسرات — يمكن تدويرهما وقلبهما وتكبيرهما بدرجات ألوان عديدة لكل قطعة، مع نقاط تفصيل ومقاسات وجداول أحجام.",
+          },
+          {
+            title: "ستارة قماش ثلاثية الأبعاد تفاعلية",
+            body: "سطح قماش مبني رياضيًا بطيات حيّة وإضاءة استوديو هادئة وأربع درجات لون يمكن تبديلها.",
           },
           {
             title: "رفّ التشكيلة",
