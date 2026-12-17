@@ -136,7 +136,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       }
 
       renderer = gl;
-      gl.setClearColor(0xd9d6cf, 1);
+      gl.setClearColor(0xbfbcb2, 1);
       gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       gl.toneMapping = THREE.ACESFilmicToneMapping;
       gl.toneMappingExposure = 0.96;
@@ -150,7 +150,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       hostEl.appendChild(gl.domElement);
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xd9d6cf);
+      scene.background = new THREE.Color(0xbfbcb2);
 
       const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
       camera.position.set(0, 0.4, 7.2);
