@@ -152,8 +152,8 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0xbfbcb2);
 
-      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-      camera.position.set(0, 0.4, 7.2);
+      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+      camera.position.set(0, 0.35, 8.4);
       camera.lookAt(0, 0.05, 0);
 
       // Neutral studio IBL — no warm cast, so the colourways read true.
@@ -190,38 +190,67 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       rim.position.set(-1.4, 3.0, -4.4);
       scene.add(rim);
 
-      // Soft contact shadow under the pieces.
-      const shadowCanvas = document.createElement("canvas");
-      shadowCanvas.width = 256;
-      shadowCanvas.height = 256;
-      const context = shadowCanvas.getContext("2d");
-      if (context) {
-        const gradient = context.createRadialGradient(
-          128,
-          128,
-          10,
-          128,
-          128,
-          124,
-        );
-        gradient.addColorStop(0, "rgba(31, 30, 27, 0.34)");
-        gradient.addColorStop(0.55, "rgba(31, 30, 27, 0.13)");
-        gradient.addColorStop(1, "rgba(31, 30, 27, 0)");
-        context.fillStyle = gradient;
-        context.fillRect(0, 0, 256, 256);
-        const shadowMap = new THREE.CanvasTexture(shadowCanvas);
-        const shadowGeo = new THREE.PlaneGeometry(7.4, 3.2);
-        const shadowMat = new THREE.MeshBasicMaterial({
-          map: shadowMap,
-          transparent: true,
-          depthWrite: false,
-        });
-        const shadow = new THREE.Mesh(shadowGeo, shadowMat);
-        shadow.rotation.x = -Math.PI / 2;
-        shadow.position.set(0, -2.16, 0);
-        scene.add(shadow);
-        disposables.push(shadowMap, shadowGeo, shadowMat);
+      // Seamless studio sweep: floor curving into the back wall, catching
+      // real cast shadows like a product-photography cyclorama.
+      const bgCanvas = document.createElement("canvas");
+      bgCanvas.width = 16;
+      bgCanvas.height = 512;
+      const bgContext = bgCanvas.getContext("2d");
+      if (bgContext) {
+        const bgGradient = bgContext.createLinearGradient(0, 0, 0, 512);
+        bgGradient.addColorStop(0, "#eae8e2");
+        bgGradient.addColorStop(0.55, "#d0cdc4");
+        bgGradient.addColorStop(1, "#b4b1a7");
+        bgContext.fillStyle = bgGradient;
+        bgContext.fillRect(0, 0, 16, 512);
       }
+      const bgTexture = new THREE.CanvasTexture(bgCanvas);
+      bgTexture.colorSpace = THREE.SRGBColorSpace;
+      scene.background = bgTexture;
+      disposables.push(bgTexture);
+
+      const sweepProfile: Array<[number, number]> = [
+        [7, -2.05],
+        [1, -2.05],
+        [-1, -2.05],
+      ];
+      for (let i = 1; i <= 8; i += 1) {
+        const angle = (i / 8) * (Math.PI / 2);
+        sweepProfile.push([
+          -1 - 1.4 * Math.sin(angle),
+          -2.05 + 1.4 * (1 - Math.cos(angle)),
+        ]);
+      }
+      sweepProfile.push([-2.4, 0.6], [-2.4, 4]);
+      const sweepPositions: number[] = [];
+      const sweepIndices: number[] = [];
+      sweepProfile.forEach(([z, y]) => {
+        sweepPositions.push(-8, y, z, 8, y, z);
+      });
+      for (let row = 0; row < sweepProfile.length - 1; row += 1) {
+        const a = row * 2;
+        const b = a + 1;
+        const c = a + 2;
+        const d = a + 3;
+        sweepIndices.push(a, c, b, b, c, d);
+      }
+      const sweepGeo = new THREE.BufferGeometry();
+      sweepGeo.setAttribute(
+        "position",
+        new THREE.Float32BufferAttribute(sweepPositions, 3),
+      );
+      sweepGeo.setIndex(sweepIndices);
+      sweepGeo.computeVertexNormals();
+      const sweepMat = new THREE.MeshStandardMaterial({
+        color: 0xdedbd3,
+        roughness: 0.97,
+        metalness: 0,
+        side: THREE.DoubleSide,
+      });
+      const sweep = new THREE.Mesh(sweepGeo, sweepMat);
+      sweep.receiveShadow = true;
+      scene.add(sweep);
+      disposables.push(sweepGeo, sweepMat);
 
       // Procedural cloth bump: woven threads, soft drape streaks, speckle.
       const fabricCanvas = document.createElement("canvas");
@@ -275,9 +304,49 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       const fabricBump = new THREE.CanvasTexture(fabricCanvas);
       fabricBump.wrapS = THREE.RepeatWrapping;
       fabricBump.wrapT = THREE.RepeatWrapping;
-      fabricBump.repeat.set(6, 3);
+      fabricBump.repeat.set(10, 5);
       fabricBump.anisotropy = 4;
       disposables.push(fabricBump);
+
+      // Near-white woven colour map: subtle tone variation in the cloth.
+      const clothCanvas = document.createElement("canvas");
+      clothCanvas.width = 256;
+      clothCanvas.height = 256;
+      const clothContext = clothCanvas.getContext("2d");
+      if (clothContext) {
+        clothContext.fillStyle = "#f5f5f2";
+        clothContext.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 2) {
+          clothContext.fillStyle =
+            y % 4 === 0 ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.06)";
+          clothContext.fillRect(0, y, 256, 1);
+        }
+        for (let i = 0; i < 30; i += 1) {
+          const streakX = Math.random() * 256;
+          const streakW = 4 + Math.random() * 12;
+          const streak = clothContext.createLinearGradient(
+            streakX,
+            0,
+            streakX + streakW,
+            0,
+          );
+          streak.addColorStop(0, "rgba(0,0,0,0)");
+          streak.addColorStop(
+            0.5,
+            i % 2 === 0 ? "rgba(60,60,60,0.07)" : "rgba(255,255,255,0.09)",
+          );
+          streak.addColorStop(1, "rgba(0,0,0,0)");
+          clothContext.fillStyle = streak;
+          clothContext.fillRect(streakX, 0, streakW, 256);
+        }
+      }
+      const clothMap = new THREE.CanvasTexture(clothCanvas);
+      clothMap.wrapS = THREE.RepeatWrapping;
+      clothMap.wrapT = THREE.RepeatWrapping;
+      clothMap.repeat.set(10, 5);
+      clothMap.anisotropy = 4;
+      clothMap.colorSpace = THREE.SRGBColorSpace;
+      disposables.push(clothMap);
 
       const fabricMaterial = (
         hex: string,
@@ -291,8 +360,9 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           sheen,
           sheenRoughness: 0.55,
           sheenColor: new THREE.Color(hex),
+          map: clothMap,
           bumpMap: fabricBump,
-          bumpScale: 0.25,
+          bumpScale: 0.5,
           side: THREE.DoubleSide,
         });
 
@@ -305,7 +375,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         roughness: 0.8,
         metalness: 0,
         bumpMap: fabricBump,
-        bumpScale: 0.2,
+        bumpScale: 0.35,
       });
       const trouserFabric = fabricMaterial(trouserColorRef.current, 0.8, 0.3);
       const trouserTrim = new THREE.MeshStandardMaterial({
@@ -313,7 +383,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         roughness: 0.86,
         metalness: 0,
         bumpMap: fabricBump,
-        bumpScale: 0.2,
+        bumpScale: 0.35,
       });
 
       const teeGroup = buildGarment(THREE, "tee", teeFabric, teeTrim);
@@ -544,7 +614,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           (rotXRef.current - turntable.rotation.x) * Math.min(1, dt * 6);
 
         const base =
-          viewRef.current === "set" ? 8.9 : viewRef.current === "tee" ? 7.0 : 7.5;
+          viewRef.current === "set" ? 10.2 : viewRef.current === "tee" ? 8.0 : 8.6;
         const narrow = camera.aspect < 0.86 ? 1.16 : 1;
         const targetZ = (base * narrow) / zoomRef.current;
         camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 4);

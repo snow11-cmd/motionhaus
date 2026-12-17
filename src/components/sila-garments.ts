@@ -139,9 +139,11 @@ function teeSection(theta: number, s: number) {
   const hemWeight = 1 - s;
   const fold =
     1 +
-    (0.018 + 0.03 * hemWeight) * Math.sin(theta * 3 + s * 4.6) +
+    (0.018 + 0.032 * hemWeight) * Math.sin(theta * 3 + s * 4.6) +
     0.008 * Math.sin(theta * 5 - s * 3.2) +
-    0.012 * hemWeight * Math.sin(theta * 7 + s * 9);
+    0.012 * hemWeight * Math.sin(theta * 7 + s * 9) +
+    0.011 * hemWeight * Math.sin(theta * 11 + s * 22) +
+    0.007 * Math.sin(theta * 17 - s * 30 + 1.7);
   const rx = teeRx(s);
   const rz = teeRz(s);
   return {
@@ -174,12 +176,37 @@ function buildTee(
     const innerX = TEE_NECK_RX * signedPow(Math.cos(theta), 0.86);
     const innerZ = TEE_NECK_RZ * signedPow(Math.sin(theta), 0.86);
     const outerY =
-      TEE_SHOULDER - 0.09 * Math.pow(Math.abs(Math.cos(theta)), 1.6);
+      TEE_SHOULDER - 0.16 * Math.pow(Math.abs(Math.cos(theta)), 1.6);
     const y =
       lerp(outerY, TEE_NECK_Y, t) + 0.018 * Math.sin(Math.PI * t);
     return [lerp(outer.x, innerX, t), y, lerp(outer.z, innerZ, t)];
   });
   addMesh(three, group, shoulder, fabric);
+
+  // Dark inner neck shadow so the opening reads with depth.
+  const neckDisc = new three.Mesh(
+    new three.CircleGeometry(0.26, 40),
+    trim,
+  );
+  neckDisc.rotation.x = -Math.PI / 2;
+  neckDisc.scale.set(1, TEE_NECK_RZ / TEE_NECK_RX, 1);
+  neckDisc.position.set(0, TEE_NECK_Y - 0.055, 0);
+  neckDisc.receiveShadow = true;
+  group.add(neckDisc);
+
+  // Ribbed collar band hugging the neckline.
+  const collarBand = gridGeometry(three, 88, 3, (u, v) => {
+    const theta = u * TAU;
+    const t = v * 0.24;
+    const outer = teeSection(theta, 1);
+    const innerX = TEE_NECK_RX * signedPow(Math.cos(theta), 0.86) * 1.01;
+    const innerZ = TEE_NECK_RZ * signedPow(Math.sin(theta), 0.86) * 1.01;
+    const outerY =
+      TEE_SHOULDER - 0.16 * Math.pow(Math.abs(Math.cos(theta)), 1.6);
+    const y = lerp(TEE_NECK_Y + 0.012, outerY, t) + 0.02 * Math.sin(Math.PI * t);
+    return [lerp(innerX, outer.x, t), y, lerp(innerZ, outer.z, t)];
+  });
+  addMesh(three, group, collarBand, trim);
 
   // Ribbed crew collar.
   const collarPoints: THREE.Vector3[] = [];
@@ -201,8 +228,8 @@ function buildTee(
   );
 
   // Short sleeves, built on the right and mirrored to the left.
-  const sleeveStart = new three.Vector3(0.58, 0.77, 0);
-  const sleeveEnd = new three.Vector3(1.34, 0.14, 0);
+  const sleeveStart = new three.Vector3(0.66, 0.74, 0);
+  const sleeveEnd = new three.Vector3(1.3, 0.36, 0);
   const axis = sleeveEnd.clone().sub(sleeveStart);
   const direction = axis.clone().normalize();
   const lift = new three.Vector3(-direction.y, direction.x, 0).normalize();
@@ -214,8 +241,8 @@ function buildTee(
       .clone()
       .addScaledVector(axis, t)
       .add(new three.Vector3(0, -0.06 * Math.sin(Math.PI * t), 0));
-    const radius = lerp(0.28, 0.23, t);
-    const depth = lerp(0.255, 0.205, t);
+    const radius = lerp(0.27, 0.215, t);
+    const depth = lerp(0.24, 0.195, t);
     const ripple =
       1 + 0.018 * Math.sin(theta * 3 + t * 4) + 0.01 * Math.sin(theta * 6 - t * 5);
     const x =
@@ -239,9 +266,9 @@ function buildTee(
       .add(new three.Vector3(0, -0.06 * Math.sin(Math.PI), 0));
     sleeveHemPoints.push(
       new three.Vector3(
-        center.x + lift.x * 0.23 * Math.cos(theta),
-        center.y + lift.y * 0.23 * Math.cos(theta),
-        center.z + 0.205 * Math.sin(theta),
+        center.x + lift.x * 0.215 * Math.cos(theta),
+        center.y + lift.y * 0.215 * Math.cos(theta),
+        center.z + 0.195 * Math.sin(theta),
       ),
     );
   }
@@ -308,18 +335,19 @@ function hipRz(s: number) {
 function hipSection(theta: number, s: number) {
   const fold =
     1 + 0.009 * Math.sin(theta * 3 - s * 2.4) + 0.004 * Math.sin(theta * 5 + s);
+  const taper = 1 - 0.16 * smooth((s - 0.65) / 0.35);
   return {
-    x: hipRx(s) * fold * signedPow(Math.cos(theta), 0.85),
-    z: hipRz(s) * fold * signedPow(Math.sin(theta), 0.85),
-    y: 1.52 - s,
+    x: hipRx(s) * fold * taper * signedPow(Math.cos(theta), 0.85),
+    z: hipRz(s) * fold * taper * signedPow(Math.sin(theta), 0.85),
+    y: 1.52 - 1.12 * s,
   };
 }
 
 function legSection(sign: number, theta: number, v: number, grow = 1) {
   const y = TROUSER_HEM + 2.7 * v;
-  const centerX = 0.435 + 0.025 * (1 - v);
-  const rx = (0.325 + 0.085 * Math.pow(v, 1.5)) * grow;
-  const rz = (0.33 + 0.075 * Math.pow(v, 1.3)) * grow;
+  const centerX = 0.44 + 0.02 * v;
+  const rx = (0.34 + 0.09 * Math.pow(v, 1.5)) * grow;
+  const rz = (0.34 + 0.08 * Math.pow(v, 1.3)) * grow;
   const stacking =
     1 -
     0.02 * Math.exp(-Math.pow((v - 0.06) / 0.05, 2)) -
@@ -356,6 +384,14 @@ function buildTrousers(
     return [point.x, 1.52 + 0.2 * v, point.z];
   });
   addMesh(three, group, waistband, fabric);
+
+  // Dark inner waist shadow so the opening reads with depth.
+  const waistDisc = new three.Mesh(new three.CircleGeometry(0.82, 48), trim);
+  waistDisc.rotation.x = -Math.PI / 2;
+  waistDisc.scale.set(1, 0.48, 1);
+  waistDisc.position.set(0, 1.7, 0);
+  waistDisc.receiveShadow = true;
+  group.add(waistDisc);
 
   const waistTopPoints: THREE.Vector3[] = [];
   for (let i = 0; i < 80; i += 1) {
@@ -419,6 +455,24 @@ function buildTrousers(
   const seam = new three.TubeGeometry(seamCurve, 36, 0.009, 6, false);
   addMesh(three, group, seam, trim);
   addMesh(three, group, seam, trim, { mirror: true });
+
+  // Pressed front creases.
+  const creasePoints: THREE.Vector3[] = [];
+  for (let i = 0; i <= 10; i += 1) {
+    const v = 0.12 + 0.76 * (i / 10);
+    const section = legSection(1, Math.PI / 2, v);
+    creasePoints.push(
+      new three.Vector3(section.x, section.y, section.z + 0.004),
+    );
+  }
+  const creaseCurve = new three.CatmullRomCurve3(
+    creasePoints,
+    false,
+    "centripetal",
+  );
+  const crease = new three.TubeGeometry(creaseCurve, 36, 0.008, 6, false);
+  addMesh(three, group, crease, trim);
+  addMesh(three, group, crease, trim, { mirror: true });
 
   // Belt loops.
   const loopGeometry = new three.BoxGeometry(0.052, 0.26, 0.022);
