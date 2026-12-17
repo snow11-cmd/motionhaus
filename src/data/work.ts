@@ -66,7 +66,7 @@ export const workProjects: WorkProject[] = [
       en: "One-page bilingual café concept",
       ar: "موقع نموذج لمقهى من صفحة واحدة وبلغتين",
     },
-    accent: "#a8790b",
+    accent: "#8a6408",
     stage: "#fbf5e6",
   },
   {

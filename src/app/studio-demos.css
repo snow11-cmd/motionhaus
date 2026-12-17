@@ -70,7 +70,7 @@
   --dm-ink: #2a1c0e;
   --dm-soft: #6f5b3e;
   --dm-line: rgba(42, 28, 14, 0.16);
-  --dm-accent: #a8790b;
+  --dm-accent: #8a6408;
   --dm-accent-light: #f2c14e;
   --dm-deep: #241709;
   background: var(--dm-bg);
@@ -84,7 +84,7 @@
   --dm-ink: #2a1c0e;
   --dm-soft: #6f5b3e;
   --dm-line: rgba(42, 28, 14, 0.16);
-  --dm-accent: #a8790b;
+  --dm-accent: #8a6408;
   --dm-accent-light: #f2c14e;
   --dm-deep: #241709;
 }
@@ -243,10 +243,6 @@
 .dm-hero-title em {
   color: var(--dm-accent);
   font-style: italic;
-}
-
-.dm-nour .dm-hero-title em {
-  color: var(--dm-accent);
 }
 
 .dm-atelier .dm-hero-title em {
@@ -3566,7 +3562,7 @@ html[lang="ar"] .sil-title {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: rgba(241, 240, 234, 0.62);
+  color: rgba(20, 22, 27, 0.62);
   font-family: var(--al-font-mono);
   font-size: 9px;
   letter-spacing: 0.07em;
@@ -3578,7 +3574,7 @@ html[lang="ar"] .sil-title {
 .sfit-hint svg {
   width: 15px;
   height: 15px;
-  color: #9fb0ff;
+  color: #0b20a8;
 }
 
 .sfit-controls {

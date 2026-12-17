@@ -139,7 +139,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       gl.setClearColor(0xebe8e1, 1);
       gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       gl.toneMapping = THREE.ACESFilmicToneMapping;
-      gl.toneMappingExposure = 1.02;
+      gl.toneMappingExposure = 0.96;
       gl.outputColorSpace = THREE.SRGBColorSpace;
       gl.shadowMap.enabled = true;
       gl.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -161,6 +161,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       const room = new RoomEnvironment();
       envTexture = pmrem.fromScene(room, 0.04).texture;
       scene.environment = envTexture;
+      scene.environmentIntensity = 0.55;
       pmrem.dispose();
       disposables.push(envTexture);
 
@@ -233,20 +234,20 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           metalness: 0,
           sheen,
           sheenRoughness: 0.55,
-          sheenColor: new THREE.Color(0xffffff),
+          sheenColor: new THREE.Color(hex),
           side: THREE.DoubleSide,
         });
 
       const trimColor = (hex: string) =>
         new THREE.Color(hex).multiplyScalar(0.78);
 
-      const teeFabric = fabricMaterial(teeColorRef.current, 0.72, 1);
+      const teeFabric = fabricMaterial(teeColorRef.current, 0.72, 0.4);
       const teeTrim = new THREE.MeshStandardMaterial({
         color: trimColor(teeColorRef.current),
         roughness: 0.8,
         metalness: 0,
       });
-      const trouserFabric = fabricMaterial(trouserColorRef.current, 0.8, 0.55);
+      const trouserFabric = fabricMaterial(trouserColorRef.current, 0.8, 0.3);
       const trouserTrim = new THREE.MeshStandardMaterial({
         color: trimColor(trouserColorRef.current),
         roughness: 0.86,
@@ -287,8 +288,8 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       // View staging.
       const teeHome = new THREE.Vector3(0, 0.16, 0);
       const trouserHome = new THREE.Vector3(0, -0.08, 0);
-      const teeSet = new THREE.Vector3(-1.0, 0.42, 0.32);
-      const trouserSet = new THREE.Vector3(1.0, 0.12, -0.28);
+      const teeSet = new THREE.Vector3(-0.92, 0.42, 0.32);
+      const trouserSet = new THREE.Vector3(0.92, 0.12, -0.28);
       const lookTarget = new THREE.Vector3(0, 0.08, 0);
 
       const applyView = (mode: FitView) => {
@@ -297,8 +298,8 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         trouserGroup.visible = mode !== "tee";
         teeGroup.position.copy(set ? teeSet : teeHome);
         trouserGroup.position.copy(set ? trouserSet : trouserHome);
-        teeGroup.scale.setScalar(set ? 0.8 : 1);
-        trouserGroup.scale.setScalar(set ? 0.86 : 1);
+        teeGroup.scale.setScalar(set ? 0.78 : 1);
+        trouserGroup.scale.setScalar(set ? 0.84 : 1);
         lookTarget.set(0, mode === "trousers" ? -0.06 : set ? 0.2 : 0.1, 0);
       };
       applyView("tee");
@@ -485,8 +486,10 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         }
         const colorEase = Math.min(1, dt * 6);
         teeFabric.color.lerp(teeTarget, colorEase);
+        teeFabric.sheenColor.copy(teeFabric.color);
         teeTrim.color.lerp(teeTrimTarget, colorEase);
         trouserFabric.color.lerp(trouserTarget, colorEase);
+        trouserFabric.sheenColor.copy(trouserFabric.color);
         trouserTrim.color.lerp(trouserTrimTarget, colorEase);
 
         time += dt;
