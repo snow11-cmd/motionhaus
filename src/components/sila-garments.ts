@@ -136,10 +136,12 @@ function teeRz(s: number) {
 }
 
 function teeSection(theta: number, s: number) {
+  const hemWeight = 1 - s;
   const fold =
     1 +
-    (0.01 + 0.016 * (1 - s)) * Math.sin(theta * 3 + s * 4.6) +
-    0.005 * Math.sin(theta * 5 - s * 3.2);
+    (0.018 + 0.03 * hemWeight) * Math.sin(theta * 3 + s * 4.6) +
+    0.008 * Math.sin(theta * 5 - s * 3.2) +
+    0.012 * hemWeight * Math.sin(theta * 7 + s * 9);
   const rx = teeRx(s);
   const rz = teeRz(s);
   return {
@@ -172,7 +174,7 @@ function buildTee(
     const innerX = TEE_NECK_RX * signedPow(Math.cos(theta), 0.86);
     const innerZ = TEE_NECK_RZ * signedPow(Math.sin(theta), 0.86);
     const outerY =
-      TEE_SHOULDER - 0.055 * Math.pow(Math.abs(Math.cos(theta)), 1.6);
+      TEE_SHOULDER - 0.09 * Math.pow(Math.abs(Math.cos(theta)), 1.6);
     const y =
       lerp(outerY, TEE_NECK_Y, t) + 0.018 * Math.sin(Math.PI * t);
     return [lerp(outer.x, innerX, t), y, lerp(outer.z, innerZ, t)];
@@ -212,9 +214,10 @@ function buildTee(
       .clone()
       .addScaledVector(axis, t)
       .add(new three.Vector3(0, -0.06 * Math.sin(Math.PI * t), 0));
-    const radius = lerp(0.31, 0.27, t);
-    const depth = lerp(0.28, 0.235, t);
-    const ripple = 1 + 0.018 * Math.sin(theta * 3 + t * 4);
+    const radius = lerp(0.28, 0.23, t);
+    const depth = lerp(0.255, 0.205, t);
+    const ripple =
+      1 + 0.018 * Math.sin(theta * 3 + t * 4) + 0.01 * Math.sin(theta * 6 - t * 5);
     const x =
       center.x + lift.x * radius * Math.cos(theta) * ripple;
     const y =
@@ -236,9 +239,9 @@ function buildTee(
       .add(new three.Vector3(0, -0.06 * Math.sin(Math.PI), 0));
     sleeveHemPoints.push(
       new three.Vector3(
-        center.x + lift.x * 0.27 * Math.cos(theta),
-        center.y + lift.y * 0.27 * Math.cos(theta),
-        center.z + 0.235 * Math.sin(theta),
+        center.x + lift.x * 0.23 * Math.cos(theta),
+        center.y + lift.y * 0.23 * Math.cos(theta),
+        center.z + 0.205 * Math.sin(theta),
       ),
     );
   }
@@ -246,7 +249,18 @@ function buildTee(
   addMesh(three, group, sleeveHem, trim);
   addMesh(three, group, sleeveHem, trim, { mirror: true });
 
-  // Bottom hem.
+  // Bottom hem band, then its stitched edge.
+  const hemBand = gridGeometry(three, 88, 2, (u, v) => {
+    const theta = u * TAU;
+    const section = teeSection(theta, v * 0.06);
+    return [
+      section.x * 1.015,
+      lerp(TEE_HEM, TEE_HEM + 0.16, v),
+      section.z * 1.015,
+    ];
+  });
+  addMesh(three, group, hemBand, trim);
+
   const hemPoints: THREE.Vector3[] = [];
   for (let i = 0; i < 72; i += 1) {
     const theta = (i / 72) * TAU;
@@ -306,7 +320,16 @@ function legSection(sign: number, theta: number, v: number, grow = 1) {
   const centerX = 0.435 + 0.025 * (1 - v);
   const rx = (0.325 + 0.085 * Math.pow(v, 1.5)) * grow;
   const rz = (0.33 + 0.075 * Math.pow(v, 1.3)) * grow;
-  const fold = 1 + 0.01 * Math.sin(theta * 2 + v * 3) * (1 - v * 0.4);
+  const stacking =
+    1 -
+    0.02 * Math.exp(-Math.pow((v - 0.06) / 0.05, 2)) -
+    0.012 * Math.exp(-Math.pow((v - 0.16) / 0.06, 2)) -
+    0.008 * Math.exp(-Math.pow((v - 0.55) / 0.12, 2));
+  const fold =
+    (1 +
+      0.016 * Math.sin(theta * 2 + v * 3) * (1 - v * 0.4) +
+      0.006 * Math.sin(theta * 6 - v * 8)) *
+    stacking;
   const crease =
     0.014 *
       Math.exp(-Math.pow(angleDistance(theta, Math.PI / 2), 2) / 0.03) -
@@ -347,6 +370,19 @@ function buildTrousers(
     trim,
   );
 
+  const waistStitchPoints: THREE.Vector3[] = [];
+  for (let i = 0; i < 80; i += 1) {
+    const theta = (i / 80) * TAU;
+    const point = waistPoint(theta, 1.012);
+    waistStitchPoints.push(new three.Vector3(point.x, 1.565, point.z));
+  }
+  addMesh(
+    three,
+    group,
+    closedTube(three, waistStitchPoints, 0.009, 100, 6),
+    trim,
+  );
+
   // Hips: waistband down to the crotch.
   const hips = gridGeometry(three, 80, 28, (u, v) => {
     const theta = u * TAU;
@@ -371,6 +407,18 @@ function buildTrousers(
   });
   addMesh(three, group, rightCuff, trim);
   addMesh(three, group, rightCuff, trim, { mirror: true });
+
+  // Outer leg seams.
+  const seamPoints: THREE.Vector3[] = [];
+  for (let i = 0; i <= 10; i += 1) {
+    const v = 0.08 + 0.77 * (i / 10);
+    const section = legSection(1, 0, v);
+    seamPoints.push(new three.Vector3(section.x + 0.006, section.y, section.z));
+  }
+  const seamCurve = new three.CatmullRomCurve3(seamPoints, false, "centripetal");
+  const seam = new three.TubeGeometry(seamCurve, 36, 0.009, 6, false);
+  addMesh(three, group, seam, trim);
+  addMesh(three, group, seam, trim, { mirror: true });
 
   // Belt loops.
   const loopGeometry = new three.BoxGeometry(0.052, 0.26, 0.022);

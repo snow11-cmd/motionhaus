@@ -136,7 +136,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       }
 
       renderer = gl;
-      gl.setClearColor(0xebe8e1, 1);
+      gl.setClearColor(0xd9d6cf, 1);
       gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       gl.toneMapping = THREE.ACESFilmicToneMapping;
       gl.toneMappingExposure = 0.96;
@@ -150,7 +150,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       hostEl.appendChild(gl.domElement);
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xebe8e1);
+      scene.background = new THREE.Color(0xd9d6cf);
 
       const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
       camera.position.set(0, 0.4, 7.2);
@@ -165,7 +165,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       pmrem.dispose();
       disposables.push(envTexture);
 
-      const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d4ca, 1.05);
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d4ca, 0.55);
       scene.add(hemi);
 
       const key = new THREE.DirectionalLight(0xfff8ee, 2.1);
@@ -223,6 +223,62 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         disposables.push(shadowMap, shadowGeo, shadowMat);
       }
 
+      // Procedural cloth bump: woven threads, soft drape streaks, speckle.
+      const fabricCanvas = document.createElement("canvas");
+      fabricCanvas.width = 256;
+      fabricCanvas.height = 256;
+      const fabricContext = fabricCanvas.getContext("2d");
+      if (fabricContext) {
+        fabricContext.fillStyle = "#808080";
+        fabricContext.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 2) {
+          fabricContext.fillStyle =
+            y % 4 === 0 ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.12)";
+          fabricContext.fillRect(0, y, 256, 1);
+        }
+        for (let x = 0; x < 256; x += 2) {
+          fabricContext.fillStyle =
+            x % 4 === 0 ? "rgba(0,0,0,0.09)" : "rgba(255,255,255,0.09)";
+          fabricContext.fillRect(x, 0, 1, 256);
+        }
+        for (let i = 0; i < 26; i += 1) {
+          const streakX = Math.random() * 256;
+          const streakW = 3 + Math.random() * 10;
+          const streak = fabricContext.createLinearGradient(
+            streakX,
+            0,
+            streakX + streakW,
+            0,
+          );
+          streak.addColorStop(0, "rgba(0,0,0,0)");
+          streak.addColorStop(
+            0.5,
+            i % 2 === 0 ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.08)",
+          );
+          streak.addColorStop(1, "rgba(0,0,0,0)");
+          fabricContext.fillStyle = streak;
+          fabricContext.fillRect(streakX, 0, streakW, 256);
+        }
+        for (let i = 0; i < 2600; i += 1) {
+          fabricContext.fillStyle =
+            Math.random() > 0.5
+              ? "rgba(255,255,255,0.06)"
+              : "rgba(0,0,0,0.06)";
+          fabricContext.fillRect(
+            Math.random() * 256,
+            Math.random() * 256,
+            1.5,
+            1.5,
+          );
+        }
+      }
+      const fabricBump = new THREE.CanvasTexture(fabricCanvas);
+      fabricBump.wrapS = THREE.RepeatWrapping;
+      fabricBump.wrapT = THREE.RepeatWrapping;
+      fabricBump.repeat.set(6, 3);
+      fabricBump.anisotropy = 4;
+      disposables.push(fabricBump);
+
       const fabricMaterial = (
         hex: string,
         roughness: number,
@@ -235,6 +291,8 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           sheen,
           sheenRoughness: 0.55,
           sheenColor: new THREE.Color(hex),
+          bumpMap: fabricBump,
+          bumpScale: 0.25,
           side: THREE.DoubleSide,
         });
 
@@ -246,12 +304,16 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         color: trimColor(teeColorRef.current),
         roughness: 0.8,
         metalness: 0,
+        bumpMap: fabricBump,
+        bumpScale: 0.2,
       });
       const trouserFabric = fabricMaterial(trouserColorRef.current, 0.8, 0.3);
       const trouserTrim = new THREE.MeshStandardMaterial({
         color: trimColor(trouserColorRef.current),
         roughness: 0.86,
         metalness: 0,
+        bumpMap: fabricBump,
+        bumpScale: 0.2,
       });
 
       const teeGroup = buildGarment(THREE, "tee", teeFabric, teeTrim);
@@ -308,6 +370,8 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       let dragging = false;
       let lastX = 0;
       let lastY = 0;
+      let lastMoveAt = 0;
+      let spinVelocity = 0;
       let inView = true;
       let time = 0;
       let lastTime = performance.now();
@@ -326,8 +390,10 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
 
       const onPointerDown = (event: PointerEvent) => {
         dragging = true;
+        spinVelocity = 0;
         lastX = event.clientX;
         lastY = event.clientY;
+        lastMoveAt = performance.now();
         stageEl.classList.add("is-dragging");
         try {
           dom.setPointerCapture(event.pointerId);
@@ -342,7 +408,12 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         const dy = event.clientY - lastY;
         lastX = event.clientX;
         lastY = event.clientY;
-        rotYRef.current += dx * 0.0105;
+        const now = performance.now();
+        const elapsed = Math.max(8, now - lastMoveAt) / 1000;
+        lastMoveAt = now;
+        const step = dx * 0.0105;
+        rotYRef.current += step;
+        spinVelocity = Math.max(-7, Math.min(7, step / elapsed));
         rotXRef.current = Math.max(
           -0.42,
           Math.min(0.5, rotXRef.current + dy * 0.0045),
@@ -457,15 +528,20 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           rotYRef.current = 0;
           rotXRef.current = 0.04;
           zoomRef.current = 1;
+          spinVelocity = 0;
         }
 
+        if (!dragging && Math.abs(spinVelocity) > 0.001) {
+          rotYRef.current += spinVelocity * dt;
+          spinVelocity *= Math.exp(-dt * 2.1);
+        }
         if (!pausedRef.current && !dragging) {
-          rotYRef.current += dt * 0.24;
+          rotYRef.current += dt * 0.42;
         }
         turntable.rotation.y +=
-          (rotYRef.current - turntable.rotation.y) * Math.min(1, dt * 9);
+          (rotYRef.current - turntable.rotation.y) * Math.min(1, dt * 5.5);
         turntable.rotation.x +=
-          (rotXRef.current - turntable.rotation.x) * Math.min(1, dt * 8);
+          (rotXRef.current - turntable.rotation.x) * Math.min(1, dt * 6);
 
         const base =
           viewRef.current === "set" ? 8.9 : viewRef.current === "tee" ? 7.0 : 7.5;
@@ -493,7 +569,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         trouserTrim.color.lerp(trouserTrimTarget, colorEase);
 
         time += dt;
-        turntable.position.y = Math.sin(time * 0.6) * 0.018;
+        turntable.position.y = Math.sin(time * 0.6) * 0.008;
         updateMarkers();
         gl.render(scene, camera);
 
