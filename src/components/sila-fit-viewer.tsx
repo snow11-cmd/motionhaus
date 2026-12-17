@@ -242,7 +242,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       sweepGeo.setIndex(sweepIndices);
       sweepGeo.computeVertexNormals();
       const sweepMat = new THREE.MeshStandardMaterial({
-        color: 0xdedbd3,
+        color: 0xd8d5cc,
         roughness: 0.97,
         metalness: 0,
         side: THREE.DoubleSide,
@@ -333,7 +333,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           streak.addColorStop(0, "rgba(0,0,0,0)");
           streak.addColorStop(
             0.5,
-            i % 2 === 0 ? "rgba(60,60,60,0.07)" : "rgba(255,255,255,0.09)",
+            i % 2 === 0 ? "rgba(60,60,60,0.035)" : "rgba(255,255,255,0.05)",
           );
           streak.addColorStop(1, "rgba(0,0,0,0)");
           clothContext.fillStyle = streak;
@@ -343,7 +343,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       const clothMap = new THREE.CanvasTexture(clothCanvas);
       clothMap.wrapS = THREE.RepeatWrapping;
       clothMap.wrapT = THREE.RepeatWrapping;
-      clothMap.repeat.set(10, 5);
+      clothMap.repeat.set(4, 2);
       clothMap.anisotropy = 4;
       clothMap.colorSpace = THREE.SRGBColorSpace;
       disposables.push(clothMap);
