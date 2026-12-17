@@ -1282,6 +1282,10 @@ html[dir="rtl"] .wc-next:hover .wc-next-cta svg {
     animation: none;
   }
 
+  .si-progress {
+    display: none;
+  }
+
   .wc-frame {
     transition: none;
   }

@@ -68,15 +68,9 @@ export function StudioIntro() {
     // Deep links (for example /#contact) go straight to their section.
     if (window.location.hash) return;
 
-    let reduce = false;
-    try {
-      reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    } catch {
-      reduce = false;
-    }
-    if (reduce) return;
-
     // Defer the state change so the effect itself stays free of sync setState.
+    // Reduced-motion visitors still see the landing panel; it simply appears
+    // without animation and waits for an explicit click instead of auto-closing.
     const timer = window.setTimeout(() => setState("open"), 0);
     return () => window.clearTimeout(timer);
   }, [pathname]);
@@ -113,11 +107,27 @@ export function StudioIntro() {
     }
     if (autoTimer.current) window.clearTimeout(autoTimer.current);
     setState("leaving");
-    exitTimer.current = window.setTimeout(() => setState("hidden"), EXIT_TIME);
+    let reduce = false;
+    try {
+      reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      reduce = false;
+    }
+    exitTimer.current = window.setTimeout(
+      () => setState("hidden"),
+      reduce ? 0 : EXIT_TIME,
+    );
   }, [state]);
 
   useEffect(() => {
     if (state !== "open") return;
+    let reduce = false;
+    try {
+      reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      reduce = false;
+    }
+    if (reduce) return;
     autoTimer.current = window.setTimeout(enter, AUTO_ADVANCE);
     return () => {
       if (autoTimer.current) window.clearTimeout(autoTimer.current);

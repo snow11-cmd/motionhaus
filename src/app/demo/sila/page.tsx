@@ -70,7 +70,7 @@ const copy = {
         "Interactive 3D study of a draped silk cloth rendered in the browser. Drag to turn it and choose a colourway.",
       fallbackAlt: "Close-up of cream silk folds in soft studio light",
       fallbackNote:
-        "3D preview paused for reduced motion or an unsupported browser — showing a fabric still.",
+        "3D preview unavailable in this browser — showing a fabric still.",
       loading: "Draping the cloth…",
       liveLabel: "Live 3D",
       dragHint: "Drag to turn",
@@ -212,7 +212,7 @@ const copy = {
         "دراسة ثلاثية الأبعاد تفاعلية لقماش حريري منسدل تُرسم في المتصفح. اسحب لتدويره واختر لونًا.",
       fallbackAlt: "لقطة قريبة لطيات حرير كريمي في ضوء استوديو ناعم",
       fallbackNote:
-        "توقفت المعاينة ثلاثية الأبعاد لتقليل الحركة أو لعدم دعم المتصفح — نعرض صورة القماش.",
+        "معاينة الأبعاد الثلاثة غير متاحة في هذا المتصفح — نعرض صورة القماش.",
       loading: "نُسدل القماش…",
       liveLabel: "ثلاثي الأبعاد حيّ",
       dragHint: "اسحب للتدوير",

@@ -58,6 +58,7 @@ export function SilaDrape({ colors, labels }: SilaDrapeProps) {
 
     let disposed = false;
     let frame = 0;
+    let pauseTimer = 0;
     let renderer: import("three").WebGLRenderer | null = null;
     let geometry: import("three").BufferGeometry | null = null;
     let material: import("three").MeshPhysicalMaterial | null = null;
@@ -74,9 +75,19 @@ export function SilaDrape({ colors, labels }: SilaDrapeProps) {
       }, 0);
     };
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      fallback();
-      return;
+    // Reduced-motion visitors still get the real 3D cloth, but it starts
+    // paused on a still frame and only moves when they press Play or drag.
+    let startsPaused = false;
+    try {
+      startsPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      startsPaused = false;
+    }
+    if (startsPaused) {
+      pausedRef.current = true;
+      pauseTimer = window.setTimeout(() => {
+        if (!disposed) setPaused(true);
+      }, 0);
     }
 
     async function init() {
@@ -268,6 +279,7 @@ export function SilaDrape({ colors, labels }: SilaDrapeProps) {
       let hoverY = 0;
       let inView = true;
       let time = 0;
+      let settleFrames = 90;
 
       const dom = gl.domElement;
 
@@ -286,6 +298,7 @@ export function SilaDrape({ colors, labels }: SilaDrapeProps) {
 
       const onPointerMove = (event: PointerEvent) => {
         const rect = stage.getBoundingClientRect();
+        settleFrames = 90;
         if (!dragging) {
           hoverX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
           hoverY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -315,6 +328,7 @@ export function SilaDrape({ colors, labels }: SilaDrapeProps) {
         if (!dragging) {
           hoverX = 0;
           hoverY = 0;
+          settleFrames = 90;
         }
       };
 
@@ -365,13 +379,19 @@ export function SilaDrape({ colors, labels }: SilaDrapeProps) {
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
-        if (pausedRef.current || !inView || document.hidden) return;
+        if (!inView || document.hidden) return;
 
-        time += dt;
+        if (pausedRef.current) {
+          if (settleFrames <= 0 && !dragging) return;
+          settleFrames -= 1;
+        } else {
+          time += dt;
+        }
 
         if (colorHexRef.current !== lastHex) {
           lastHex = colorHexRef.current;
           targetColor.set(lastHex);
+          settleFrames = 90;
         }
         material!.color.lerp(targetColor, Math.min(1, dt * 5));
 
@@ -407,6 +427,7 @@ export function SilaDrape({ colors, labels }: SilaDrapeProps) {
     return () => {
       disposed = true;
       window.cancelAnimationFrame(frame);
+      window.clearTimeout(pauseTimer);
       cleanupListeners.forEach((off) => off());
       resizeObserver?.disconnect();
       stage.classList.remove("is-dragging");
