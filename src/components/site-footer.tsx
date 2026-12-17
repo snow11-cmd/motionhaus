@@ -6,87 +6,119 @@
  */
 
 import Link from "next/link";
-import { getUi, type Locale } from "@/lib/i18n";
-import { ContactButtons } from "./contact-buttons";
+import { CONTACT } from "@/lib/contact";
+import type { Locale } from "@/lib/i18n";
 import { ArrowUpRight } from "./icons";
-import { NewsletterForm } from "./newsletter-form";
-import { Signature } from "./signature";
+
+const copy: Record<
+  Locale,
+  {
+    intro: string;
+    workTitle: string;
+    allWork: string;
+    studioTitle: string;
+    about: string;
+    pricing: string;
+    cafes: string;
+    contactTitle: string;
+    email: string;
+    instagram: string;
+    rights: string;
+    credits: string;
+    top: string;
+  }
+> = {
+  en: {
+    intro:
+      "Independent web design and development by Abdo Osmani. Fast, clear, bilingual websites for small businesses — designed and coded from scratch.",
+    workTitle: "Work",
+    allWork: "All selected work",
+    studioTitle: "Studio",
+    about: "About Abdo",
+    pricing: "Pricing",
+    cafes: "For cafés & restaurants",
+    contactTitle: "Contact",
+    email: "Email",
+    instagram: "Instagram",
+    rights: "All rights reserved.",
+    credits: "Credits",
+    top: "Back to top",
+  },
+  ar: {
+    intro:
+      "تصميم وتطوير مواقع بشكل مستقل — عبدو عثماني. مواقع سريعة وواضحة وثنائية اللغة للأعمال الصغيرة، مصممة ومكتوبة بالكود من الصفر.",
+    workTitle: "الأعمال",
+    allWork: "كل الأعمال المختارة",
+    studioTitle: "الاستوديو",
+    about: "عني",
+    pricing: "الأسعار",
+    cafes: "للمقاهي والمطاعم",
+    contactTitle: "التواصل",
+    email: "البريد الإلكتروني",
+    instagram: "إنستغرام",
+    rights: "جميع الحقوق محفوظة.",
+    credits: "الإسناد",
+    top: "إلى الأعلى",
+  },
+};
 
 export function SiteFooter({ locale }: { locale: Locale }) {
-  const copy = getUi(locale);
+  const text = copy[locale];
 
   return (
-    <footer className="mh-footer">
-      <div className="mh-footer-top">
-        <div className="mh-footer-intro">
-          <Link className="mh-brand mh-footer-brand" href="/">
-            <span className="mh-brand-mark">A</span>
-            <span className="mh-brand-word">ABDOLABS</span>
-            <span className="mh-brand-dot" aria-hidden="true" />
-          </Link>
-          <p>{copy.footer.intro}</p>
-          <div className="mh-footer-contact">
-            <span className="mh-footer-contact-label">
-              {copy.footer.contact}
-            </span>
-            <ContactButtons small />
+    <footer className="al-footer">
+      <div className="al-wrap">
+        <div className="al-footer-top">
+          <div className="al-footer-brand">
+            <Link className="al-footer-logo" href="/">
+              Abdo Osmani
+              <span>AbdoLabs</span>
+            </Link>
+            <p>{text.intro}</p>
+            <a className="al-footer-mail" href={`mailto:${CONTACT.email}`}>
+              {CONTACT.email}
+            </a>
           </div>
-          <div className="mh-footer-signature">
-            <Signature compact />
-          </div>
-          <div className="mh-footer-newsletter">
-            <span>{copy.footer.newsletter}</span>
-            <NewsletterForm />
+
+          <div className="al-footer-cols">
+            <div>
+              <h3>{text.workTitle}</h3>
+              <Link href="/work">{text.allWork}</Link>
+              <Link href="/work/nahla-coffee">Nahla Coffee</Link>
+              <Link href="/work/atelier-nord">Atelier Nord</Link>
+              <Link href="/work/nour-clinic">Nour Clinic</Link>
+            </div>
+            <div>
+              <h3>{text.studioTitle}</h3>
+              <Link href="/about">{text.about}</Link>
+              <Link href="/pricing">{text.pricing}</Link>
+              <Link href="/cafes">{text.cafes}</Link>
+            </div>
+            <div>
+              <h3>{text.contactTitle}</h3>
+              <a href={`mailto:${CONTACT.email}`}>
+                <ArrowUpRight />
+                {text.email}
+              </a>
+              <a href={CONTACT.instagram} target="_blank" rel="noreferrer">
+                <ArrowUpRight />
+                {text.instagram}
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="mh-footer-columns">
-          <div>
-            <h3>{copy.footer.work}</h3>
-            <Link href="/templates">{copy.footer.allWork}</Link>
-            <Link href="/templates?category=Portfolio">
-              {copy.categories.Portfolio}
-            </Link>
-            <Link href="/templates?category=3D">{copy.categories["3D"]}</Link>
-            <Link href="/templates?category=Travel">
-              {copy.categories.Travel}
-            </Link>
-            <Link href="/templates?category=Music">
-              {copy.categories.Music}
-            </Link>
-          </div>
-          <div>
-            <h3>{copy.footer.studio}</h3>
-            <Link href="/about">{copy.footer.about}</Link>
-            <Link href="/journal">{copy.footer.journal}</Link>
-            <Link href="/pricing">{copy.footer.pricing}</Link>
-          </div>
-          <div>
-            <h3>{copy.footer.elsewhere}</h3>
-            <Link href="/licenses">
-              <ArrowUpRight />
-              {copy.footer.ownership}
-            </Link>
-            <span className="mh-footer-note">{copy.footer.independent}</span>
+        <div className="al-footer-bottom">
+          <p>
+            © 2026 Abdo Osmani / AbdoLabs. {text.rights}
+          </p>
+          <div className="al-footer-meta">
+            <Link href="/licenses">{text.credits}</Link>
+            <a href="#top">
+              {text.top} ↑
+            </a>
           </div>
         </div>
-      </div>
-
-      <div className="mh-footer-wordmark" aria-hidden="true">
-        <span>ABDOLABS</span>
-        <i>MOTION / DESIGN / CODE</i>
-      </div>
-
-      <div className="mh-footer-bottom">
-        <p>{copy.footer.copyright}</p>
-        <p>
-          {copy.footer.license}{" "}
-          <Link href="/licenses">{copy.footer.credits}</Link>.
-        </p>
-        <a href="#top" className="mh-footer-top-link">
-          {copy.footer.backToTop}
-          <ArrowUpRight />
-        </a>
       </div>
     </footer>
   );

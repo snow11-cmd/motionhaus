@@ -7,24 +7,8 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ContactButtons } from "@/components/contact-buttons";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CubeIcon,
-  GridIcon,
-  LayersIcon,
-  PlayIcon,
-  ShieldIcon,
-} from "@/components/icons";
-import { Signature } from "@/components/signature";
-import {
-  conceptTemplates,
-  freeTemplates,
-  studioTemplates,
-  templates,
-} from "@/data/templates";
+import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { getLocale } from "@/lib/locale-server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,509 +17,309 @@ export async function generateMetadata(): Promise<Metadata> {
     title: locale === "ar" ? "عني" : "About",
     description:
       locale === "ar"
-        ? "AbdoLabs هي ممارسة عبدو المستقلة لتصميم المواقع وتطوير الواجهات الأمامية — تصميم وبناء مواقع تحريرية قائمة على الحركة بـ React وNext.js وTypeScript."
-        : "AbdoLabs is the independent web design and front-end development practice of Abdo — designing and building editorial, motion-led websites with React, Next.js and TypeScript.",
+        ? "عبدو عثماني مصمم ومطوّر مواقع مستقل من الجزائر. أصمّم وأبني مواقع سريعة وواضحة وثنائية اللغة للمقاهي والعيادات وعلامات الملابس والأعمال الصغيرة — من الفكرة إلى الإطلاق."
+        : "Abdo Osmani is an independent web designer and front-end developer in Algiers, building fast, clear, bilingual websites for cafés, clinics, clothing labels and small businesses.",
   };
 }
 
 const copy = {
   en: {
-    principles: [
-      {
-        index: "01",
-        title: "Clarity before decoration.",
-        copy: "A strong page begins with hierarchy, pacing and a clear idea. The visual layer should make the structure easier to feel, not harder to find.",
-      },
-      {
-        index: "02",
-        title: "Code is part of the design.",
-        copy: "Semantic HTML, modern CSS and TypeScript are not an afterthought. The build is where responsiveness, accessibility and performance are decided.",
-      },
-      {
-        index: "03",
-        title: "Motion with a reason.",
-        copy: "Interaction should explain the page: where to look, what changed and what comes next. If an animation has no job, it does not ship.",
-      },
-    ],
-    steps: [
-      {
-        index: "01",
-        label: "Design",
-        title: "Shape the direction.",
-        copy: "Art direction, layout, typography and a visual system built around the brand. The result is a clear design language, not a collection of screens.",
-        icon: GridIcon,
-      },
-      {
-        index: "02",
-        label: "Build",
-        title: "Write the front end.",
-        copy: "React, Next.js and TypeScript with hand-written CSS. Responsive behaviour, accessibility and performance are built into the components.",
-        icon: PlayIcon,
-      },
-      {
-        index: "03",
-        label: "Ship",
-        title: "Launch and hand over.",
-        copy: "Final QA, deployment and documentation. You get a site that is ready to run, easy to update and yours to keep.",
-        icon: ShieldIcon,
-      },
-    ],
-    stack: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-      "Three.js",
-      "Lenis",
-      "Supabase",
-      "Stripe",
-      "Git",
-      "GitHub",
-      "Vercel",
-      "Figma",
-    ],
     hero: {
-      crumb: "About",
-      eyebrow: "Independent practice / 2026",
-      title1: "I design and build websites that ",
-      titleEm: "move.",
-      sub: "AbdoLabs is my independent web design and front-end development practice. I work with studios, brands and individuals to turn a direction into a finished site — art direction, interface design and production code in one process.",
-      meta: [
-        "Web design",
-        "Front-end development",
-        "Motion & interaction",
-        "End-to-end delivery",
+      kicker: "About / Abdo Osmani",
+      title1: "I design and build",
+      titleEm: "websites myself.",
+      sub: "No agency layer, no account manager, no handoff to a developer you never meet. You talk to me from the first message to launch day.",
+    },
+    story: {
+      lead: "I'm Abdo Osmani, a web designer and front-end developer based in Algiers. I started AbdoLabs to do the whole job myself: understand the business, shape the content, design the pages and write the code.",
+      p1: "I work in English and Arabic, keep my prices public, and care about the details most people feel but never mention — page speed on a phone, readable type, obvious buttons, and a contact form that actually reaches you.",
+      h2a: "Why one person?",
+      p2: "You don't need an agency, three freelancers and a project manager to get a good website. You need one person who understands what the business does, makes the design decisions and ships the code properly. That's the whole idea behind AbdoLabs.",
+      h2b: "Who I build for",
+      p3: "Cafés and restaurants. Clinics and hospitals. Clothing labels, salons, studios and independent businesses of every kind. Different industries need different things from a website — a menu, a booking, a lookbook, a reason to trust you — so I start with what your customer needs to do and build around that.",
+      inlineLink: "See three full concept builds",
+      noteLabel: "A note on the work on this site",
+      note: "The three projects in my portfolio are self-initiated concept builds, clearly labelled as concepts. They are real, working pages I designed and coded from scratch to show how I think — not paid client work dressed up as something else. Client projects are added as they launch.",
+    },
+    aside: {
+      name: "Abdo Osmani",
+      role: "Designer & developer · Algiers, Algeria",
+      note: "Working remotely with businesses in the Gulf, Europe and beyond.",
+      facts: [
+        { label: "Based", value: "Algiers, Algeria" },
+        { label: "Working", value: "Remotely, worldwide" },
+        { label: "Languages", value: "English · العربية" },
+        { label: "Reply time", value: "Within 1 working day" },
       ],
     },
-    manifesto: {
-      title1: "Design is the plan. ",
-      titleEm: "Code is the proof.",
-      p1: "I work across design and development, so the idea does not get lost between a mockup and the browser. Layout, typography, motion and code are treated as one system from the start.",
-      p2Strong:
-        "My work sits between editorial design and front-end engineering:",
-      p2: " expressive enough to be remembered, structured enough to load quickly, adapt to every screen and stay easy to maintain.",
-      p3: "AbdoLabs is an independent practice, not a template shop. The showcase is a record of directions I have designed and built. Client work is made to measure, with a clear scope, a fixed quote and a handoff you own.",
+    principles: {
+      kicker: "How I work",
+      title1: "Principles,",
+      titleEm: "not buzzwords.",
+      lead: "Three rules that shape every project — whether it's a one-page café site or a 3D launch.",
+      items: [
+        {
+          title: "Clarity before decoration.",
+          body: "A strong page starts with hierarchy and a clear idea. The visual layer should make the structure easier to feel, not harder to find.",
+        },
+        {
+          title: "Code is part of the design.",
+          body: "Responsive behaviour, accessibility and speed are decided in the build. I write the front end myself, so nothing gets lost between a mockup and a real page.",
+        },
+        {
+          title: "Motion with a reason.",
+          body: "Interaction should show where to look and what comes next. If an animation has no job, it doesn't ship.",
+        },
+      ],
+      toolsKicker: "Tools",
+      toolsTitle: "Good tools, used quietly.",
+      toolsBody:
+        "The stack changes with the project. What stays the same is hand-written code, real content and a short list of dependencies.",
+      stack: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Three.js",
+        "Lenis",
+        "Supabase",
+        "Stripe",
+        "Git",
+        "GitHub",
+        "Vercel",
+      ],
     },
-    stats: [
-      { value: "19", label: "Directions" },
-      { value: "14", label: "Live previews" },
-      { value: "05", label: "Concepts" },
-      { value: "09", label: "Categories" },
-    ],
-    principlesSection: {
-      eyebrow: "The principles / 01",
-      title1: "A small set of ",
-      titleEm: "rules.",
-      body: "An independent practice is only as strong as its standards. These are the three that shape every project.",
-    },
-    processSection: {
-      eyebrow: "The process / 02",
-      title1: "Design. Build. ",
-      titleEm: "Ship.",
-      body: "A clear process from the first direction to the final handoff. You always know what is being made and why.",
-      link: "See selected work",
-    },
-    tools: {
-      eyebrow: "Tools & languages / 03",
-      title1: "The stack behind ",
-      titleEm: "the work.",
-      body: "A small, deliberate toolkit. These are the languages, frameworks and platforms I use to design, build and ship production websites.",
-    },
-    note: {
-      before:
-        "AbdoLabs is an independent design and development practice. The showcase includes fourteen signed live previews and five studio concepts. Seven live directions adapt documented design bases from HTML5 UP and Start Bootstrap; those credits are recorded on the licensing page. The AbdoLabs copy, artwork, theme layers and signatures are original to the studio. Every build is shown for reference only and is never offered for download or reuse. Read the ",
-      link: "licensing and ownership notes",
-      after:
-        " before you publish. AbdoLabs is not affiliated with or endorsed by HTML5 UP or Start Bootstrap.",
-    },
-    signed: {
-      copy: "Every build is designed and coded in-house. The previews are display-only; source files are not distributed.",
-      link: "Read the ownership notes",
-    },
-    cta: {
-      eyebrow: "The next project",
-      title1: "Yours could be ",
-      titleEm: "next.",
-      button: "View selected work",
-      note: "Replies by email, Telegram or Instagram.",
+    contact: {
+      kicker: "Next step",
+      title1: "Let's build something",
+      titleEm: "people trust.",
+      body: "Tell me about your business and what you need from a website. I read every message myself and reply within one working day with honest next steps.",
+      subject: "Project enquiry — about page",
+      note: "Prefer Instagram? DM me — I check it daily.",
+      pricing: "See pricing",
     },
   },
   ar: {
-    principles: [
-      {
-        index: "01",
-        title: "الوضوح قبل الزينة.",
-        copy: "الصفحة القوية تبدأ بتسلسل وإيقاع وفكرة واضحة. الطبقة البصرية يجب أن تجعل بنية الصفحة أسهل في التتبّع، لا أصعب في الاكتشاف.",
-      },
-      {
-        index: "02",
-        title: "الكود جزء من التصميم.",
-        copy: "HTML الدلالي وCSS الحديث وTypeScript ليست مجرد فكرة لاحقة. البناء هو حيث تُحدَّد الاستجابة وإمكانية الوصول والأداء.",
-      },
-      {
-        index: "03",
-        title: "حركة لها سبب.",
-        copy: "التفاعل يجب أن يشرح الصفحة: أين تنظر، وما تغيّر، وما يأتي بعد ذلك. إن لم يكن للحركة وظيفة، فهي لا تُنشر.",
-      },
-    ],
-    steps: [
-      {
-        index: "01",
-        label: "التصميم",
-        title: "شكّل الاتجاه.",
-        copy: "إدارة فنية وتخطيط وطباعة ونظام بصري مبني حول العلامة. النتيجة لغة تصميم واضحة، لا مجموعة شاشات.",
-        icon: GridIcon,
-      },
-      {
-        index: "02",
-        label: "البناء",
-        title: "اكتب الواجهة.",
-        copy: "React وNext.js وTypeScript مع CSS مكتوب يدويًا. الاستجابة وإمكانية الوصول والأداء مبنية داخل المكوّنات.",
-        icon: PlayIcon,
-      },
-      {
-        index: "03",
-        label: "الإطلاق",
-        title: "أطلق وسلّم.",
-        copy: "فحص نهائي ونشر وتوثيق. تحصل على موقع جاهز للتشغيل، سهل التحديث، ويبقى ملكًا لك.",
-        icon: ShieldIcon,
-      },
-    ],
-    stack: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-      "Three.js",
-      "Lenis",
-      "Supabase",
-      "Stripe",
-      "Git",
-      "GitHub",
-      "Vercel",
-      "Figma",
-    ],
     hero: {
-      crumb: "عني",
-      eyebrow: "ممارسة مستقلة / 2026",
-      title1: "أصمم وأبني مواقع ",
-      titleEm: "تنبض بالحركة.",
-      sub: "AbdoLabs هي ممارستي المستقلة في تصميم المواقع وتطوير الواجهات الأمامية. أعمل مع الاستوديوهات والعلامات والأفراد لتحويل اتجاه إلى موقع مكتمل — إدارة فنية وتصميم واجهة وكود إنتاجي في عملية واحدة.",
-      meta: [
-        "تصميم مواقع",
-        "تطوير واجهات",
-        "حركة وتفاعل",
-        "تسليم من البداية للنهاية",
+      kicker: "عني / عبدو عثماني",
+      title1: "أصمّم وأبني",
+      titleEm: "المواقع بنفسي.",
+      sub: "بلا طبقات وكالة، بلا مدير حسابات، وبلا تسليم لمطوّر لا تلتقي به أبدًا. تتحدث معي من أول رسالة حتى يوم الإطلاق.",
+    },
+    story: {
+      lead: "أنا عبدو عثماني، مصمم ومطوّر واجهات أمامية من الجزائر. أطلقت AbdoLabs لأتولى العمل كله بنفسي: أفهم النشاط، وأرتّب المحتوى، وأصمّم الصفحات، وأكتب الكود.",
+      p1: "أعمل بالعربية والإنجليزية، وأنشر أسعاري بوضوح، وأهتم بالتفاصيل التي يشعر بها الناس دون أن يذكروها — سرعة الصفحة على الهاتف، خط مقروء، أزرار واضحة، ونموذج تواصل يصلك فعلًا.",
+      h2a: "لماذا شخص واحد؟",
+      p2: "لست بحاجة إلى وكالة وثلاثة مستقلين ومدير مشروع لتحصل على موقع جيد. تحتاج شخصًا واحدًا يفهم ما يفعله العمل، ويتخذ قرارات التصميم، ويطلق الكود كما يجب. هذه هي الفكرة كلها وراء AbdoLabs.",
+      h2b: "لمن أبني",
+      p3: "المقاهي والمطاعم. العيادات والمستشفيات. علامات الملابس والصالونات والاستوديوهات والأعمال المستقلة من كل نوع. كل مجال يحتاج شيئًا مختلفًا من موقعه — منيو، حجز، لوك بوك، سبب للثقة — لذلك أبدأ بما يحتاجه عميلك فعله وأبني حوله.",
+      inlineLink: "شاهد ثلاثة نماذج كاملة",
+      noteLabel: "ملاحظة عن الأعمال المعروضة هنا",
+      note: "المشاريع الثلاثة في أعمالي هي نماذج طوّرتها بنفسي، وموسومة بوضوح كنماذج. هي صفحات حقيقية تعمل، صمّمتها وكتبت كودها من الصفر لأريك طريقة تفكيري — وليست مشاريع عملاء مدفوعة تتنكّر في ثوب آخر. تُضاف مشاريع العملاء فور إطلاقها.",
+    },
+    aside: {
+      name: "عبدو عثماني",
+      role: "مصمم ومطوّر · الجزائر",
+      note: "أعمل عن بُعد مع أعمال في الخليج وأوروبا وخارجها.",
+      facts: [
+        { label: "المقر", value: "الجزائر" },
+        { label: "العمل", value: "عن بُعد، حول العالم" },
+        { label: "اللغات", value: "العربية · English" },
+        { label: "مدة الرد", value: "خلال يوم عمل واحد" },
       ],
     },
-    manifesto: {
-      title1: "التصميم هو الخطة. ",
-      titleEm: "الكود هو الدليل.",
-      p1: "أعمل بين التصميم والتطوير، حتى لا تضيع الفكرة بين النموذج والمتصفح. التخطيط والطباعة والحركة والكود تُعامَل كنظام واحد من البداية.",
-      p2Strong: "عملي يقف بين التصميم التحريري وهندسة الواجهات:",
-      p2: " معبّر بما يكفي ليُتذكّر، ومنظّم بما يكفي ليُحمّل بسرعة ويتكيّف مع كل شاشة ويبقى سهل الصيانة.",
-      p3: "AbdoLabs ممارسة مستقلة، لا متجر قوالب. المعرض سجل لاتجاهات صممتها وبنيتها. أعمال العملاء تُصنع حسب الطلب، بنطاق واضح وعرض سعر ثابت وتسليم تملكه.",
+    principles: {
+      kicker: "طريقة عملي",
+      title1: "مبادئ،",
+      titleEm: "لا شعارات.",
+      lead: "ثلاث قواعد تشكّل كل مشروع — سواء كان موقع مقهى من صفحة واحدة أو إطلاقًا ثلاثي الأبعاد.",
+      items: [
+        {
+          title: "الوضوح قبل الزينة.",
+          body: "الصفحة القوية تبدأ بتسلسل بصري وفكرة واضحة. الطبقة البصرية يجب أن تجعل البنية أسهل في الإحساس، لا أصعب في الاكتشاف.",
+        },
+        {
+          title: "الكود جزء من التصميم.",
+          body: "التجاوب وإمكانية الوصول والسرعة تُحسم في البناء. أكتب الواجهة الأمامية بنفسي، فلا يضيع شيء بين الرسم والصفحة الحقيقية.",
+        },
+        {
+          title: "حركة لها سبب.",
+          body: "التفاعل يجب أن يُظهر أين تنظر وما يأتي بعده. إن لم تكن للحركة وظيفة، فلا تُطلق.",
+        },
+      ],
+      toolsKicker: "الأدوات",
+      toolsTitle: "أدوات جيدة، تُستخدم بهدوء.",
+      toolsBody:
+        "تتغيّر التقنيات حسب المشروع. ما يبقى ثابتًا هو الكود المكتوب يدويًا والمحتوى الحقيقي وقائمة قصيرة من الاعتماديات.",
+      stack: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Three.js",
+        "Lenis",
+        "Supabase",
+        "Stripe",
+        "Git",
+        "GitHub",
+        "Vercel",
+      ],
     },
-    stats: [
-      { value: "19", label: "اتجاهًا" },
-      { value: "14", label: "معاينة حية" },
-      { value: "05", label: "مفاهيم" },
-      { value: "09", label: "فئات" },
-    ],
-    principlesSection: {
-      eyebrow: "المبادئ / 01",
-      title1: "مجموعة صغيرة من ",
-      titleEm: "القواعد.",
-      body: "قوة الممارسة المستقلة تكمن في معاييرها. هذه المبادئ الثلاثة تشكّل كل مشروع.",
-    },
-    processSection: {
-      eyebrow: "العملية / 02",
-      title1: "تصميم. بناء. ",
-      titleEm: "إطلاق.",
-      body: "عملية واضحة من أول اتجاه إلى التسليم النهائي. تعرف دائمًا ما الذي يُصنع ولماذا.",
-      link: "شاهد الأعمال المختارة",
-    },
-    tools: {
-      eyebrow: "الأدوات واللغات / 03",
-      title1: "التقنيات خلف ",
-      titleEm: "العمل.",
-      body: "مجموعة أدوات صغيرة ومدروسة. هذه هي اللغات والأطر والمنصات التي أستخدمها لتصميم وبناء وإطلاق مواقع إنتاجية.",
-    },
-    note: {
-      before:
-        "AbdoLabs ممارسة مستقلة للتصميم والتطوير. يضم المعرض أربع عشرة معاينة حية موقّعة وخمسة مفاهيم استوديو. سبعة اتجاهات حية مبنية على قواعد تصميم موثّقة من HTML5 UP وStart Bootstrap؛ وتُوثَّق إسناداتها في صفحة الترخيص. نصوص AbdoLabs والأعمال الفنية وطبقات القوالب والتواقيع أصلية للاستوديو. يُعرض كل بناء للمرجع فقط ولا يُقدَّم أبدًا للتنزيل أو إعادة الاستخدام. اقرأ ",
-      link: "ملاحظات الترخيص والملكية",
-      after:
-        " قبل النشر. AbdoLabs غير تابعة لـ HTML5 UP أو Start Bootstrap ولا معتمدة منهما.",
-    },
-    signed: {
-      copy: "كل بناء مصمم ومكتوب داخل الاستوديو. المعاينات للعرض فقط؛ ملفات المصدر لا تُوزَّع.",
-      link: "اقرأ ملاحظات الملكية",
-    },
-    cta: {
-      eyebrow: "المشروع القادم",
-      title1: "مشروعك قد يكون ",
-      titleEm: "التالي.",
-      button: "شاهد الأعمال المختارة",
-      note: "أرد عبر البريد أو تلغرام أو إنستغرام.",
+    contact: {
+      kicker: "الخطوة التالية",
+      title1: "لنبنِ شيئًا",
+      titleEm: "يثق به الناس.",
+      body: "أخبرني عن عملك وما تحتاجه من الموقع. أقرأ كل رسالة بنفسي وأرد خلال يوم عمل واحد بخطوات تالية صادقة.",
+      subject: "استفسار عن مشروع — صفحة عني",
+      note: "تفضّل إنستغرام؟ راسلني هناك — أتابعه يوميًا.",
+      pricing: "شاهد الأسعار",
     },
   },
 } as const;
 
 export default async function AboutPage() {
   const locale = await getLocale();
-  const text = copy[locale];
-  const statIcons = [LayersIcon, PlayIcon, CubeIcon, GridIcon];
-  const stats = [
-    {
-      value: String(templates.length).padStart(2, "0"),
-      label: text.stats[0].label,
-    },
-    {
-      value: String(freeTemplates.length + studioTemplates.length).padStart(
-        2,
-        "0",
-      ),
-      label: text.stats[1].label,
-    },
-    {
-      value: String(conceptTemplates.length).padStart(2, "0"),
-      label: text.stats[2].label,
-    },
-    {
-      value: text.stats[3].value,
-      label: text.stats[3].label,
-    },
-  ];
+  const t = copy[locale];
 
   return (
-    <>
-      <section className="mh-page-hero">
-        <div className="mh-shell">
-          <div className="mh-breadcrumb">
-            <Link href="/">AbdoLabs</Link>
-            <span>/</span>
-            <span>{text.hero.crumb}</span>
-          </div>
-
-          <span className="mh-eyebrow">{text.hero.eyebrow}</span>
-          <h1 className="mh-page-title">
-            {text.hero.title1}
-            <em>{text.hero.titleEm}</em>
+    <div className="al-page al-about-page">
+      <section className="al-page-head">
+        <div className="al-wrap">
+          <span className="al-kicker">{t.hero.kicker}</span>
+          <h1 className="al-page-title">
+            {t.hero.title1} <em>{t.hero.titleEm}</em>
           </h1>
-          <p className="mh-page-sub">{text.hero.sub}</p>
-          <div className="mh-page-meta">
-            {text.hero.meta.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </div>
+          <p className="al-page-sub">{t.hero.sub}</p>
         </div>
       </section>
 
-      <section className="mh-section mh-band--lilac mh-band--manifesto">
-        <div className="mh-shell">
-          <div className="mh-manifesto">
-            <h2 className="mh-manifesto-title" data-reveal>
-              {text.manifesto.title1}
-              <em>{text.manifesto.titleEm}</em>
-            </h2>
-            <div
-              className="mh-manifesto-copy"
-              data-reveal
-              style={{ "--delay": "0.08s" } as CSSProperties}
-            >
-              <p>{text.manifesto.p1}</p>
+      <section className="al-section" style={{ paddingTop: 0 }}>
+        <div className="al-wrap">
+          <div className="al-about-layout">
+            <div className="al-prose">
+              <p>{t.story.lead}</p>
+              <p>{t.story.p1}</p>
+              <h2>{t.story.h2a}</h2>
+              <p>{t.story.p2}</p>
+              <h2>{t.story.h2b}</h2>
+              <p>{t.story.p3}</p>
               <p>
-                <strong>{text.manifesto.p2Strong}</strong>
-                {text.manifesto.p2}
+                <Link href="/work" className="al-text-link">
+                  {t.story.inlineLink}
+                  <ArrowRight />
+                </Link>
               </p>
-              <p>{text.manifesto.p3}</p>
             </div>
+
+            <aside className="al-aside-card">
+              <span className="al-about-monogram" aria-hidden="true">
+                AO
+              </span>
+              <strong className="al-about-name">{t.aside.name}</strong>
+              <span className="al-about-role">{t.aside.role}</span>
+              <p
+                style={{
+                  marginTop: 14,
+                  color: "var(--al-ink-soft)",
+                  fontSize: 14.5,
+                  lineHeight: 1.62,
+                }}
+              >
+                {t.aside.note}
+              </p>
+              <hr />
+              <ul className="al-aside-list">
+                {t.aside.facts.map((fact) => (
+                  <li key={fact.label}>
+                    <span>{fact.label}</span>
+                    <strong>{fact.value}</strong>
+                  </li>
+                ))}
+              </ul>
+              <ContactButtons small subject={t.contact.subject} />
+            </aside>
           </div>
 
-          <div className="mh-stat-panel" data-reveal>
-            <span className="mh-stat-panel-grid" aria-hidden="true" />
-            <svg
-              className="mh-stat-panel-art"
-              viewBox="0 0 240 160"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle cx="120" cy="80" r="54" stroke="currentColor" />
-              <circle cx="120" cy="80" r="34" stroke="currentColor" />
-              <circle cx="120" cy="80" r="12" fill="currentColor" />
-              <path d="M120 6v148M46 80h148" stroke="currentColor" />
-              <path
-                d="M67 27l106 106M173 27L67 133"
-                stroke="currentColor"
-                opacity="0.5"
-              />
-              <circle cx="120" cy="26" r="3" fill="currentColor" />
-              <circle cx="174" cy="80" r="3" fill="currentColor" />
-              <circle cx="120" cy="134" r="3" fill="currentColor" />
-              <circle cx="66" cy="80" r="3" fill="currentColor" />
-            </svg>
-            <div className="mh-stat-panel-items">
-              {stats.map((stat, index) => {
-                const StatIcon = statIcons[index] ?? GridIcon;
-                return (
-                  <div className="mh-stat-cell" key={stat.label}>
-                    <span className="mh-stat-cell-icon" aria-hidden="true">
-                      <StatIcon />
-                    </span>
-                    <strong>{stat.value}</strong>
-                    <span>{stat.label}</span>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="al-work-note" style={{ marginTop: 48 }}>
+            <span>{t.story.noteLabel}</span>
+            <p>{t.story.note}</p>
           </div>
         </div>
       </section>
 
-      <section className="mh-section mh-band--paper">
-        <div className="mh-shell">
-          <div className="mh-section-head" data-reveal>
-            <div className="mh-section-head-main">
-              <span className="mh-eyebrow">
-                {text.principlesSection.eyebrow}
-              </span>
-              <h2 className="mh-section-title">
-                {text.principlesSection.title1}
-                <em>{text.principlesSection.titleEm}</em>
+      <section className="al-section al-about-tools">
+        <div className="al-wrap">
+          <div className="al-section-head al-section-head--split">
+            <div>
+              <span className="al-kicker">{t.principles.kicker}</span>
+              <h2 className="al-h2">
+                {t.principles.title1} <em>{t.principles.titleEm}</em>
               </h2>
             </div>
-            <div className="mh-section-aside">
-              <p>{text.principlesSection.body}</p>
-            </div>
+            <p className="al-lead">{t.principles.lead}</p>
           </div>
 
-          <div className="mh-principles">
-            {text.principles.map((principle, index) => (
-              <article
-                className="mh-principle"
-                key={principle.index}
-                data-reveal
-                style={{ "--delay": `${index * 0.07}s` } as CSSProperties}
-              >
-                <span>{principle.index}</span>
-                <h3>{principle.title}</h3>
-                <p>{principle.copy}</p>
+          <div className="al-principles">
+            {t.principles.items.map((item, index) => (
+              <article className="al-principle" key={item.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
               </article>
             ))}
           </div>
+
+          <div
+            className="al-section-head al-section-head--split"
+            style={{ marginTop: "clamp(48px, 6vw, 88px)", marginBottom: 0 }}
+          >
+            <div>
+              <span className="al-kicker">{t.principles.toolsKicker}</span>
+              <h2 className="al-h2" style={{ fontSize: "clamp(32px, 3.6vw, 50px)" }}>
+                {t.principles.toolsTitle}
+              </h2>
+              <div className="al-chips">
+                {t.principles.stack.map((tool) => (
+                  <span className="al-chip" key={tool}>
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p className="al-lead">{t.principles.toolsBody}</p>
+          </div>
         </div>
       </section>
 
-      <section className="mh-section">
-        <div className="mh-shell">
-          <div className="mh-section-head" data-reveal>
-            <div className="mh-section-head-main">
-              <span className="mh-eyebrow">{text.processSection.eyebrow}</span>
-              <h2 className="mh-section-title">
-                {text.processSection.title1}
-                <em>{text.processSection.titleEm}</em>
+      <section className="al-contact">
+        <div className="al-wrap">
+          <div className="al-contact-inner">
+            <div className="al-contact-main">
+              <span className="al-kicker al-kicker--light">
+                {t.contact.kicker}
+              </span>
+              <h2 className="al-contact-title">
+                {t.contact.title1} <em>{t.contact.titleEm}</em>
               </h2>
             </div>
-            <div className="mh-section-aside">
-              <p>{text.processSection.body}</p>
-              <Link href="/templates">
-                {text.processSection.link}
-                <ArrowRight />
+            <div className="al-contact-side">
+              <p>{t.contact.body}</p>
+              <ContactButtons subject={t.contact.subject} />
+              <span className="al-contact-note">{t.contact.note}</span>
+              <Link href="/pricing" className="al-contact-link">
+                {t.contact.pricing}
+                <ArrowUpRight />
               </Link>
             </div>
           </div>
-
-          <div className="mh-features">
-            {text.steps.map((step, index) => {
-              const Icon = step.icon;
-              return (
-                <article
-                  className="mh-feature"
-                  key={step.index}
-                  data-reveal
-                  style={{ "--delay": `${index * 0.07}s` } as CSSProperties}
-                >
-                  <div className="mh-feature-num">
-                    <span>
-                      {step.index} / {step.label}
-                    </span>
-                    <span className="mh-feature-icon">
-                      <Icon />
-                    </span>
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.copy}</p>
-                </article>
-              );
-            })}
-          </div>
-
-          <div style={{ marginTop: "clamp(38px, 5vw, 58px)" }} data-reveal>
-            <span className="mh-eyebrow">{text.tools.eyebrow}</span>
-            <h2 className="mh-section-title" style={{ marginTop: 10 }}>
-              {text.tools.title1}
-              <em>{text.tools.titleEm}</em>
-            </h2>
-            <p className="mh-page-sub" style={{ maxWidth: 720, marginTop: 14 }}>
-              {text.tools.body}
-            </p>
-            <div className="mh-motion-list" style={{ marginTop: 22 }}>
-              {text.stack.map((item) => (
-                <span className="mh-chip" key={item}>
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <p className="mh-note" style={{ marginTop: 28 }}>
-            {text.note.before}
-            <Link href="/licenses">{text.note.link}</Link>
-            {text.note.after}
-          </p>
-
-          <div className="mh-signed-strip">
-            <Signature />
-            <p>{text.signed.copy}</p>
-            <Link className="mh-link-arrow" href="/licenses">
-              {text.signed.link}
-              <ArrowUpRight />
-            </Link>
-          </div>
         </div>
       </section>
-
-      <section className="mh-cta">
-        <div className="mh-cta-orbit" aria-hidden="true" />
-        <div className="mh-cta-inner">
-          <div className="mh-cta-copy" data-reveal>
-            <span className="mh-eyebrow">{text.cta.eyebrow}</span>
-            <h2 className="mh-cta-title">
-              {text.cta.title1}
-              <em>{text.cta.titleEm}</em>
-            </h2>
-          </div>
-          <div
-            className="mh-cta-actions"
-            data-reveal
-            style={{ "--delay": "0.1s" } as CSSProperties}
-          >
-            <Link className="mh-button" href="/templates">
-              {text.cta.button}
-              <ArrowUpRight />
-            </Link>
-            <ContactButtons small />
-            <span>{text.cta.note}</span>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

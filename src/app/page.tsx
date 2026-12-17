@@ -7,1142 +7,824 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ContactButtons } from "@/components/contact-buttons";
-import { Signature } from "@/components/signature";
-import { TemplateExplorer } from "@/components/template-explorer";
-import { ArrowRight, ArrowUpRight, SparkIcon } from "@/components/icons";
-import { categories, getTemplate, templates } from "@/data/templates";
-import { getUi } from "@/lib/i18n";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  CheckIcon,
+} from "@/components/icons";
+import { workProjects } from "@/data/work";
 import { getLocale } from "@/lib/locale-server";
 
 const copy = {
   en: {
     hero: {
-      metaTop: "A living library of directions.",
-      metaTopRight: "The AbdoLabs collection / 2026",
-      eyebrow: "Animated websites, 3D & scroll systems for independent brands",
-      metaRight: "See the direction first ↘",
-      word1: "Websites",
-      word2: "Move.",
-      body: "Animated website directions, 3D and scroll systems you can preview before you commission. Open the real page, study the build, then ask for an original made for your brand.",
-      primary: "Explore 19 directions",
-      secondary: "Why AbdoLabs?",
-      secondaryNote: "Explore the practice",
-      stageLabel: "Live direction",
-      open: "Explore website",
-      strip: [
-        { value: "19", label: "Directions" },
-        { value: "14", label: "Live previews" },
-        { value: "100%", label: "Design + code" },
+      metaLeft: "Independent web designer & developer",
+      metaMid: "Algiers · working worldwide",
+      metaRight: "Booking new projects",
+      kicker:
+        "Websites for cafés, clinics, clothing labels and everything in between",
+      title1: "A website that makes people trust you",
+      titleEm: "before they call.",
+      sub: "I'm Abdo Osmani. I design and build fast, clear, bilingual websites for small businesses — from $400, live in one to three weeks.",
+      primary: "See the work",
+      secondary: "Email me",
+      shots: [
+        "Nahla Coffee — café concept",
+        "Atelier Nord — fashion",
+        "Nour Clinic — clinic",
       ],
-      scroll: "Scroll through the motion",
-      pause: "Pause motion",
-      play: "Play motion",
-      start: "Start here",
-    },
-    demand: {
-      kicker: "The collection / 2026",
-      title1: "Websites",
-      title2: "on demand.",
-      body: "A living library of directions for studios, brands and independent projects. Every entry is a real page, designed and coded in-house — open it, feel it, then commission your own.",
-      button: "Browse the collection",
-      meta: "19 directions · 14 live previews · display only",
-      justAdded: "Just added",
-      justMeta: "Music / 3D & interaction",
-      justCta: "Open preview",
-    },
-    catalog: {
-      kicker: "The collection / 01",
-      title1: "Find your next",
-      quote: "“what would yours feel like?”",
-      body: "Browse every direction in the collection. Filter by category, open the real page, and study the motion before you decide.",
-      keep: "Open the full index",
-      shown: "shown",
-      more: "more directions inside.",
-    },
-    waterfall: {
-      labelLeft: "Ideas that keep moving.",
-      labelRight: "Every direction. One collection. ↓",
-      footLeft: "Let the field drift. Hover to hold it.",
-      footRight: "Open the full collection",
-    },
-    why: {
-      kicker: "Why AbdoLabs / 02",
-      title1: "Don't build",
-      title2: "blind.",
-      body: "AI can generate a page. It cannot decide how the page should feel. Preview a finished direction first, then commission an original shaped around your brand.",
-      cards: [
-        {
-          tag: "01 / Preview",
-          title: "See the real page, not a screenshot.",
-          body: "Every direction opens as a live build. Scroll it, feel the pacing, and judge the motion before a single dollar is committed.",
-          meta: "14 live previews",
-          href: "/templates",
-          link: "Open the collection",
-          theme: "ink",
-        },
-        {
-          tag: "02 / Commission",
-          title: "A version shaped around your brand.",
-          body: "Start from a direction you love, then have it rebuilt with your story, your content and your own visual language.",
-          meta: "Five fixed tiers",
-          href: "/pricing",
-          link: "See the starting points",
-          theme: "lilac",
-        },
-        {
-          tag: "03 / Sign",
-          title: "Design and code in the same pair of hands.",
-          body: "No hand-off between a designer and a developer. One practice carries the idea from the first layout to the final deploy.",
-          meta: "Designed & built in-house",
-          href: "/about",
-          link: "Meet the practice",
-          theme: "bone",
-        },
+      facts: [
+        "Fixed quote before we start",
+        "English & Arabic, built properly",
+        "You own the site and the domain",
+        "One designer and developer — me",
       ],
     },
-    statement: {
-      kicker: "The point of view / 03",
-      line1: "Design gets the look.",
-      line2: "Motion gets the memory.",
-      line3: "Make something people feel.",
-      foot: ["Art direction", "Front-end", "Motion systems"],
-      seal: "ABDOLABS · MOTION · DESIGN · CODE · ",
+    work: {
+      kicker: "01 — Selected work",
+      title1: "Three businesses.",
+      titleEm: "Three different jobs to do.",
+      body: "Self-initiated concept builds — real, working pages I designed and coded from scratch to show how I think across industries. Open them, scroll them, judge the details.",
+      open: "Open live",
+      allLink: "See all work",
+      note: "Client projects are added here as they launch.",
+      prompt: "Want to see a project for your industry?",
+      promptLink: "Tell me what you do",
     },
-    practice: {
-      kicker: "The practice / 04",
-      title1: "Design. Code.",
-      title2: "Motion.",
-      body: "One practice from the first layout to the final deploy. Design and engineering decisions are made together, not passed between teams.",
-      link: "Read the studio notes",
+    industries: {
+      kicker: "02 — Who I build for",
+      title1: "If your customers search for it,",
+      titleEm: "it deserves a real website.",
+      lead: "Different businesses need different things from a website. I start with what your customer actually needs to do — call, book, order, visit, browse — and build around that.",
       items: [
         {
-          index: "01",
-          title: "Art direction & interface",
-          body: "Layout, typography, colour and a visual system shaped around the brand. Every page starts with a clear hierarchy and a point of view.",
+          title: "Cafés & restaurants",
+          body: "Menu, map, hours, WhatsApp and delivery links — all in one place.",
         },
         {
-          index: "02",
-          title: "Front-end in code",
-          body: "Semantic HTML, modern CSS, JavaScript and TypeScript with React and Next.js. Responsive, accessible and fast by default.",
+          title: "Clinics & hospitals",
+          body: "Services, doctors, appointment info and directions that reassure patients.",
         },
         {
-          index: "03",
-          title: "Motion with purpose",
-          body: "Scroll systems, transitions and WebGL scenes built with native browser APIs, Lenis and Three.js — used to explain the page, not decorate it.",
+          title: "Clothing & retail",
+          body: "Lookbooks, collections and catalogues that feel like your brand, not a marketplace.",
         },
         {
-          index: "04",
-          title: "Bilingual EN / AR",
-          body: "English and Arabic built together, with proper RTL layout, Arabic typography and a shared design system across both directions.",
+          title: "Salons & spas",
+          body: "Service menus, prices, booking and a gallery that shows your work.",
+        },
+        {
+          title: "Property & local services",
+          body: "Clear offers, trust signals and enquiry forms that reach you directly.",
+        },
+        {
+          title: "Studios & freelancers",
+          body: "Portfolio, process and rates for people who sell their craft.",
+        },
+      ],
+      moreBefore: "Something else entirely? A school, a law firm, a bakery, a factory —",
+      moreLink: "tell me what your business does.",
+    },
+    services: {
+      kicker: "03 — What I do",
+      title1: "Design and code,",
+      titleEm: "from one pair of hands.",
+      lead: "You don't need an agency, three freelancers and a project manager. You need one person who understands the business, designs the page and ships it properly.",
+      items: [
+        {
+          title: "Website design",
+          body: "Structure, layout, typography and visual direction built around what you actually sell. No page builders, no recycled themes.",
+        },
+        {
+          title: "Front-end development",
+          body: "Hand-coded, responsive and fast on real phones. React, Next.js and TypeScript — accessible by default.",
+        },
+        {
+          title: "English & Arabic",
+          body: "Both languages designed together, with proper right-to-left layout and comfortable Arabic typography.",
+        },
+        {
+          title: "Launch & handover",
+          body: "Domain, hosting, analytics and search setup. The site and accounts stay in your name — you own everything.",
         },
       ],
     },
-    journal: {
-      kicker: "From the journal / 05",
-      title1: "Notes on",
-      title2: "motion.",
-      link: "Read the journal",
-      read: "Read the note",
-      items: [
+    process: {
+      kicker: "04 — How it works",
+      title1: "A simple process,",
+      titleEm: "with no black box.",
+      lead: "You always know what is happening, what you need to send me, and when the next step arrives.",
+      steps: [
         {
-          href: "/journal#motion-is-a-material",
-          index: "01",
-          category: "Essay",
-          title: "Motion is a material, not a garnish.",
-          read: "6 min read",
-          theme: "ink",
+          time: "First reply within 1 working day",
+          title: "We talk",
+          body: "You tell me about the business, your customers and what is missing. I reply with a fixed price, a clear scope and a timeline in writing.",
         },
         {
-          href: "/journal#the-first-three-seconds",
-          index: "02",
-          category: "Craft",
-          title: "The first three seconds decide the scroll.",
-          read: "4 min read",
-          theme: "bone",
+          time: "2–4 days",
+          title: "Design",
+          body: "I design the first full page around your real content. You review it with me and we tune one direction until it feels right.",
         },
         {
-          href: "/journal#preview-over-screenshots",
-          index: "03",
-          category: "Process note",
-          title: "Why I show the real page, not a screenshot.",
-          read: "3 min read",
-          theme: "lilac",
+          time: "3–7 days",
+          title: "Build",
+          body: "I code every page, test it on phones and desktop, and check links, forms, speed and accessibility before launch.",
+        },
+        {
+          time: "1 day",
+          title: "Launch",
+          body: "The site goes live on your domain. You get a short handover and support after launch — and I stay reachable.",
         },
       ],
     },
     pricing: {
-      kicker: "Pricing / 06",
-      title1: "Your next",
-      title2: "website.",
-      body: "Five fixed starting points. Every project is designed, built and signed in-house, with the price agreed before work starts.",
-      link: "See what each tier includes",
+      kicker: "05 — Pricing",
+      title1: "Honest prices,",
+      titleEm: "agreed before we start.",
+      lead: "Pick a starting point. If your project needs more, I quote it clearly in writing — never after the invoice arrives.",
+      flag: "Most small businesses start here",
+      cardCta: "See what's included",
       plans: [
         {
           name: "Launch",
+          label: "01 / One page",
           price: "$400",
-          note: "One page, one clear offer.",
-          featured: false,
-        },
-        {
-          name: "Studio",
-          price: "$800",
-          note: "Up to four pages, one system.",
-          featured: false,
-        },
-        {
-          name: "Orbit",
-          price: "$1,200",
-          note: "A single 3D landing page.",
-          featured: false,
-        },
-        {
-          name: "Motion",
-          price: "$2,880",
-          note: "Multi-page 3D and motion.",
+          aed: "≈ AED 1,470",
+          desc: "For a new business or one clear offer.",
+          items: [
+            "One-page custom design",
+            "Mobile-first responsive build",
+            "Contact, map & social links",
+            "Live in 1–2 weeks",
+          ],
           featured: true,
         },
         {
-          name: "Signature",
-          price: "$5,850",
-          note: "The full flagship production.",
+          name: "Studio",
+          label: "02 / Up to four pages",
+          price: "$800",
+          aed: "≈ AED 2,940",
+          desc: "For a business that needs room for services, work and contact.",
+          items: [
+            "Up to four pages, one system",
+            "Custom layout & typography",
+            "Scroll and hover detail",
+            "Live in 2–3 weeks",
+          ],
+          featured: false,
+        },
+        {
+          name: "Larger builds",
+          label: "03 / From $1,200",
+          price: "From $1,200",
+          aed: "≈ AED 4,410+",
+          desc: "For bigger launches, booking flows, bilingual catalogues and 3D.",
+          items: [
+            "Orbit, Motion & Signature tiers",
+            "Custom motion & 3D scenes",
+            "CMS and integrations",
+            "Quoted after a short call",
+          ],
           featured: false,
         },
       ],
-      start: "Start here",
-      cta: "View plan",
+      note: "Prices in USD. 50% deposit to book, 50% before launch. Domain and hosting at cost. Dubai clients: Launch is about AED 1,470.",
+    },
+    about: {
+      kicker: "06 — About",
+      title1: "You'll work with me,",
+      titleEm: "not an account manager.",
+      p1: "I'm Abdo Osmani, a web designer and front-end developer based in Algiers. I started AbdoLabs to do the whole job myself: understand the business, write and structure the content, design the pages and build them in code.",
+      p2: "I work in English and Arabic, keep my prices public, and care about the details most people feel but never mention — page speed on a phone, readable type, clear buttons, a form that actually reaches you.",
+      link: "More about how I work",
+      cardName: "Abdo Osmani",
+      cardRole: "Designer & developer · Algiers, Algeria",
+      cardNote: "Working remotely with businesses in the Gulf, Europe and beyond.",
+      cardLanguages: "English · العربية",
     },
     faq: {
-      kicker: "Questions / 07",
-      title1: "Before you",
-      title2: "build.",
+      kicker: "07 — Questions",
+      title1: "The things people ask",
+      titleEm: "before hiring me.",
       items: [
         {
-          q: "Can I preview a direction before commissioning?",
-          a: "Yes. Every live direction opens the real page, not a screenshot. Scroll it, test the motion and decide what fits your brand before we talk scope.",
+          q: "How much does a website cost?",
+          a: "Websites start at $400 for a focused one-page build. The final price depends on the number of pages and features, and you receive it in writing before any work starts.",
         },
         {
-          q: "Can a direction be adapted to my brand?",
-          a: "That is the point. We start from the pacing, structure and interaction you liked, then rebuild the art direction, copy and components around your own identity.",
+          q: "How long will it take?",
+          a: "Launch takes 1–2 weeks and Studio 2–3 weeks. Larger builds take 3–8 weeks depending on scope. The clock starts when the deposit clears and your content is ready.",
         },
         {
-          q: "Do I get the source files?",
-          a: "No source files or ZIPs are distributed. Every preview is display-only and signed original work. A commission is built fresh for your brand.",
+          q: "What do I need to prepare?",
+          a: "Your logo, photos, menu or list of services, address and opening hours, plus two or three websites you like. If your copy isn't ready, I'll help you structure it.",
         },
         {
-          q: "How do Arabic and RTL work?",
-          a: "Arabic is designed as a first-class direction, not a translation layer. Layout, type, navigation and motion are all checked in both English and Arabic.",
+          q: "Can my site be in Arabic and English?",
+          a: "Yes. Both languages are designed together with proper right-to-left layout and Arabic typography — not a translation button stuck on top.",
+        },
+        {
+          q: "Do you use templates or AI to build sites?",
+          a: "No. Every site is designed and written in code from scratch — no page builders, no recycled themes, no generated pages. I may use tools to speed up research or debugging, but the design and decisions are mine.",
+        },
+        {
+          q: "What happens after launch?",
+          a: "The website, domain and accounts stay in your name. I hand over with a short walkthrough, include the support listed in your tier, and can stay available for updates on a small monthly retainer.",
+        },
+        {
+          q: "How do payments work?",
+          a: "A 50% deposit secures your slot and the balance is due before launch. Payments are accepted by Stripe or bank transfer, in USD.",
         },
       ],
     },
-    cta: {
-      kicker: "Have a big idea?",
-      title1: "Let's make something",
-      title2: "people feel.",
-      button: "Start a project",
-      note: "Replies by email, Telegram or Instagram.",
+    contact: {
+      kicker: "Next step",
+      title1: "Tell me what",
+      titleEm: "you're building.",
+      body: "Send your business name, what you do and what you need. I read every message myself and reply within one working day — with honest next steps, even if I'm not the right fit.",
+      note: "Prefer Instagram? DM me — I check it daily.",
+      subject: "Project enquiry — tell me about your business",
+      cafes: "Running a café or restaurant in Dubai? See the café page",
     },
   },
   ar: {
     hero: {
-      metaTop: "مكتبة حيّة من الاتجاهات.",
-      metaTopRight: "مجموعة عبدو لابز / 2026",
-      eyebrow: "مواقع متحركة وثلاثية الأبعاد وأنظمة تمرير للعلامات المستقلة",
-      metaRight: "شاهد الاتجاه أولًا ↘",
-      word1: "مواقع",
-      word2: "تنبض.",
-      body: "اتجاهات مواقع متحركة وثلاثية الأبعاد وأنظمة تمرير يمكنك معاينتها قبل الطلب. افتح الصفحة الحقيقية، افهم طريقة البناء، ثم اطلب نسخة أصلية لعلامتك.",
-      primary: "استكشف 19 اتجاهًا",
-      secondary: "لماذا عبدو لابز؟",
-      secondaryNote: "تعرّف على الممارسة",
-      stageLabel: "اتجاه حي",
-      open: "افتح الموقع",
-      strip: [
-        { value: "19", label: "اتجاهًا" },
-        { value: "14", label: "معاينة حية" },
-        { value: "100%", label: "تصميم + كود" },
+      metaLeft: "مصمم ومطوّر مواقع مستقل",
+      metaMid: "الجزائر · أعمل عن بُعد مع عملاء حول العالم",
+      metaRight: "متاح لمشاريع جديدة",
+      kicker:
+        "مواقع للمقاهي والعيادات وعلامات الملابس… ولأي عمل بينها",
+      title1: "موقع يجعل الناس يثقون بك",
+      titleEm: "قبل أن يتصلوا.",
+      sub: "أنا عبدو عثماني. أصمّم وأبني مواقع سريعة وواضحة وثنائية اللغة للأعمال الصغيرة — تبدأ من 400$ وتُطلق خلال أسبوع إلى ثلاثة أسابيع.",
+      primary: "شاهد الأعمال",
+      secondary: "راسلني",
+      shots: [
+        "نهلة كوفي — نموذج مقهى",
+        "أتولييه نور — أزياء",
+        "نور كلينك — عيادة",
       ],
-      scroll: "مرّر عبر الحركة",
-      pause: "إيقاف الحركة",
-      play: "تشغيل الحركة",
-      start: "ابدأ هنا",
-    },
-    demand: {
-      kicker: "المجموعة / 2026",
-      title1: "مواقع",
-      title2: "عند الطلب.",
-      body: "مكتبة حيّة من الاتجاهات للاستوديوهات والعلامات والمشاريع المستقلة. كل اتجاه صفحة حقيقية، مصممة ومكتوبة داخل الاستوديو — افتحها، اشعر بها، ثم اطلب نسختك.",
-      button: "تصفّح المجموعة",
-      meta: "19 اتجاهًا · 14 معاينة حية · للعرض فقط",
-      justAdded: "أُضيف حديثًا",
-      justMeta: "موسيقى / ثلاثي الأبعاد وتفاعل",
-      justCta: "افتح المعاينة",
-    },
-    catalog: {
-      kicker: "المجموعة / 01",
-      title1: "اعثر على",
-      quote: "«ما الإحساس الذي تريده؟»",
-      body: "تصفّح كل اتجاه في المجموعة. صفِّ حسب الفئة، افتح الصفحة الحقيقية، وادرس الحركة قبل أن تقرر.",
-      keep: "افتح الفهرس الكامل",
-      shown: "معروض",
-      more: "اتجاهات إضافية.",
-    },
-    waterfall: {
-      labelLeft: "أفكار لا تتوقف عن الحركة.",
-      labelRight: "كل الاتجاهات. مجموعة واحدة. ↓",
-      footLeft: "دع المجال ينساب. مرّر ليستقر.",
-      footRight: "افتح المجموعة كاملة",
-    },
-    why: {
-      kicker: "لماذا عبدو لابز / 02",
-      title1: "لا تبنِ",
-      title2: "بلا رؤية.",
-      body: "الذكاء الاصطناعي يستطيع توليد صفحة، لكنه لا يقرر كيف يجب أن تُشعَر الصفحة. عاين اتجاهًا مكتملًا أولًا، ثم اطلب نسخة أصلية حول علامتك.",
-      cards: [
-        {
-          tag: "01 / عاين",
-          title: "شاهد الصفحة الحقيقية، لا لقطة شاشة.",
-          body: "كل اتجاه يُفتح كبناء حي. مرّر فيه، اشعر بالإيقاع، واحكم على الحركة قبل أي التزام مالي.",
-          meta: "14 معاينة حية",
-          href: "/templates",
-          link: "افتح المجموعة",
-          theme: "ink",
-        },
-        {
-          tag: "02 / اطلب",
-          title: "نسخة مصممة حول علامتك.",
-          body: "ابدأ من اتجاه تحبه، ثم أعد بناءه بقصتك ومحتواك ولغتك البصرية الخاصة.",
-          meta: "خمس فئات ثابتة",
-          href: "/pricing",
-          link: "شاهد نقاط البداية",
-          theme: "lilac",
-        },
-        {
-          tag: "03 / توقيع",
-          title: "التصميم والكود في يدين اثنتين.",
-          body: "لا تسليم بين مصمم ومطوّر. ممارسة واحدة تحمل الفكرة من أول تخطيط إلى النشر النهائي.",
-          meta: "مصمم ومبني داخل الاستوديو",
-          href: "/about",
-          link: "تعرّف على الممارسة",
-          theme: "bone",
-        },
+      facts: [
+        "سعر ثابت قبل البدء",
+        "عربي وإنجليزي مبنيان كما يجب",
+        "الموقع والنطاق ملكك",
+        "مصمم ومطوّر واحد: أنا",
       ],
     },
-    statement: {
-      kicker: "وجهة النظر / 03",
-      line1: "التصميم يلفت النظر.",
-      line2: "والحركة تصنع الأثر.",
-      line3: "اصنع شيئًا يشعر به الناس.",
-      foot: ["إدارة فنية", "واجهة أمامية", "أنظمة حركة"],
-      seal: "ABDOLABS · حركة · تصميم · كود · ",
+    work: {
+      kicker: "٠١ — أعمال مختارة",
+      title1: "ثلاثة أنشطة.",
+      titleEm: "ثلاث مشكلات مختلفة.",
+      body: "نماذج أعمال طوّرتها بنفسي — صفحات حقيقية تعمل، صمّمتها وبرمجتها من الصفر لأريك كيف أفكّر في مجالات مختلفة. افتحها، تصفّحها، واحكم على التفاصيل.",
+      open: "افتح النموذج",
+      allLink: "شاهد كل الأعمال",
+      note: "تُضاف مشاريع العملاء هنا فور إطلاقها.",
+      prompt: "تريد رؤية مشروع في مجالك؟",
+      promptLink: "أخبرني عن عملك",
     },
-    practice: {
-      kicker: "الممارسة / 04",
-      title1: "تصميم. كود.",
-      title2: "حركة.",
-      body: "ممارسة واحدة من أول تخطيط إلى النشر النهائي. تُتخذ قرارات التصميم والهندسة معًا، لا تُنقل بين فرق منفصلة.",
-      link: "اقرأ ملاحظات الاستوديو",
+    industries: {
+      kicker: "٠٢ — لمن أبني",
+      title1: "إذا كان عملاؤك يبحثون عنه،",
+      titleEm: "فهو يستحق موقعًا حقيقيًا.",
+      lead: "كل نشاط يحتاج شيئًا مختلفًا من موقعه. أبدأ بما يحتاجه عميلك فعلًا — اتصال، حجز، طلب، زيارة، تصفّح — ثم أبني حول ذلك.",
       items: [
         {
-          index: "01",
-          title: "الإدارة الفنية والواجهة",
-          body: "تخطيط وطباعة وألوان ونظام بصري مصمم حول العلامة. كل صفحة تبدأ بتسلسل واضح ووجهة نظر.",
+          title: "المقاهي والمطاعم",
+          body: "المنيو والموقع وساعات العمل والواتساب وروابط التوصيل في مكان واحد.",
         },
         {
-          index: "02",
-          title: "الواجهة الأمامية بالكود",
-          body: "HTML دلالي وCSS حديث وJavaScript وTypeScript مع React وNext.js. متجاوب وسريع ومتاح افتراضيًا.",
+          title: "العيادات والمستشفيات",
+          body: "الخدمات والأطباء ومواعيد الزيارة والاتجاهات بما يطمئن المريض.",
         },
         {
-          index: "03",
-          title: "حركة لها هدف",
-          body: "أنظمة تمرير وانتقالات ومشاهد WebGL مبنية بواجهات المتصفح وLenis وThree.js — لتشرح الصفحة، لا لتزيينها.",
+          title: "الملابس والتجزئة",
+          body: "لوك بوك وتشكيلات وكتالوجات تحمل روح علامتك، لا تشبه القوالب الجاهزة.",
         },
         {
-          index: "04",
-          title: "ثنائي اللغة EN / AR",
-          body: "الإنجليزية والعربية تُبنيان معًا، بتخطيط RTL صحيح وطباعة عربية ونظام تصميم مشترك بين الاتجاهين.",
+          title: "الصالونات والسبا",
+          body: "قائمة الخدمات والأسعار والحجز ومعرض يبرز جودة عملك.",
+        },
+        {
+          title: "العقار والخدمات المحلية",
+          body: "عروض واضحة وإشارات ثقة ونماذج تواصل تصلك مباشرة.",
+        },
+        {
+          title: "الاستوديوهات والمستقلون",
+          body: "أعمالك وطريقتك وأسعارك لمن يقدّر الحرفة.",
+        },
+      ],
+      moreBefore: "مجال آخر تمامًا؟ مدرسة، مكتب محاماة، مخبز، مصنع —",
+      moreLink: "أخبرني عن عملك.",
+    },
+    services: {
+      kicker: "٠٣ — ماذا أفعل",
+      title1: "تصميم وكود،",
+      titleEm: "من يدين اثنتين.",
+      lead: "لست بحاجة إلى وكالة وثلاثة مستقلين ومدير مشروع. تحتاج شخصًا واحدًا يفهم العمل، يصمّم الصفحة، ويطلقها كما يجب.",
+      items: [
+        {
+          title: "تصميم الموقع",
+          body: "هيكلة وتخطيط وطباعة واتجاه بصري مبني حول ما تبيعه فعلًا. بلا قوالب جاهزة ولا صفحات مولّدة.",
+        },
+        {
+          title: "تطوير الواجهة",
+          body: "كود مكتوب يدويًا، متجاوب وسريع على الهواتف الحقيقية. React وNext.js وTypeScript، مع أساس متاح للجميع.",
+        },
+        {
+          title: "العربية والإنجليزية",
+          body: "اللغتان تُصمَّمان معًا، باتجاه صحيح من اليمين لليسار وخط عربي مريح للقراءة.",
+        },
+        {
+          title: "الإطلاق والتسليم",
+          body: "النطاق والاستضافة والتحليلات وإعداد الظهور في البحث. الموقع والحسابات تبقى باسمك — تملك كل شيء.",
         },
       ],
     },
-    journal: {
-      kicker: "من المدوّنة / 05",
-      title1: "ملاحظات عن",
-      title2: "الحركة.",
-      link: "اقرأ المدوّنة",
-      read: "اقرأ الملاحظة",
-      items: [
+    process: {
+      kicker: "٠٤ — كيف نعمل",
+      title1: "خطوات واضحة،",
+      titleEm: "بلا صندوق أسود.",
+      lead: "تعرف دائمًا ما يحدث، وما تحتاج إرساله لي، ومتى تصلك الخطوة التالية.",
+      steps: [
         {
-          href: "/journal#motion-is-a-material",
-          index: "01",
-          category: "مقال",
-          title: "الحركة مادة، وليست زينة.",
-          read: "قراءة 6 دقائق",
-          theme: "ink",
+          time: "أول رد خلال يوم عمل",
+          title: "نتحدّث",
+          body: "تخبرني عن عملك وعملائك وما ينقص موقعك. أرد عليك بسعر ثابت ونطاق واضح وجدول زمني مكتوب.",
         },
         {
-          href: "/journal#the-first-three-seconds",
-          index: "02",
-          category: "حرفة",
-          title: "الثواني الثلاث الأولى تحدد التمرير.",
-          read: "قراءة 4 دقائق",
-          theme: "bone",
+          time: "٢–٤ أيام",
+          title: "التصميم",
+          body: "أصمّم الصفحة الأولى كاملة بمحتواك الحقيقي. تراجعها معي ونضبط الاتجاه حتى يصبح كما تريده.",
         },
         {
-          href: "/journal#preview-over-screenshots",
-          index: "03",
-          category: "ملاحظة عملية",
-          title: "لماذا أعرض الصفحة الحقيقية لا لقطة شاشة.",
-          read: "قراءة 3 دقائق",
-          theme: "lilac",
+          time: "٣–٧ أيام",
+          title: "البناء",
+          body: "أكتب كود كل صفحة، وأختبرها على الجوال والحاسوب، وأفحص الروابط والنماذج والسرعة وإمكانية الوصول قبل الإطلاق.",
+        },
+        {
+          time: "يوم واحد",
+          title: "الإطلاق",
+          body: "ينطلق الموقع على نطاقك. تحصل على جولة تسليم قصيرة ودعم بعد الإطلاق — وأبقى متاحًا للتواصل.",
         },
       ],
     },
     pricing: {
-      kicker: "الأسعار / 06",
-      title1: "موقعك",
-      title2: "القادم.",
-      body: "خمس نقاط بداية ثابتة. كل مشروع يُصمم ويُبنى ويُوقّع داخل الاستوديو، والسعر يُتفق عليه قبل بدء العمل.",
-      link: "اعرف ما تشمله كل فئة",
+      kicker: "٠٥ — الأسعار",
+      title1: "أسعار صريحة،",
+      titleEm: "نتفق عليها قبل البدء.",
+      lead: "اختر نقطة البداية. إن كان مشروعك يحتاج أكثر، أرسل لك عرضًا مكتوبًا وواضحًا — لا مفاجآت بعد الفاتورة.",
+      flag: "معظم الأعمال الصغيرة تبدأ من هنا",
+      cardCta: "اعرف ما يشمله",
       plans: [
         {
           name: "الإطلاق",
+          label: "٠١ / صفحة واحدة",
           price: "$400",
-          note: "صفحة واحدة وعرض واضح.",
-          featured: false,
-        },
-        {
-          name: "الاستوديو",
-          price: "$800",
-          note: "حتى أربع صفحات ونظام واحد.",
-          featured: false,
-        },
-        {
-          name: "المدار",
-          price: "$1,200",
-          note: "صفحة هبوط ثلاثية الأبعاد.",
-          featured: false,
-        },
-        {
-          name: "الحركة",
-          price: "$2,880",
-          note: "ثلاثي الأبعاد وحركة لصفحات متعددة.",
+          aed: "≈ 1,470 درهم",
+          desc: "لعمل جديد أو عرض واحد واضح.",
+          items: [
+            "تصميم صفحة واحدة مخصصة",
+            "بناء متجاوب يبدأ من الجوال",
+            "تواصل وخريطة وروابط اجتماعية",
+            "جاهز خلال ١–٢ أسبوع",
+          ],
           featured: true,
         },
         {
-          name: "التوقيع",
-          price: "$5,850",
-          note: "الإنتاج الرائد الكامل.",
+          name: "الاستوديو",
+          label: "٠٢ / حتى أربع صفحات",
+          price: "$800",
+          aed: "≈ 2,940 درهم",
+          desc: "لعمل يحتاج مساحة للخدمات والأعمال والتواصل.",
+          items: [
+            "حتى أربع صفحات بنظام واحد",
+            "تخطيط وطباعة مخصصة",
+            "تفاصيل حركة عند التمرير والتفاعل",
+            "جاهز خلال ٢–٣ أسابيع",
+          ],
+          featured: false,
+        },
+        {
+          name: "مشاريع أكبر",
+          label: "٠٣ / من $1,200",
+          price: "من $1,200",
+          aed: "≈ 4,410 درهم فأكثر",
+          desc: "لإطلاقات أكبر، أنظمة حجز، كتالوجات ثنائية اللغة وثلاثي الأبعاد.",
+          items: [
+            "فئات Orbit وMotion وSignature",
+            "حركة ومشاهد ثلاثية الأبعاد",
+            "نظام إدارة محتوى وتكاملات",
+            "عرض سعر بعد مكالمة قصيرة",
+          ],
           featured: false,
         },
       ],
-      start: "ابدأ هنا",
-      cta: "اعرض الفئة",
+      note: "الأسعار بالدولار الأمريكي. دفعة 50% للحجز و50% قبل الإطلاق. النطاق والاستضافة بسعر التكلفة. لعملاء دبي: الإطلاق حوالي 1,470 درهم.",
+    },
+    about: {
+      kicker: "٠٦ — عني",
+      title1: "ستتعامل معي أنا،",
+      titleEm: "لا مع مدير حسابات.",
+      p1: "أنا عبدو عثماني، مصمم ومطوّر واجهات أمامية من الجزائر. أطلقت AbdoLabs لأتولى العمل كله بنفسي: أفهم النشاط، وأرتّب المحتوى وأكتبه، وأصمّم الصفحات، ثم أبنيها بالكود.",
+      p2: "أعمل بالعربية والإنجليزية، وأنشر أسعاري بوضوح، وأهتم بالتفاصيل التي يشعر بها الناس دون أن يذكروها — سرعة الصفحة على الهاتف، خط مقروء، أزرار واضحة، ونموذج تواصل يصلك فعلًا.",
+      link: "اعرف المزيد عن طريقة عملي",
+      cardName: "عبدو عثماني",
+      cardRole: "مصمم ومطوّر · الجزائر",
+      cardNote: "أعمل عن بُعد مع أعمال في الخليج وأوروبا وخارجها.",
+      cardLanguages: "العربية · English",
     },
     faq: {
-      kicker: "أسئلة / 07",
-      title1: "قبل أن",
-      title2: "تبني.",
+      kicker: "٠٧ — أسئلة",
+      title1: "ما يسألني عنه الناس",
+      titleEm: "قبل أن يبدؤوا.",
       items: [
         {
-          q: "هل يمكنني معاينة اتجاه قبل الطلب؟",
-          a: "نعم. كل اتجاه حي يفتح الصفحة الحقيقية لا لقطة شاشة. مرّر فيها، اختبر الحركة، وقرر ما يناسب علامتك قبل أن نتحدث عن النطاق.",
+          q: "كم يكلّف الموقع؟",
+          a: "تبدأ المواقع من 400$ لصفحة واحدة مركّزة. السعر النهائي يعتمد على عدد الصفحات والمزايا، وتصلك النسخة المكتوبة قبل بدء أي عمل.",
         },
         {
-          q: "هل يمكن تكييف اتجاه لعلامتي؟",
-          a: "هذا هو الهدف. نبدأ من الإيقاع والبنية والتفاعل الذي أحببته، ثم نعيد بناء الإدارة الفنية والنصوص والمكوّنات حول هويتك.",
+          q: "كم يستغرق التنفيذ؟",
+          a: "الإطلاق يستغرق 1–2 أسبوع، والاستوديو 2–3 أسابيع. المشاريع الأكبر تستغرق 3–8 أسابيع حسب النطاق. يبدأ العدّ عند وصول الدفعة وجاهزية المحتوى.",
         },
         {
-          q: "هل أحصل على ملفات المصدر؟",
-          a: "لا تُوزَّع ملفات المصدر ولا ملفات ZIP. كل معاينة للعرض فقط، والطلب يُبنى من جديد لعلامتك كعمل أصلي موقّع.",
+          q: "ماذا أحتاج أن أجهّز؟",
+          a: "شعارك، صورك، المنيو أو قائمة الخدمات، العنوان وساعات العمل، ورابطين أو ثلاثة لمواقع تعجبك. إن لم تكن النصوص جاهزة، أساعدك في ترتيبها.",
         },
         {
-          q: "كيف تعمل العربية واتجاه RTL؟",
-          a: "العربية اتجاه كامل لا طبقة ترجمة. التخطيط والطباعة والتنقل والحركة تُفحص بالإنجليزية والعربية معًا.",
+          q: "هل يمكن أن يكون الموقع بالعربية والإنجليزية؟",
+          a: "نعم. اللغتان تُصمَّمان معًا باتجاه صحيح من اليمين لليسار وطباعة عربية مريحة — لا زر ترجمة ملحقًا فوق الصفحة.",
+        },
+        {
+          q: "هل تستخدم قوالب أو ذكاءً اصطناعيًا لبناء المواقع؟",
+          a: "لا. كل موقع يُصمَّم ويُكتب بالكود من الصفر — بلا قوالب جاهزة ولا صفحات مولّدة. قد أستخدم أدوات لتسريع البحث أو إصلاح الأخطاء، لكن التصميم والقرارات تبقى لي.",
+        },
+        {
+          q: "ماذا يحدث بعد الإطلاق؟",
+          a: "الموقع والنطاق والحسابات تبقى باسمك. أسلّمك بجولة قصيرة، وأشمل الدعم المذكور في فئتك، ويمكن أن أبقى متاحًا للتعديلات برسم شهري بسيط.",
+        },
+        {
+          q: "كيف تتم المدفوعات؟",
+          a: "دفعة 50% تحجز موعدك، والباقي يُستحق قبل الإطلاق. الدفع عبر Stripe أو تحويل بنكي، بالدولار الأمريكي.",
         },
       ],
     },
-    cta: {
-      kicker: "لديك فكرة كبيرة؟",
-      title1: "لنصنع شيئًا",
-      title2: "يشعر به الناس.",
-      button: "ابدأ مشروعًا",
-      note: "أرد عبر البريد أو تلغرام أو إنستغرام.",
+    contact: {
+      kicker: "الخطوة التالية",
+      title1: "أخبرني بما",
+      titleEm: "تبنيه.",
+      body: "أرسل اسم عملك، وما تفعله، وما تحتاجه. أقرأ كل رسالة بنفسي وأرد خلال يوم عمل واحد — بخطوات واضحة وصادقة، حتى لو لم أكن الشخص المناسب.",
+      note: "تفضّل إنستغرام؟ راسلني هناك — أتابعه يوميًا.",
+      subject: "استفسار عن مشروع",
+      cafes: "تدير مقهى أو مطعمًا في دبي؟ اذهب إلى صفحة المقاهي",
     },
   },
 } as const;
 
-const waveText = {
-  en: "REACT ✦ NEXT.JS ✦ THREE.JS ✦ TYPESCRIPT ✦ MOTION ✦ RTL ✦ ART DIRECTION ✦ FRONT-END ✦ REACT ✦ NEXT.JS ✦ THREE.JS ✦ TYPESCRIPT ✦ MOTION ✦ RTL ✦ ART DIRECTION ✦ FRONT-END ✦ ",
-  ar: "REACT ✦ NEXT.JS ✦ THREE.JS ✦ TYPESCRIPT ✦ حركة ✦ RTL ✦ إدارة فنية ✦ واجهات أمامية ✦ REACT ✦ NEXT.JS ✦ THREE.JS ✦ TYPESCRIPT ✦ حركة ✦ RTL ✦ إدارة فنية ✦ واجهات أمامية ✦ ",
-} as const;
-
-const headlineCards = ["signal", "solace", "monolith"];
-const stageSlugs = ["parallax", "signal", "solace"];
-const waterfallSlugs = [
-  "mirage",
-  "solace",
-  "archer",
-  "rune",
-  "nocturne",
-  "signal",
-  "monolith",
-  "parallax",
-  "frame",
+const heroShots = [
+  { href: "/work/atelier-nord", image: "/work/atelier/hero.jpg" },
+  { href: "/work/nour-clinic", image: "/work/nour/hero.jpg" },
 ];
-
-function browserName(title: string) {
-  return title.toLowerCase().replace(/\s+/g, "-");
-}
 
 export default async function Home() {
   const locale = await getLocale();
-  const text = copy[locale];
-  const ui = getUi(locale);
-  const justAdded = getTemplate("signal");
-  const stack = stageSlugs
-    .map((slug) => getTemplate(slug))
-    .filter((template) => template !== undefined);
-  const waterfall = waterfallSlugs
-    .map((slug) => getTemplate(slug))
-    .filter((template) => template !== undefined);
-  const liveCount = templates.filter(
-    (template) => template.status === "free" || template.status === "studio",
-  ).length;
-  const categoryCounts = categories.map((category) => ({
-    category,
-    count: templates.filter((template) => template.category === category)
-      .length,
-  }));
+  const t = copy[locale];
 
   return (
-    <>
-      <section className="sh-hero">
-        <div className="sh-container">
-          <div className="sh-hero-meta">
-            <span>
-              <i />
-              {text.hero.metaTop}
+    <div className="al-page al-home">
+      <section className="al-hero">
+        <div className="al-wrap">
+          <div className="al-hero-meta">
+            <span>{t.hero.metaLeft}</span>
+            <span>{t.hero.metaMid}</span>
+            <span className="al-hero-status">
+              <i aria-hidden="true" />
+              {t.hero.metaRight}
             </span>
-            <span>{text.hero.metaTopRight}</span>
-          </div>
-          <div className="sh-hero-meta sh-hero-meta--dim">
-            <span>{text.hero.eyebrow}</span>
-            <span>{text.hero.metaRight}</span>
           </div>
 
-          <h1 className="sh-hero-title">
-            <span className="sh-hero-word">{text.hero.word1}</span>
-            <span className="sh-hero-mini" aria-hidden="true">
-              {headlineCards.map((slug, index) => {
-                const template = getTemplate(slug);
-                if (!template) return null;
-                return (
-                  <span
-                    className={`sh-hero-mini-card sh-hero-mini-card--${index + 1}`}
-                    key={slug}
+          <div className="al-hero-grid">
+            <div className="al-hero-copy">
+              <span className="al-kicker">{t.hero.kicker}</span>
+              <h1 className="al-hero-title">
+                {t.hero.title1} <em>{t.hero.titleEm}</em>
+              </h1>
+              <p className="al-hero-sub">{t.hero.sub}</p>
+              <div className="al-hero-actions">
+                <a className="al-btn al-btn--ink" href="#work">
+                  {t.hero.primary}
+                  <ArrowDown />
+                </a>
+                <a className="al-btn al-btn--ghost" href="#contact">
+                  {t.hero.secondary}
+                  <ArrowUpRight />
+                </a>
+              </div>
+            </div>
+
+            <div className="al-hero-visual">
+              <Link
+                href="/work/nahla-coffee"
+                className="al-hero-main"
+                aria-label={t.hero.shots[0]}
+              >
+                <Image
+                  src="/work/nahla/hero.jpg"
+                  alt={t.hero.shots[0]}
+                  width={1600}
+                  height={1067}
+                  priority
+                  sizes="(max-width: 900px) 92vw, 46vw"
+                />
+                <span className="al-hero-tag">{t.hero.shots[0]}</span>
+              </Link>
+              <div className="al-hero-thumbs">
+                {heroShots.map((shot, index) => (
+                  <Link
+                    key={shot.href}
+                    href={shot.href}
+                    className="al-hero-thumb"
+                    aria-label={t.hero.shots[index + 1]}
                   >
                     <Image
-                      src={template.cover}
-                      alt=""
+                      src={shot.image}
+                      alt={t.hero.shots[index + 1]}
                       fill
-                      sizes="12vw"
-                      priority
+                      sizes="(max-width: 900px) 44vw, 22vw"
                     />
-                  </span>
-                );
-              })}
-            </span>
-            <span className="sh-hero-word">{text.hero.word2}</span>
-          </h1>
-
-          <div className="sh-hero-subrow">
-            <div className="sh-hero-copy">
-              <p>{text.hero.body}</p>
-              <span className="sh-start-badge start-badge">
-                <i />
-                {text.hero.start}
-              </span>
-            </div>
-
-            <div className="sh-hero-actions">
-              <Link className="sh-pill sh-pill--lilac" href="/templates">
-                {text.hero.primary}
-                <ArrowUpRight />
-              </Link>
-              <Link className="sh-pill sh-pill--outline" href="/about">
-                <span className="sh-pill-icon">
-                  <ArrowUpRight />
-                </span>
-                <span>
-                  {text.hero.secondary}
-                  <small>{text.hero.secondaryNote}</small>
-                </span>
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="sh-hero-stage">
-          <div className="sh-container">
-            <div className="sh-stage">
-              {stack.map((template, index) => (
-                <Link
-                  key={template.slug}
-                  href={`/templates/${template.slug}`}
-                  className={`sh-stage-card sh-stage-card--${index + 1}`}
-                  aria-label={`${template.title} — ${ui.categories[template.category] ?? template.category}`}
-                >
-                  <div className="sh-browser">
-                    <div className="sh-browser-bar">
-                      <span className="sh-browser-dots">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                      <span>
-                        {browserName(template.title)} /{" "}
-                        {locale === "ar" ? "اتجاه" : "concept"}
-                      </span>
-                      <span className="sh-browser-live">
-                        <i />
-                        {text.hero.stageLabel}
-                      </span>
-                    </div>
-                    <div className="sh-browser-media">
-                      <Image
-                        src={template.cover}
-                        alt=""
-                        fill
-                        sizes="(max-width: 800px) 80vw, 40vw"
-                        priority
-                        unoptimized={template.cover.endsWith(".svg")}
-                      />
-                    </div>
-                    <div className="sh-browser-foot">
-                      <div>
-                        <strong>{template.title}</strong>
-                        <span>
-                          {ui.categories[template.category] ??
-                            template.category}
-                        </span>
-                      </div>
-                      <span className="sh-browser-open">
-                        {text.hero.open}
-                        <ArrowUpRight />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="sh-container">
-          <div className="sh-hero-strip">
-            <div className="sh-hero-stats">
-              {text.hero.strip.map((stat) => (
-                <div className="sh-hero-stat" key={stat.label}>
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
-                </div>
-              ))}
-            </div>
-            <div className="sh-hero-feel">
-              <span className="sh-hero-scroll">
-                {text.hero.scroll}
-                <i>↓</i>
-              </span>
-              <button
-                type="button"
-                className="sh-hero-pause"
-                data-motion-toggle
-                data-pause-label={text.hero.pause}
-                data-play-label={text.hero.play}
-                aria-pressed="false"
-              >
-                <span className="sh-pause-mark" aria-hidden="true">
-                  <i />
-                  <i />
-                </span>
-                <span data-motion-label>{text.hero.pause}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="sh-wave" aria-hidden="true">
-        <svg viewBox="0 0 2880 240" preserveAspectRatio="none">
-          <defs>
-            <path
-              id="sh-wave-path"
-              d="M0 130 Q 240 10 480 130 T 960 130 T 1440 130 T 1920 130 T 2400 130 T 2880 130"
-              fill="none"
-            />
-          </defs>
-          <g className="sh-wave-track">
-            <use href="#sh-wave-path" className="sh-wave-band" />
-            <text className="sh-wave-text">
-              <textPath href="#sh-wave-path" startOffset="0">
-                {waveText[locale]}
-              </textPath>
-            </text>
-            <g transform="translate(2880 0)">
-              <use href="#sh-wave-path" className="sh-wave-band" />
-              <text className="sh-wave-text">
-                <textPath href="#sh-wave-path" startOffset="0">
-                  {waveText[locale]}
-                </textPath>
-              </text>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <section className="sh-catalog" id="work">
-        <div className="sh-container">
-          <div className="sh-catalog-head" data-reveal>
-            <div>
-              <span className="sh-kicker">{text.catalog.kicker}</span>
-              <h2>
-                {text.catalog.title1}
-                <br />
-                <em>{text.catalog.quote}</em>
-              </h2>
-            </div>
-            <p>{text.catalog.body}</p>
-          </div>
-        </div>
-
-        <section className="sh-band sh-band--paper" id="collection">
-          <div className="sh-container">
-            <div className="sh-demand" data-reveal>
-              <div className="sh-demand-top">
-                <span className="sh-kicker sh-kicker--ink">
-                  {text.demand.kicker}
-                </span>
-                <p>{text.demand.body}</p>
-              </div>
-
-              <h2 className="sh-demand-title">
-                {text.demand.title1}
-                <br />
-                <span>{text.demand.title2}</span>
-              </h2>
-
-              <div className="sh-demand-foot">
-                <Link className="sh-pill sh-pill--ink" href="/templates">
-                  {text.demand.button}
-                  <ArrowUpRight />
-                </Link>
-                <span className="sh-demand-meta">{text.demand.meta}</span>
-              </div>
-
-              <div className="sh-demand-tags">
-                {categoryCounts.map(({ category, count }) => (
-                  <Link
-                    key={category}
-                    href={`/templates?category=${encodeURIComponent(category)}`}
-                  >
-                    {ui.categories[category] ?? category}
-                    <span>{count}</span>
+                    <span className="al-hero-tag">{t.hero.shots[index + 1]}</span>
                   </Link>
                 ))}
               </div>
+            </div>
+          </div>
 
-              {justAdded ? (
-                <Link
-                  className="sh-justadded"
-                  href={`/templates/${justAdded.slug}`}
-                >
-                  <span className="sh-justadded-label">
-                    <i />
-                    {text.demand.justAdded}
-                  </span>
-                  <span className="sh-justadded-media">
-                    <Image src={justAdded.cover} alt="" fill sizes="220px" />
-                  </span>
-                  <span className="sh-justadded-name">{justAdded.title}</span>
-                  <span className="sh-justadded-meta">
-                    {text.demand.justMeta}
-                  </span>
-                  <span className="sh-justadded-cta">
-                    {text.demand.justCta}
+          <ul className="al-facts">
+            {t.hero.facts.map((fact) => (
+              <li key={fact}>
+                <CheckIcon />
+                {fact}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="al-section al-work" id="work">
+        <div className="al-wrap">
+          <div className="al-section-head">
+            <span className="al-kicker">{t.work.kicker}</span>
+            <h2 className="al-h2">
+              {t.work.title1} <em>{t.work.titleEm}</em>
+            </h2>
+            <p className="al-lead">{t.work.body}</p>
+          </div>
+
+          <div className="al-work-grid">
+            {workProjects.map((project, index) => (
+              <article
+                key={project.slug}
+                className={`al-work-card ${index === 0 ? "al-work-card--wide" : ""}`}
+                data-reveal
+              >
+                <Link href={project.href} className="al-work-media">
+                  <Image
+                    src={project.image}
+                    alt={project.name[locale]}
+                    fill
+                    sizes={
+                      index === 0
+                        ? "(max-width: 900px) 92vw, 58vw"
+                        : "(max-width: 900px) 92vw, 44vw"
+                    }
+                  />
+                  <span className="al-work-open">
+                    {t.work.open}
                     <ArrowUpRight />
                   </span>
                 </Link>
-              ) : null}
-            </div>
-          </div>
-        </section>
-
-        <div className="sh-container">
-          <div className="sh-catalog-panel">
-            <TemplateExplorer limit={9} />
-          </div>
-
-          <div className="sh-catalog-more">
-            <Link className="sh-keep" href="/templates">
-              <span>{text.catalog.keep}</span>
-              <strong>+{Math.max(templates.length - 9, 0)}</strong>
-            </Link>
-            <span>
-              {Math.min(9, templates.length)} {text.catalog.shown} ·{" "}
-              {Math.max(templates.length - 9, 0)} {text.catalog.more}
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section className="sh-waterfall" aria-label={text.waterfall.labelLeft}>
-        <div className="sh-container sh-waterfall-head">
-          <span>{text.waterfall.labelLeft}</span>
-          <span>{text.waterfall.labelRight}</span>
-        </div>
-
-        <div className="sh-waterfall-field">
-          <div className="sh-waterfall-col sh-waterfall-col--1">
-            {waterfall.slice(0, 3).map((template) => (
-              <Link
-                key={template.slug}
-                href={`/templates/${template.slug}`}
-                className="sh-waterfall-card"
-              >
-                <div className="sh-waterfall-chrome">
-                  <span className="sh-browser-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span>
-                    {browserName(template.title)} /{" "}
-                    {locale === "ar" ? "اتجاه" : "concept"}
-                  </span>
-                  <ArrowUpRight />
-                </div>
-                <div className="sh-waterfall-media">
-                  <Image
-                    src={template.cover}
-                    alt=""
-                    fill
-                    sizes="(max-width: 800px) 55vw, 24vw"
-                  />
-                </div>
-                <div className="sh-waterfall-meta">
-                  <strong>{template.title}</strong>
-                  <span>
-                    {ui.categories[template.category] ?? template.category}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="sh-waterfall-col sh-waterfall-col--2">
-            {waterfall.slice(3, 6).map((template) => (
-              <Link
-                key={template.slug}
-                href={`/templates/${template.slug}`}
-                className="sh-waterfall-card"
-              >
-                <div className="sh-waterfall-chrome">
-                  <span className="sh-browser-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span>
-                    {browserName(template.title)} /{" "}
-                    {locale === "ar" ? "اتجاه" : "concept"}
-                  </span>
-                  <ArrowUpRight />
-                </div>
-                <div className="sh-waterfall-media">
-                  <Image
-                    src={template.cover}
-                    alt=""
-                    fill
-                    sizes="(max-width: 800px) 55vw, 24vw"
-                  />
-                </div>
-                <div className="sh-waterfall-meta">
-                  <strong>{template.title}</strong>
-                  <span>
-                    {ui.categories[template.category] ?? template.category}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="sh-waterfall-col sh-waterfall-col--3">
-            {waterfall.slice(6, 9).map((template) => (
-              <Link
-                key={template.slug}
-                href={`/templates/${template.slug}`}
-                className="sh-waterfall-card"
-              >
-                <div className="sh-waterfall-chrome">
-                  <span className="sh-browser-dots">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span>
-                    {browserName(template.title)} /{" "}
-                    {locale === "ar" ? "اتجاه" : "concept"}
-                  </span>
-                  <ArrowUpRight />
-                </div>
-                <div className="sh-waterfall-media">
-                  <Image
-                    src={template.cover}
-                    alt=""
-                    fill
-                    sizes="(max-width: 800px) 55vw, 24vw"
-                  />
-                </div>
-                <div className="sh-waterfall-meta">
-                  <strong>{template.title}</strong>
-                  <span>
-                    {ui.categories[template.category] ?? template.category}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <div className="sh-container sh-waterfall-foot">
-          <span>{text.waterfall.footLeft}</span>
-          <Link href="/templates">
-            {text.waterfall.footRight}
-            <ArrowRight />
-          </Link>
-        </div>
-      </section>
-
-      <section className="sh-why">
-        <div className="sh-container">
-          <div className="sh-why-head" data-reveal>
-            <div>
-              <span className="sh-kicker sh-kicker--ink">
-                {text.why.kicker}
-              </span>
-              <h2>
-                {text.why.title1} <em>{text.why.title2}</em>
-              </h2>
-            </div>
-            <p>{text.why.body}</p>
-          </div>
-
-          <div className="sh-why-cards">
-            {text.why.cards.map((card, index) => (
-              <article
-                key={card.tag}
-                className={`sh-why-card sh-why-card--${card.theme}`}
-                data-reveal
-                style={{ "--delay": `${index * 0.07}s` } as CSSProperties}
-              >
-                <span className="sh-why-tag">{card.tag}</span>
-                <h3>{card.title}</h3>
-                <p>{card.body}</p>
-                <div className="sh-why-foot">
-                  <span>{card.meta}</span>
-                  <Link href={card.href}>
-                    {card.link}
-                    <ArrowUpRight />
+                <div className="al-work-body">
+                  <div className="al-work-top">
+                    <span>{project.meta[locale]}</span>
+                    <span>{project.year}</span>
+                  </div>
+                  <h3>{project.name[locale]}</h3>
+                  <p>{project.summary[locale]}</p>
+                  <ul className="al-tags">
+                    {project.tags[locale].map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <Link href={project.href} className="al-text-link">
+                    {project.cta[locale]}
+                    <ArrowRight />
                   </Link>
                 </div>
               </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section
-        className="sh-band sh-band--lilac sh-statement"
-        id="point-of-view"
-      >
-        <div className="sh-container">
-          <div className="sh-statement-top">
-            <span className="sh-kicker sh-kicker--ink">
-              {text.statement.kicker}
-            </span>
-            <span className="sh-statement-seal" aria-hidden="true">
-              <SparkIcon />
-            </span>
-          </div>
-          <h2 className="sh-statement-title" data-reveal>
-            {text.statement.line1}
-            <br />
-            {text.statement.line2}
-            <br />
-            <em>{text.statement.line3}</em>
-          </h2>
-          <div className="sh-statement-foot">
-            {text.statement.foot.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-            <Signature compact />
-          </div>
-        </div>
-      </section>
-
-      <section className="sh-practice" id="practice">
-        <div className="sh-container">
-          <div className="sh-practice-head" data-reveal>
+          <div className="al-work-foot">
+            <span>{t.work.note}</span>
             <div>
-              <span className="sh-kicker">{text.practice.kicker}</span>
-              <h2>
-                {text.practice.title1}
-                <br />
-                <em>{text.practice.title2}</em>
-              </h2>
-            </div>
-            <div className="sh-practice-intro">
-              <p>{text.practice.body}</p>
-              <Link className="sh-arrow-link" href="/about">
-                {text.practice.link}
+              <span>{t.work.prompt}</span>
+              <a href="#contact" className="al-text-link">
+                {t.work.promptLink}
                 <ArrowUpRight />
-              </Link>
+              </a>
             </div>
-          </div>
-
-          <div className="sh-accordion">
-            {text.practice.items.map((item) => (
-              <details className="sh-acc" key={item.index} data-reveal>
-                <summary>
-                  <span className="sh-acc-index">{item.index}</span>
-                  <span className="sh-acc-title">{item.title}</span>
-                  <span className="sh-acc-plus" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                </summary>
-                <div className="sh-acc-body">
-                  <p>{item.body}</p>
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="sh-journal">
-        <div className="sh-container">
-          <div className="sh-journal-head" data-reveal>
-            <div>
-              <span className="sh-kicker">{text.journal.kicker}</span>
-              <h2>
-                {text.journal.title1} <em>{text.journal.title2}</em>
-              </h2>
-            </div>
-            <Link className="sh-arrow-link" href="/journal">
-              {text.journal.link}
-              <ArrowUpRight />
+            <Link href="/work" className="al-text-link">
+              {t.work.allLink}
+              <ArrowRight />
             </Link>
           </div>
-
-          <div className="sh-journal-grid">
-            {text.journal.items.map((item, index) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`sh-journal-card sh-journal-card--${item.theme}`}
-                data-reveal
-                style={{ "--delay": `${index * 0.07}s` } as CSSProperties}
-              >
-                <div className="sh-journal-top">
-                  <span>
-                    {item.index} / {item.category}
-                  </span>
-                  <span className="sh-journal-icon">✳</span>
-                </div>
-                <h3>{item.title}</h3>
-                <div className="sh-journal-foot">
-                  <span>{item.read}</span>
-                  <span>
-                    {text.journal.read}
-                    <ArrowUpRight />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
-      <section className="sh-pricing-band" id="pricing">
-        <div className="sh-container">
-          <div className="sh-pricing-head" data-reveal>
+      <section className="al-section al-industries">
+        <div className="al-wrap">
+          <div className="al-section-head al-section-head--split">
             <div>
-              <span className="sh-kicker sh-kicker--ink">
-                {text.pricing.kicker}
-              </span>
-              <h2>
-                {text.pricing.title1} <em>{text.pricing.title2}</em>
+              <span className="al-kicker">{t.industries.kicker}</span>
+              <h2 className="al-h2">
+                {t.industries.title1} <em>{t.industries.titleEm}</em>
               </h2>
             </div>
-            <div>
-              <p>{text.pricing.body}</p>
-              <Link
-                className="sh-arrow-link sh-arrow-link--ink"
-                href="/pricing"
-              >
-                {text.pricing.link}
-                <ArrowUpRight />
-              </Link>
-            </div>
+            <p className="al-lead">{t.industries.lead}</p>
           </div>
 
-          <div className="sh-plan-row">
-            {text.pricing.plans.map((plan, index) => (
-              <article
-                key={plan.name}
-                className={`sh-plan ${plan.featured ? "is-featured" : ""}`}
-                data-reveal
-                style={{ "--delay": `${index * 0.05}s` } as CSSProperties}
-              >
-                <div className="sh-plan-top">
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {plan.featured ? (
-                    <span className="sh-plan-flag">{text.pricing.start}</span>
-                  ) : null}
-                </div>
-                <h3>{plan.name}</h3>
-                <strong>{plan.price}</strong>
-                <p>{plan.note}</p>
-                <Link href="/pricing">
-                  {text.pricing.cta}
-                  <ArrowUpRight />
-                </Link>
+          <div className="al-industry-list">
+            {t.industries.items.map((item, index) => (
+              <article className="al-industry" key={item.title} data-reveal>
+                <span className="al-industry-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+
+          <p className="al-industry-more">
+            {t.industries.moreBefore}{" "}
+            <a href="#contact" className="al-text-link">
+              {t.industries.moreLink}
+              <ArrowUpRight />
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section className="al-section al-services" id="services">
+        <div className="al-wrap">
+          <div className="al-section-head al-section-head--split">
+            <div>
+              <span className="al-kicker">{t.services.kicker}</span>
+              <h2 className="al-h2">
+                {t.services.title1} <em>{t.services.titleEm}</em>
+              </h2>
+            </div>
+            <p className="al-lead">{t.services.lead}</p>
+          </div>
+
+          <div className="al-services-grid">
+            {t.services.items.map((item, index) => (
+              <article className="al-service" key={item.title} data-reveal>
+                <span className="al-service-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sh-faq">
-        <div className="sh-container">
-          <div className="sh-faq-head" data-reveal>
-            <span className="sh-kicker">{text.faq.kicker}</span>
-            <h2>
-              {text.faq.title1} <em>{text.faq.title2}</em>
+      <section className="al-section al-process" id="process">
+        <div className="al-wrap">
+          <div className="al-section-head al-section-head--split">
+            <div>
+              <span className="al-kicker al-kicker--light">
+                {t.process.kicker}
+              </span>
+              <h2 className="al-h2 al-h2--light">
+                {t.process.title1} <em>{t.process.titleEm}</em>
+              </h2>
+            </div>
+            <p className="al-lead al-lead--light">{t.process.lead}</p>
+          </div>
+
+          <ol className="al-process-list">
+            {t.process.steps.map((step, index) => (
+              <li className="al-process-step" key={step.title} data-reveal>
+                <span className="al-process-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="al-process-time">{step.time}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="al-section al-pricing-preview" id="pricing">
+        <div className="al-wrap">
+          <div className="al-section-head al-section-head--split">
+            <div>
+              <span className="al-kicker">{t.pricing.kicker}</span>
+              <h2 className="al-h2">
+                {t.pricing.title1} <em>{t.pricing.titleEm}</em>
+              </h2>
+            </div>
+            <p className="al-lead">{t.pricing.lead}</p>
+          </div>
+
+          <div className="al-price-grid">
+            {t.pricing.plans.map((plan) => (
+              <article
+                key={plan.name}
+                className={`al-price-card ${plan.featured ? "is-featured" : ""}`}
+                data-reveal
+              >
+                {plan.featured ? (
+                  <span className="al-price-flag">{t.pricing.flag}</span>
+                ) : null}
+                <span className="al-price-label">{plan.label}</span>
+                <h3>{plan.name}</h3>
+                <div className="al-price-figure">
+                  <strong>{plan.price}</strong>
+                  <span>{plan.aed}</span>
+                </div>
+                <p className="al-price-desc">{plan.desc}</p>
+                <ul className="al-price-list">
+                  {plan.items.map((item) => (
+                    <li key={item}>
+                      <CheckIcon />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link className="al-text-link" href="/pricing">
+                  {t.pricing.cardCta}
+                  <ArrowUpRight />
+                </Link>
+              </article>
+            ))}
+          </div>
+
+          <p className="al-price-note">{t.pricing.note}</p>
+        </div>
+      </section>
+
+      <section className="al-section al-about-teaser">
+        <div className="al-wrap al-about-grid">
+          <div className="al-about-card" data-reveal>
+            <span className="al-about-monogram" aria-hidden="true">
+              AO
+            </span>
+            <strong className="al-about-name">{t.about.cardName}</strong>
+            <span className="al-about-role">{t.about.cardRole}</span>
+            <p>{t.about.cardNote}</p>
+            <span className="al-about-langs">{t.about.cardLanguages}</span>
+          </div>
+
+          <div className="al-about-copy">
+            <span className="al-kicker">{t.about.kicker}</span>
+            <h2 className="al-h2">
+              {t.about.title1} <em>{t.about.titleEm}</em>
+            </h2>
+            <p>{t.about.p1}</p>
+            <p>{t.about.p2}</p>
+            <Link href="/about" className="al-text-link">
+              {t.about.link}
+              <ArrowRight />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="al-section al-faq" id="faq">
+        <div className="al-wrap al-faq-grid">
+          <div className="al-faq-head">
+            <span className="al-kicker">{t.faq.kicker}</span>
+            <h2 className="al-h2">
+              {t.faq.title1} <em>{t.faq.titleEm}</em>
             </h2>
           </div>
-          <div className="sh-faq-list">
-            {text.faq.items.map((item, index) => (
-              <details className="sh-faq-item" key={item.q} data-reveal>
+
+          <div className="al-faq-list">
+            {t.faq.items.map((item, index) => (
+              <details className="al-faq-item" key={item.q} data-reveal>
                 <summary>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{item.q}</h3>
-                  <span className="sh-faq-plus" aria-hidden="true">
-                    +
+                  <span className="al-faq-num">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
+                  <h3>{item.q}</h3>
+                  <span className="al-faq-plus" aria-hidden="true" />
                 </summary>
                 <p>{item.a}</p>
               </details>
@@ -1151,39 +833,29 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="sh-cta">
-        <div className="sh-container">
-          <div className="sh-cta-panel" data-reveal>
-            <div className="sh-cta-top">
-              <span className="sh-kicker sh-kicker--ink">
-                {text.cta.kicker}
+      <section className="al-contact" id="contact">
+        <div className="al-wrap">
+          <div className="al-contact-inner">
+            <div className="al-contact-main">
+              <span className="al-kicker al-kicker--light">
+                {t.contact.kicker}
               </span>
-              <span className="sh-cta-orb" aria-hidden="true">
-                <i />
-              </span>
+              <h2 className="al-contact-title">
+                {t.contact.title1} <em>{t.contact.titleEm}</em>
+              </h2>
             </div>
-            <h2>
-              {text.cta.title1}
-              <br />
-              <em>{text.cta.title2}</em>
-            </h2>
-            <div className="sh-cta-foot">
-              <Link className="sh-pill sh-pill--ink" href="/pricing">
-                {text.cta.button}
+            <div className="al-contact-side">
+              <p>{t.contact.body}</p>
+              <ContactButtons subject={t.contact.subject} />
+              <span className="al-contact-note">{t.contact.note}</span>
+              <Link href="/cafes" className="al-contact-link">
+                {t.contact.cafes}
                 <ArrowUpRight />
               </Link>
-              <ContactButtons small />
-              <span>{text.cta.note}</span>
             </div>
           </div>
         </div>
       </section>
-
-      <p className="sh-display-note">
-        {locale === "ar"
-          ? `${liveCount} معاينة حية · كل اتجاه مصمم ومكتوب وموقّع داخل الاستوديو.`
-          : `${liveCount} live previews · every direction designed, coded and signed in-house.`}
-      </p>
-    </>
+    </div>
   );
 }

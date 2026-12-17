@@ -32,7 +32,7 @@ export function LanguageToggle() {
   return (
     <button
       type="button"
-      className="mh-lang-toggle"
+      className="al-lang"
       onClick={switchLocale}
       aria-label={label}
       title={label}

@@ -19,16 +19,16 @@ import {
 import { AuthProvider } from "@/components/auth-provider";
 import { FavoritesProvider } from "@/components/favorites-provider";
 import { LocaleProvider } from "@/components/locale-provider";
-import { MotionEnhancer } from "@/components/motion-enhancer";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { StudioIntro } from "@/components/studio-intro";
 import { getLocale } from "@/lib/locale-server";
 import "./globals.css";
 import "./redesign.css";
 import "./scrollhaus.css";
+import "./studio.css";
+import "./studio-pages.css";
+import "./studio-demos.css";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -92,46 +92,44 @@ export async function generateMetadata(): Promise<Metadata> {
 
   if (locale === "ar") {
     return {
-      metadataBase: new URL("https://abdolabs.studio"),
+      metadataBase: new URL("https://abdou-labs.vercel.app"),
       title: {
-        default: "AbdoLabs — تصميم مواقع وتطوير واجهات",
-        template: "%s — AbdoLabs",
+        default: "عبدو عثماني — تصميم وتطوير مواقع للأعمال الصغيرة",
+        template: "%s — عبدو عثماني",
       },
       description:
-        "AbdoLabs هو استوديو عبدو المستقل لتصميم المواقع وتطوير الواجهات الأمامية: مواقع تحريرية قائمة على الحركة، مصممة ومبنية بـ React وNext.js وTypeScript.",
+        "عبدو عثماني مصمم ومطوّر مواقع مستقل. مواقع سريعة وواضحة وثنائية اللغة للمقاهي والمطاعم والعيادات والمستشفيات وعلامات الملابس والأعمال الصغيرة — من 400$.",
       keywords: [
         "تصميم مواقع",
-        "تطوير واجهات",
-        "مطور إبداعي",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Three.js",
-        "حركة تمرير",
-        "تصميم معرض أعمال",
-        "موقع مخصص",
+        "تصميم مواقع دبي",
+        "موقع مقهى",
+        "موقع عيادة",
+        "تصميم متجر ملابس",
+        "مواقع ثنائية اللغة",
+        "عبدو عثماني",
+        "AbdoLabs",
       ],
       openGraph: {
-        title: "AbdoLabs — تصميم مواقع وتطوير واجهات",
+        title: "عبدو عثماني — تصميم وتطوير مواقع للأعمال الصغيرة",
         description:
-          "مواقع تحريرية قائمة على الحركة، مصممة ومكتوبة بالكود. أعمال مختارة ومعاينات حية وتصميم مواقع مخصص من AbdoLabs.",
+          "مواقع سريعة وواضحة وثنائية اللغة للمقاهي والعيادات وعلامات الملابس والأعمال الصغيرة. تصميم وكود من الصفر، من 400$.",
         type: "website",
         locale: "ar_AR",
         images: [
           {
-            url: "/covers/solace.jpg",
-            width: 1440,
-            height: 900,
-            alt: "Solace — اتجاه لمجلة سفر ساحلية",
+            url: "/work/nahla/hero.jpg",
+            width: 1600,
+            height: 1067,
+            alt: "نهلة كوفي — نموذج موقع مقهى من تصميم عبدو عثماني",
           },
         ],
       },
       twitter: {
         card: "summary_large_image",
-        title: "AbdoLabs — تصميم مواقع وتطوير واجهات",
+        title: "عبدو عثماني — تصميم وتطوير مواقع للأعمال الصغيرة",
         description:
-          "مواقع تحريرية قائمة على الحركة، مصممة ومكتوبة بالكود. أعمال مختارة ومعاينات حية وتصميم مواقع مخصص من AbdoLabs.",
-        images: ["/covers/solace.jpg"],
+          "مواقع سريعة وواضحة وثنائية اللغة للمقاهي والعيادات وعلامات الملابس والأعمال الصغيرة. من 400$.",
+        images: ["/work/nahla/hero.jpg"],
       },
       alternates: {
         canonical: "/",
@@ -141,46 +139,46 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    metadataBase: new URL("https://abdolabs.studio"),
+    metadataBase: new URL("https://abdou-labs.vercel.app"),
     title: {
-      default: "AbdoLabs — Web design & front-end development",
-      template: "%s — AbdoLabs",
+      default: "Abdo Osmani — Web design & development for small businesses",
+      template: "%s — Abdo Osmani",
     },
     description:
-      "AbdoLabs is the independent web design and front-end development practice of Abdo — editorial, motion-led websites designed and built with React, Next.js and TypeScript.",
+      "Abdo Osmani is an independent web designer and developer. Fast, clear, bilingual websites for cafés, clinics, clothing labels and small businesses — designed and coded from scratch, from $400.",
     keywords: [
       "web design",
-      "front-end development",
-      "creative developer",
-      "React developer",
-      "Next.js developer",
-      "TypeScript",
-      "Three.js",
-      "scroll animation",
-      "portfolio design",
-      "commission website",
+      "web designer Dubai",
+      "café website design",
+      "clinic website design",
+      "fashion website design",
+      "freelance web developer",
+      "bilingual website",
+      "Arabic website design",
+      "Abdo Osmani",
+      "AbdoLabs",
     ],
     openGraph: {
-      title: "AbdoLabs — Web design & front-end development",
+      title: "Abdo Osmani — Web design & development for small businesses",
       description:
-        "Editorial, motion-led websites designed and built in code. Selected work, live previews and custom web design by AbdoLabs.",
+        "Fast, clear, bilingual websites for cafés, clinics, clothing labels and small businesses. Designed and coded from scratch, from $400.",
       type: "website",
       locale: "en_US",
       images: [
         {
-          url: "/covers/solace.jpg",
-          width: 1440,
-          height: 900,
-          alt: "Solace — a coastal travel journal direction",
+          url: "/work/nahla/hero.jpg",
+          width: 1600,
+          height: 1067,
+          alt: "Nahla Coffee — café website concept by Abdo Osmani",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "AbdoLabs — Web design & front-end development",
+      title: "Abdo Osmani — Web design & development for small businesses",
       description:
-        "Editorial, motion-led websites designed and built in code. Selected work, live previews and custom web design by AbdoLabs.",
-      images: ["/covers/solace.jpg"],
+        "Fast, clear, bilingual websites for cafés, clinics, clothing labels and small businesses. From $400.",
+      images: ["/work/nahla/hero.jpg"],
     },
     alternates: {
       canonical: "/",
@@ -190,8 +188,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0A0F1C",
-  colorScheme: "dark",
+  themeColor: "#f4f0e7",
+  colorScheme: "light",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -211,15 +209,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <a className="mh-skip-link" href="#main-content">
                 {locale === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}
               </a>
-              <ScrollProgress />
               <SiteHeader />
               <main id="main-content">{children}</main>
               <SiteFooter locale={locale} />
               <ScrollReveal />
-              <MotionEnhancer />
             </FavoritesProvider>
           </AuthProvider>
-          <StudioIntro />
         </LocaleProvider>
       </body>
     </html>

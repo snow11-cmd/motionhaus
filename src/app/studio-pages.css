@@ -1,0 +1,1124 @@
+/**
+ * Copyright © 2026 Abdo Osmani (AbdoLabs). All rights reserved.
+ * Designed and developed by Abdo Osmani.
+ * Unauthorized copying, redistribution, resale or reuse is prohibited.
+ * https://abdolabs.studio
+ */
+
+/* ==========================================================================
+   Studio pages — Work index, Cafés landing, Pricing, About
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Work index
+   -------------------------------------------------------------------------- */
+
+.al-work-index {
+  padding-top: clamp(8px, 1.5vw, 20px);
+}
+
+.al-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 58px);
+  padding-block: clamp(30px, 4vw, 54px);
+  border-top: 1px solid var(--al-line);
+}
+
+.al-case:nth-child(even) .al-case-media {
+  order: 2;
+}
+
+.al-case-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3.05;
+  overflow: hidden;
+  border: 1px solid var(--al-line);
+  border-radius: 18px;
+  background: var(--al-paper-2);
+}
+
+.al-case-media img {
+  object-fit: cover;
+  transition: transform 0.9s var(--al-ease);
+}
+
+.al-case-media:hover img {
+  transform: scale(1.035);
+}
+
+.al-case-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.al-case-top {
+  display: flex;
+  gap: 14px;
+  color: var(--al-ink-mute);
+  font-family: var(--al-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.al-case-meta {
+  margin-top: 18px;
+  color: var(--al-accent);
+  font-family: var(--al-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.al-case-body h2 {
+  margin: 8px 0 12px;
+  font-family: var(--al-font-display);
+  font-size: clamp(32px, 3.6vw, 50px);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.02;
+}
+
+.al-case-body > p {
+  max-width: 48ch;
+  color: var(--al-ink-soft);
+  font-size: 16px;
+  line-height: 1.66;
+}
+
+.al-case-facts {
+  margin: 18px 0 0;
+}
+
+.al-case-facts dt {
+  color: var(--al-ink-mute);
+  font-family: var(--al-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.al-case-facts dd {
+  margin: 4px 0 0;
+  color: var(--al-ink-soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.al-case-body .al-btn {
+  margin-top: 24px;
+}
+
+.al-work-note {
+  display: grid;
+  gap: 6px;
+  margin-top: clamp(36px, 4vw, 52px);
+  padding: 20px 24px;
+  border: 1px solid var(--al-line);
+  border-radius: 14px;
+  background: var(--al-paper-2);
+}
+
+.al-work-note span {
+  color: var(--al-ink-mute);
+  font-family: var(--al-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.al-work-note p {
+  max-width: 86ch;
+  color: var(--al-ink-soft);
+  font-size: 13.5px;
+  line-height: 1.62;
+}
+
+@media (max-width: 900px) {
+  .al-case {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .al-case:nth-child(even) .al-case-media {
+    order: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Cafés & restaurants landing (/cafes)
+   -------------------------------------------------------------------------- */
+
+.cf-hero {
+  position: relative;
+  padding-block: clamp(56px, 7vw, 104px);
+  background:
+    radial-gradient(50% 70% at 86% 8%, rgba(201, 106, 54, 0.3), transparent 68%),
+    #1c1612;
+  color: #f6efe3;
+  overflow: hidden;
+}
+
+.cf-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.cf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 24px;
+  padding: 7px 13px;
+  border: 1px solid rgba(246, 239, 227, 0.25);
+  border-radius: 999px;
+  font-family: var(--al-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.cf-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e08d5b;
+}
+
+.cf-hero-title {
+  margin: 0;
+  font-family: var(--al-font-display);
+  font-size: clamp(46px, 5.6vw, 82px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.cf-hero-title em {
+  display: block;
+  color: #e8a173;
+  font-style: italic;
+}
+
+.cf-hero-sub {
+  max-width: 46ch;
+  margin-top: 24px;
+  color: rgba(246, 239, 227, 0.74);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.65;
+}
+
+.cf-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.cf-price-line {
+  margin-top: 22px;
+  color: #e8a173;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.cf-hero-note {
+  display: block;
+  margin-top: 10px;
+  color: rgba(246, 239, 227, 0.5);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.cf-browser {
+  overflow: hidden;
+  border: 1px solid rgba(246, 239, 227, 0.16);
+  border-radius: 14px;
+  background: #261e19;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.cf-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(246, 239, 227, 0.1);
+  background: rgba(246, 239, 227, 0.06);
+  color: rgba(246, 239, 227, 0.55);
+  font-family: var(--al-font-mono);
+  font-size: 10.5px;
+}
+
+.cf-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.cf-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(246, 239, 227, 0.25);
+}
+
+.cf-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  color: #e8a173;
+}
+
+.cf-live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8a173;
+}
+
+.cf-browser-media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+}
+
+.cf-browser-media img {
+  object-fit: cover;
+}
+
+.cf-visual-tag {
+  display: block;
+  margin-top: 12px;
+  color: rgba(246, 239, 227, 0.45);
+  font-family: var(--al-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.cf-section {
+  padding-block: clamp(64px, 8vw, 110px);
+}
+
+.cf-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 90px);
+}
+
+.cf-heading {
+  max-width: 760px;
+}
+
+.cf-heading--center {
+  margin-inline: auto;
+  margin-bottom: clamp(32px, 4vw, 52px);
+  text-align: center;
+}
+
+.cf-heading--center .al-kicker {
+  justify-content: center;
+}
+
+.cf-heading .al-kicker {
+  margin-bottom: 16px;
+}
+
+.cf-h2 {
+  margin: 0;
+  font-family: var(--al-font-display);
+  font-size: clamp(36px, 4.6vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.cf-h2 em {
+  display: block;
+  color: var(--al-accent);
+  font-style: italic;
+}
+
+.cf-h2--light {
+  color: #f6efe3;
+}
+
+.cf-h2--light em {
+  color: #e8a173;
+}
+
+.cf-pains {
+  border-top: 1px solid var(--al-line);
+}
+
+.cf-pains li {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--al-line);
+  color: var(--al-ink-soft);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.cf-pains li span {
+  color: var(--al-accent);
+  font-family: var(--al-font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cf-closer {
+  max-width: 52ch;
+  margin-top: 22px;
+  color: var(--al-ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.56;
+}
+
+.cf-symptoms {
+  background: var(--al-paper);
+}
+
+.cf-offer {
+  background: var(--al-paper-2);
+  border-block: 1px solid var(--al-line);
+}
+
+.cf-offer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: start;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.cf-offer-card {
+  padding: clamp(26px, 3vw, 42px);
+  border: 1px solid var(--al-line);
+  border-radius: 20px;
+  background: var(--al-cream);
+}
+
+.cf-offer-card-head {
+  margin-bottom: 22px;
+}
+
+.cf-offer-card-head h3 {
+  margin: 0 0 8px;
+  font-family: var(--al-font-display);
+  font-size: clamp(30px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.cf-offer-card-head p {
+  max-width: 50ch;
+  color: var(--al-ink-soft);
+  font-size: 15.5px;
+  line-height: 1.62;
+}
+
+.cf-offer-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+}
+
+.cf-offer-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--al-ink-soft);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.cf-offer-list svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  color: var(--al-accent);
+}
+
+.cf-offer-side {
+  padding: clamp(26px, 2.6vw, 34px);
+  border-radius: 20px;
+  background: var(--al-ink);
+  color: var(--al-cream);
+}
+
+.cf-offer-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+
+.cf-offer-price strong {
+  font-family: var(--al-font-display);
+  font-size: clamp(46px, 4vw, 56px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.cf-offer-price span {
+  color: rgba(244, 240, 231, 0.6);
+  font-family: var(--al-font-mono);
+  font-size: 12px;
+}
+
+.cf-offer-time {
+  display: inline-block;
+  margin-top: 10px;
+  color: #e8a173;
+  font-family: var(--al-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cf-offer-side hr {
+  margin: 22px 0;
+  border: none;
+  border-top: 1px solid rgba(244, 240, 231, 0.16);
+}
+
+.cf-offer-side h4 {
+  margin: 0 0 12px;
+  font-family: var(--al-font-display);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.cf-offer-side ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cf-offer-side ul li {
+  position: relative;
+  padding-inline-start: 16px;
+  color: rgba(244, 240, 231, 0.72);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.cf-offer-side ul li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  inset-inline-start: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e8a173;
+}
+
+.cf-offer-note {
+  margin-top: 18px;
+  color: rgba(244, 240, 231, 0.55);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.cf-offer-side .al-btn {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.cf-demo {
+  background:
+    radial-gradient(46% 70% at 12% 10%, rgba(201, 106, 54, 0.24), transparent 68%),
+    #1c1612;
+  color: #f6efe3;
+}
+
+.cf-demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.cf-demo-media {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+  border: 1px solid rgba(246, 239, 227, 0.14);
+  border-radius: 18px;
+  background: #261e19;
+}
+
+.cf-demo-media img {
+  object-fit: cover;
+}
+
+.cf-demo-media span {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-start: 14px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  font-family: var(--al-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.cf-demo-copy p {
+  max-width: 50ch;
+  margin-top: 20px;
+  color: rgba(246, 239, 227, 0.72);
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+.cf-demo-bullets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+  margin: 22px 0 26px;
+}
+
+.cf-demo-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(246, 239, 227, 0.86);
+  font-size: 14px;
+}
+
+.cf-demo-bullets svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #e8a173;
+}
+
+.cf-demo-note {
+  display: block;
+  margin-top: 14px;
+  color: rgba(246, 239, 227, 0.5);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.cf-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(28px, 3.5vw, 44px);
+  list-style: none;
+}
+
+.cf-steps li {
+  padding-top: 20px;
+  border-top: 1px solid var(--al-ink);
+}
+
+.cf-steps li > span {
+  color: var(--al-accent);
+  font-family: var(--al-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.cf-steps h3 {
+  margin: 14px 0 10px;
+  font-family: var(--al-font-display);
+  font-size: clamp(24px, 2.4vw, 29px);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.cf-steps p {
+  color: var(--al-ink-soft);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.cf-trust {
+  background: var(--al-paper-2);
+  border-block: 1px solid var(--al-line);
+}
+
+.cf-trust-copy p {
+  max-width: 54ch;
+  color: var(--al-ink-soft);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.cf-trust-copy ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+  margin: 22px 0 26px;
+}
+
+.cf-trust-copy li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--al-ink);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.cf-trust-copy li svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--al-accent);
+}
+
+.cf-faq .cf-heading {
+  margin-bottom: 28px;
+}
+
+.cf-faq .al-faq-list {
+  max-width: 900px;
+}
+
+@media (max-width: 980px) {
+  .cf-hero-grid,
+  .cf-two-col,
+  .cf-demo-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .cf-offer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-steps {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cf-offer-list,
+  .cf-demo-bullets,
+  .cf-trust-copy ul {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-hero-actions .al-btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Pricing page
+   -------------------------------------------------------------------------- */
+
+.al-pricing-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding: 22px 0 clamp(34px, 4vw, 52px);
+  border-top: 1px solid var(--al-line);
+}
+
+.al-pricing-intro p {
+  max-width: 54ch;
+  color: var(--al-ink-soft);
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+.al-pricing-page .al-page-head {
+  padding-bottom: 0;
+}
+
+.al-pricing-body {
+  padding-top: 0;
+}
+
+.al-plan-groups {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 5vw, 72px);
+  padding-bottom: clamp(56px, 7vw, 92px);
+}
+
+.al-plan-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--al-line);
+}
+
+.al-plan-group-head h2 {
+  margin: 8px 0 0;
+  font-family: var(--al-font-display);
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+}
+
+.al-plan-group-head p {
+  max-width: 40ch;
+  color: var(--al-ink-soft);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.al-plan-grid {
+  display: grid;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.al-plan-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.al-plan-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.al-plan-grid .al-price-card {
+  padding: clamp(26px, 2.6vw, 36px);
+}
+
+.al-plan-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--al-line);
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+.al-price-card.is-featured .al-plan-time {
+  border-color: rgba(244, 240, 231, 0.18);
+}
+
+.al-plan-time span {
+  font-family: var(--al-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.al-plan-time strong {
+  font-weight: 600;
+}
+
+.al-plan-feature-label {
+  margin-bottom: 10px;
+  color: inherit;
+  font-family: var(--al-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  opacity: 0.5;
+  text-transform: uppercase;
+}
+
+.al-plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.al-plan-actions .al-price-list {
+  margin-bottom: 22px;
+}
+
+.al-plan-card-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.al-pricing-faq {
+  background: var(--al-paper-2);
+  border-top: 1px solid var(--al-line);
+}
+
+.al-pricing-note {
+  margin-top: 30px;
+  padding: 20px 24px;
+  border: 1px solid var(--al-line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.26);
+  color: var(--al-ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.al-pricing-note strong {
+  color: var(--al-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .al-plan-grid--two,
+  .al-plan-grid--three {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+
+  .al-plan-grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .al-plan-grid--three {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   About page
+   -------------------------------------------------------------------------- */
+
+.al-about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: end;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.al-about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 88px);
+}
+
+.al-prose > * + * {
+  margin-top: 20px;
+}
+
+.al-prose p {
+  max-width: 62ch;
+  color: var(--al-ink-soft);
+  font-size: clamp(16.5px, 1.35vw, 18.5px);
+  line-height: 1.74;
+}
+
+.al-prose p:first-of-type {
+  color: var(--al-ink);
+  font-size: clamp(19px, 1.7vw, 23px);
+  line-height: 1.55;
+}
+
+.al-prose h2 {
+  margin-top: clamp(36px, 4vw, 52px);
+  font-family: var(--al-font-display);
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+.al-prose strong {
+  color: var(--al-ink);
+  font-weight: 600;
+}
+
+.al-aside-card {
+  position: sticky;
+  top: 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px;
+  border: 1px solid var(--al-line);
+  border-radius: 20px;
+  background: var(--al-paper-2);
+}
+
+.al-aside-card .al-about-monogram {
+  margin-bottom: 16px;
+}
+
+.al-aside-card hr {
+  width: 100%;
+  margin: 18px 0;
+  border: none;
+  border-top: 1px solid var(--al-line);
+}
+
+.al-aside-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.al-aside-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.al-aside-list span {
+  color: var(--al-ink-mute);
+  font-family: var(--al-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+.al-aside-list strong {
+  font-weight: 600;
+  text-align: end;
+}
+
+.al-aside-card .al-btn {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.al-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.al-principle {
+  padding-top: 18px;
+  border-top: 1px solid var(--al-ink);
+}
+
+.al-principle span {
+  color: var(--al-accent);
+  font-family: var(--al-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.al-principle h3 {
+  margin: 14px 0 10px;
+  font-family: var(--al-font-display);
+  font-size: clamp(24px, 2.4vw, 29px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.al-principle p {
+  color: var(--al-ink-soft);
+  font-size: 14.5px;
+  line-height: 1.66;
+}
+
+.al-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.al-chip {
+  padding: 7px 12px;
+  border: 1px solid var(--al-line);
+  border-radius: 999px;
+  color: var(--al-ink-soft);
+  font-family: var(--al-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.al-about-tools {
+  background: var(--al-paper-2);
+  border-top: 1px solid var(--al-line);
+}
+
+@media (max-width: 980px) {
+  .al-about-hero,
+  .al-about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .al-aside-card {
+    position: static;
+    max-width: 420px;
+  }
+
+  .al-principles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Arabic refinements for studio pages
+   -------------------------------------------------------------------------- */
+
+html[lang="ar"] .al-case-body h2,
+html[lang="ar"] .cf-hero-title,
+html[lang="ar"] .cf-h2,
+html[lang="ar"] .cf-offer-card-head h3,
+html[lang="ar"] .cf-steps h3,
+html[lang="ar"] .al-plan-group-head h2,
+html[lang="ar"] .al-prose h2,
+html[lang="ar"] .al-principle h3 {
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .cf-hero-title {
+  font-size: clamp(38px, 4.8vw, 66px);
+}
+
+html[lang="ar"] .cf-h2 {
+  font-size: clamp(30px, 3.8vw, 52px);
+}
+
+html[lang="ar"] .cf-hero-title em,
+html[lang="ar"] .cf-h2 em {
+  font-style: normal;
+}
+
+html[lang="ar"] .cf-offer-side h4,
+html[lang="ar"] .cf-offer-price strong,
+html[lang="ar"] .cf-badge,
+html[lang="ar"] .cf-price-line {
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .al-prose p:first-of-type {
+  line-height: 1.7;
+}

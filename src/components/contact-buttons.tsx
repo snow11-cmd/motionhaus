@@ -6,14 +6,9 @@
  * https://abdolabs.studio
  */
 
-import { getUi } from "@/lib/i18n";
-import { InstagramIcon, MailIcon, TelegramIcon } from "./icons";
 import { useLocale } from "./locale-provider";
-
-const EMAIL = "abdouosmani1dz@gmail.com";
-const TELEGRAM = "https://t.me/ROBIN_TM";
-const INSTAGRAM =
-  "https://www.instagram.com/i_zgq?srtk=MTVtdGc4cXl4a2dlcg%3D%3D&utm_source=qr";
+import { CONTACT, mailto } from "@/lib/contact";
+import { ArrowUpRight, InstagramIcon, MailIcon } from "./icons";
 
 interface ContactButtonsProps {
   className?: string;
@@ -21,40 +16,46 @@ interface ContactButtonsProps {
   small?: boolean;
 }
 
+const labels = {
+  en: {
+    email: "Email me",
+    instagram: "Instagram",
+    subject: "Project enquiry",
+  },
+  ar: {
+    email: "راسلني بالبريد",
+    instagram: "إنستغرام",
+    subject: "استفسار عن مشروع",
+  },
+} as const;
+
 export function ContactButtons({
   className,
   subject,
   small = false,
 }: ContactButtonsProps) {
   const locale = useLocale();
-  const copy = getUi(locale);
-  const size = small ? " mh-button--small" : "";
-  const emailSubject = subject ?? copy.common.projectSubject;
-  const emailHref = `mailto:${EMAIL}?subject=${encodeURIComponent(emailSubject)}`;
+  const text = labels[locale];
+  const size = small ? " al-btn--small" : "";
 
   return (
-    <div className={`mh-contact-buttons ${className ?? ""}`.trim()}>
-      <a className={`mh-button${size}`} href={emailHref}>
-        <MailIcon />
-        {copy.contact.email}
-      </a>
+    <div className={`al-contact-buttons ${className ?? ""}`.trim()}>
       <a
-        className={`mh-button mh-button--ghost${size}`}
-        href={TELEGRAM}
-        target="_blank"
-        rel="noreferrer"
+        className={`al-btn al-btn--ink${size}`}
+        href={mailto(subject ?? text.subject)}
       >
-        <TelegramIcon />
-        {copy.contact.telegram}
+        <MailIcon />
+        {text.email}
+        <ArrowUpRight />
       </a>
       <a
-        className={`mh-button mh-button--ghost${size}`}
-        href={INSTAGRAM}
+        className={`al-btn al-btn--ghost${size}`}
+        href={CONTACT.instagram}
         target="_blank"
         rel="noreferrer"
       >
         <InstagramIcon />
-        {copy.contact.instagram}
+        {text.instagram}
       </a>
     </div>
   );

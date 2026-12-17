@@ -8,64 +8,82 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import { getUi, type Locale } from "@/lib/i18n";
-import { ArrowUpRight, CloseIcon, MenuIcon, SearchIcon } from "./icons";
+import { useEffect, useState } from "react";
+import { CONTACT } from "@/lib/contact";
+import type { Locale } from "@/lib/i18n";
+import { ArrowUpRight, CloseIcon, MenuIcon } from "./icons";
 import { LanguageToggle } from "./language-toggle";
 import { useLocale } from "./locale-provider";
-import { SearchDialog } from "./search-dialog";
-import { useAuth } from "./auth-provider";
 
-const ribbonCopy: Record<Locale, string[]> = {
-  en: [
-    "Available for 2026 projects",
-    "Five fixed starting points",
-    "Independent studio / Algiers",
-    "Preview the real page",
-  ],
-  ar: [
-    "متاح لمشاريع 2026",
-    "خمس نقاط بداية ثابتة",
-    "استوديو مستقل / الجزائر",
-    "شاهد الصفحة الحقيقية",
-  ],
+const copy: Record<
+  Locale,
+  {
+    brandName: string;
+    brandSub: string;
+    home: string;
+    navLabel: string;
+    menuLabel: string;
+    openMenu: string;
+    closeMenu: string;
+    cta: string;
+    links: { href: string; label: string }[];
+    extraLinks: { href: string; label: string }[];
+    contactLabel: string;
+  }
+> = {
+  en: {
+    brandName: "Abdo Osmani",
+    brandSub: "Web design & development",
+    home: "Abdo Osmani — home",
+    navLabel: "Main navigation",
+    menuLabel: "Mobile navigation",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    cta: "Start a project",
+    links: [
+      { href: "/work", label: "Work" },
+      { href: "/pricing", label: "Pricing" },
+      { href: "/about", label: "About" },
+    ],
+    extraLinks: [{ href: "/cafes", label: "For cafés & restaurants" }],
+    contactLabel: "Talk to me directly",
+  },
+  ar: {
+    brandName: "عبدو عثماني",
+    brandSub: "تصميم وتطوير مواقع",
+    home: "عبدو عثماني — الرئيسية",
+    navLabel: "التنقل الرئيسي",
+    menuLabel: "تنقل الجوال",
+    openMenu: "افتح القائمة",
+    closeMenu: "أغلق القائمة",
+    cta: "ابدأ مشروعًا",
+    links: [
+      { href: "/work", label: "الأعمال" },
+      { href: "/pricing", label: "الأسعار" },
+      { href: "/about", label: "عني" },
+    ],
+    extraLinks: [{ href: "/cafes", label: "للمقاهي والمطاعم" }],
+    contactLabel: "تواصل معي مباشرة",
+  },
 };
 
 export function SiteHeader() {
   const pathname = usePathname();
   const locale = useLocale();
-  const copy = getUi(locale);
-  const { user, loading } = useAuth();
-  const [searchOpen, setSearchOpen] = useState(false);
+  const text = copy[locale];
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const navItems = [
-    { href: "/templates", label: copy.nav.work },
-    { href: "/pricing", label: copy.nav.pricing },
-    { href: "/about", label: copy.nav.studio },
-    { href: "/journal", label: copy.nav.journal },
-    ...(user ? [{ href: "/favorites", label: copy.nav.saved }] : []),
-  ];
-
-  const closeSearch = useCallback(() => setSearchOpen(false), [setSearchOpen]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setSearchOpen((open) => !open);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
 
@@ -73,129 +91,93 @@ export function SiteHeader() {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <>
-      <div className="sh-ribbon">
-        <div className="sh-ribbon-track" aria-hidden="true">
-          {[...ribbonCopy[locale], ...ribbonCopy[locale]].map((item, index) => (
-            <span className="sh-ribbon-item" key={`${item}-${index}`}>
-              {item}
-              <i>✦</i>
-            </span>
+    <header className="al-header">
+      <div className="al-header-inner">
+        <Link className="al-brand" href="/" aria-label={text.home}>
+          <span className="al-brand-mark" aria-hidden="true">
+            A
+          </span>
+          <span className="al-brand-text">
+            <strong>{text.brandName}</strong>
+            <small>{text.brandSub}</small>
+          </span>
+        </Link>
+
+        <nav className="al-nav" aria-label={text.navLabel}>
+          {text.links.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={isActive(item.href) ? "is-active" : undefined}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
           ))}
+        </nav>
+
+        <div className="al-header-actions">
+          <LanguageToggle />
+          <Link className="al-header-cta" href="/#contact">
+            {text.cta}
+            <ArrowUpRight />
+          </Link>
+          <button
+            type="button"
+            className="al-burger"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="al-mobile-menu"
+            aria-label={menuOpen ? text.closeMenu : text.openMenu}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
         </div>
       </div>
 
-      <header className="sh-header">
-        <div className="sh-header-inner">
-          <Link className="sh-brand" href="/" aria-label={copy.common.home}>
-            <span className="sh-brand-mark">A</span>
-            <span className="sh-brand-word">abdolabs</span>
-            <span className="sh-brand-reg" aria-hidden="true">
-              ®
-            </span>
-          </Link>
-
-          <nav className="sh-nav" aria-label={copy.nav.label}>
-            {navItems.map((item) => (
+      {menuOpen ? (
+        <div className="al-mobile-menu" id="al-mobile-menu">
+          <nav aria-label={text.menuLabel}>
+            {text.links.map((item, index) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={isActive(item.href) ? "is-active" : undefined}
-                aria-current={isActive(item.href) ? "page" : undefined}
+                className="al-mobile-link"
+                onClick={() => setMenuOpen(false)}
               >
+                <span>{String(index + 1).padStart(2, "0")}</span>
                 {item.label}
+                <ArrowUpRight />
+              </Link>
+            ))}
+            {text.extraLinks.map((item, index) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="al-mobile-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>
+                  {String(text.links.length + index + 1).padStart(2, "0")}
+                </span>
+                {item.label}
+                <ArrowUpRight />
               </Link>
             ))}
           </nav>
-
-          <div className="sh-header-actions">
-            <button
-              type="button"
-              className="sh-search-trigger"
-              onClick={() => setSearchOpen(true)}
-              aria-label={copy.nav.searchLabel}
+          <div className="al-mobile-menu-foot">
+            <span>{text.contactLabel}</span>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <a
+              href={CONTACT.instagram}
+              target="_blank"
+              rel="noreferrer"
             >
-              <SearchIcon />
-              <span>{copy.nav.search}</span>
-              <kbd>⌘K</kbd>
-            </button>
-
-            <LanguageToggle />
-
-            <Link className="sh-header-cta" href="/pricing">
-              {copy.nav.startProject}
-              <ArrowUpRight />
-            </Link>
-
-            <button
-              type="button"
-              className="sh-menu-trigger"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              aria-label={menuOpen ? copy.nav.closeMenu : copy.nav.openMenu}
-            >
-              {menuOpen ? <CloseIcon /> : <MenuIcon />}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {menuOpen ? (
-        <div className="mh-mobile-menu" id="mobile-menu">
-          <div className="mh-mobile-menu-inner">
-            <div className="mh-mobile-menu-label">{copy.nav.menuIndex}</div>
-            <nav aria-label={copy.nav.mobileLabel}>
-              {navItems.map((item, index) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="mh-mobile-link"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {item.label}
-                  <ArrowUpRight />
-                </Link>
-              ))}
-            </nav>
-            <div className="mh-mobile-menu-foot">
-              <button
-                type="button"
-                className="mh-mobile-search"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setSearchOpen(true);
-                }}
-              >
-                <SearchIcon />
-                {copy.nav.searchLabel}
-              </button>
-              {!loading && user ? (
-                <Link
-                  className="mh-button mh-button--ghost"
-                  href="/account"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {copy.nav.account}
-                  <ArrowUpRight />
-                </Link>
-              ) : null}
-              <Link
-                className="mh-button"
-                href="/pricing"
-                onClick={() => setMenuOpen(false)}
-              >
-                {copy.nav.startProject}
-                <ArrowUpRight />
-              </Link>
-              <span>{copy.nav.footerNote}</span>
-            </div>
+              Instagram ↗
+            </a>
           </div>
         </div>
       ) : null}
-
-      {searchOpen ? <SearchDialog open onClose={closeSearch} /> : null}
-    </>
+    </header>
   );
 }
