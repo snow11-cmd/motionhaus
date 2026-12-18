@@ -532,7 +532,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           canvas.height = src.height;
           const ctx = canvas.getContext("2d");
           if (!ctx) return;
-          ctx.filter = "blur(1.5px)";
+          ctx.filter = "blur(4px)";
           ctx.drawImage(src, 0, 0);
           ctx.filter = "none";
           const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
