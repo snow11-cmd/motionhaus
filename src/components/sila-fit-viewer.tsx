@@ -540,7 +540,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
             const lum =
               data.data[i] * 0.299 + data.data[i + 1] * 0.587 + data.data[i + 2] * 0.114;
             const shade = Math.min(1, Math.max(0, (lum - 4) / 85));
-            const v = 158 + shade * 52;
+            const v = 158 + shade * 37;
             data.data[i] = v;
             data.data[i + 1] = v;
             data.data[i + 2] = v;
