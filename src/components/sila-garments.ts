@@ -148,7 +148,7 @@ function teeSection(theta: number, s: number) {
   const rz = teeRz(s);
   return {
     x: rx * fold * signedPow(Math.cos(theta), 0.86),
-    z: rz * fold * signedPow(Math.sin(theta), 0.86),
+    z: rz * fold * signedPow(Math.sin(theta), 0.86) * (1 - 0.055 * Math.sin(theta)),
   };
 }
 
@@ -164,7 +164,8 @@ function buildTee(
     const theta = u * TAU;
     const s = v;
     const section = teeSection(theta, s);
-    return [section.x, lerp(TEE_HEM, TEE_SHOULDER, s), section.z];
+    const wave = Math.pow(1 - s, 3) * 0.028 * Math.sin(theta * 3 + 1.3);
+    return [section.x, lerp(TEE_HEM, TEE_SHOULDER, s) + wave, section.z];
   });
   addMesh(three, group, body, fabric);
 
@@ -240,7 +241,7 @@ function buildTee(
     const center = sleeveStart
       .clone()
       .addScaledVector(axis, t)
-      .add(new three.Vector3(0, -0.06 * Math.sin(Math.PI * t), 0));
+      .add(new three.Vector3(0, -0.06 * Math.sin(Math.PI * t), 0.07 * Math.sin(Math.PI * t)));
     const radius = lerp(0.27, 0.215, t);
     const depth = lerp(0.24, 0.195, t);
     const ripple =
@@ -275,6 +276,17 @@ function buildTee(
   const sleeveHem = closedTube(three, sleeveHemPoints, 0.022, 72, 7);
   addMesh(three, group, sleeveHem, trim);
   addMesh(three, group, sleeveHem, trim, { mirror: true });
+
+  // Armhole seam where the sleeve joins the body.
+  const armholePoints: THREE.Vector3[] = [];
+  for (let i = 0; i < 48; i += 1) {
+    const theta = (i / 48) * TAU;
+    const point = sleevePoint(theta, 0.05);
+    armholePoints.push(new three.Vector3(point[0], point[1], point[2]));
+  }
+  const armhole = closedTube(three, armholePoints, 0.013, 72, 7);
+  addMesh(three, group, armhole, trim);
+  addMesh(three, group, armhole, trim, { mirror: true });
 
   // Bottom hem band, then its stitched edge.
   const hemBand = gridGeometry(three, 88, 2, (u, v) => {
@@ -366,7 +378,7 @@ function legSection(sign: number, theta: number, v: number, grow = 1) {
   return {
     x: sign * centerX + rx * fold * signedPow(Math.cos(theta), 0.9),
     y,
-    z: rz * fold * signedPow(Math.sin(theta), 0.9) + crease,
+    z: rz * fold * signedPow(Math.sin(theta), 0.9) + crease + 0.055 * Math.exp(-Math.pow((v - 0.45) / 0.16, 2)),
   };
 }
 
