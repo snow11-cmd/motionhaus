@@ -9,7 +9,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FitCopy, FitGarment } from "@/data/sila-fit";
-import { buildGarment } from "./sila-garments";
 
 type FitView = "tee" | "trousers" | "set";
 type FitStatus = "loading" | "ready" | "fallback";
@@ -252,167 +251,130 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       scene.add(sweep);
       disposables.push(sweepGeo, sweepMat);
 
-      // Procedural cloth bump: woven threads, soft drape streaks, speckle.
-      const fabricCanvas = document.createElement("canvas");
-      fabricCanvas.width = 256;
-      fabricCanvas.height = 256;
-      const fabricContext = fabricCanvas.getContext("2d");
-      if (fabricContext) {
-        fabricContext.fillStyle = "#808080";
-        fabricContext.fillRect(0, 0, 256, 256);
-        for (let y = 0; y < 256; y += 2) {
-          fabricContext.fillStyle =
-            y % 4 === 0 ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.12)";
-          fabricContext.fillRect(0, y, 256, 1);
-        }
-        for (let x = 0; x < 256; x += 2) {
-          fabricContext.fillStyle =
-            x % 4 === 0 ? "rgba(0,0,0,0.09)" : "rgba(255,255,255,0.09)";
-          fabricContext.fillRect(x, 0, 1, 256);
-        }
-        for (let i = 0; i < 26; i += 1) {
-          const streakX = Math.random() * 256;
-          const streakW = 3 + Math.random() * 10;
-          const streak = fabricContext.createLinearGradient(
-            streakX,
-            0,
-            streakX + streakW,
-            0,
-          );
-          streak.addColorStop(0, "rgba(0,0,0,0)");
-          streak.addColorStop(
-            0.5,
-            i % 2 === 0 ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.08)",
-          );
-          streak.addColorStop(1, "rgba(0,0,0,0)");
-          fabricContext.fillStyle = streak;
-          fabricContext.fillRect(streakX, 0, streakW, 256);
-        }
-        for (let i = 0; i < 2600; i += 1) {
-          fabricContext.fillStyle =
-            Math.random() > 0.5
-              ? "rgba(255,255,255,0.06)"
-              : "rgba(0,0,0,0.06)";
-          fabricContext.fillRect(
-            Math.random() * 256,
-            Math.random() * 256,
-            1.5,
-            1.5,
-          );
-        }
-      }
-      const fabricBump = new THREE.CanvasTexture(fabricCanvas);
-      fabricBump.wrapS = THREE.RepeatWrapping;
-      fabricBump.wrapT = THREE.RepeatWrapping;
-      fabricBump.repeat.set(10, 5);
-      fabricBump.anisotropy = 4;
-      disposables.push(fabricBump);
+      // Real garment photographs on gently curved planes, back to back, so
+      // the pieces can be turned, flipped and zoomed like product photos
+      // mounted in the studio. Tee photos are cut out with transparency;
+      // trouser photos are full studio crops.
+      const TEE_W = 3.0;
+      const TEE_H = 2.84;
+      const TROUSER_W = 1.76;
+      const TROUSER_H = 3.4;
+      const TEE_SLUGS = ["porcelain", "cobalt", "ink", "sage", "poppy"];
+      const TROUSER_SLUGS = ["ecru", "slate", "ink", "cobalt"];
+      type PhotoMats = {
+        front: import("three").MeshBasicMaterial;
+        back: import("three").MeshBasicMaterial;
+      };
+      type PhotoEntry = {
+        front: import("three").Texture | null;
+        back: import("three").Texture | null;
+      };
+      const photoTextures: Record<string, PhotoEntry> = {};
+      const textureLoader = new THREE.TextureLoader();
 
-      // Near-white woven colour map: subtle tone variation in the cloth.
-      const clothCanvas = document.createElement("canvas");
-      clothCanvas.width = 256;
-      clothCanvas.height = 256;
-      const clothContext = clothCanvas.getContext("2d");
-      if (clothContext) {
-        clothContext.fillStyle = "#f5f5f2";
-        clothContext.fillRect(0, 0, 256, 256);
-        for (let y = 0; y < 256; y += 2) {
-          clothContext.fillStyle =
-            y % 4 === 0 ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.06)";
-          clothContext.fillRect(0, y, 256, 1);
-        }
-        for (let i = 0; i < 30; i += 1) {
-          const streakX = Math.random() * 256;
-          const streakW = 4 + Math.random() * 12;
-          const streak = clothContext.createLinearGradient(
-            streakX,
-            0,
-            streakX + streakW,
-            0,
-          );
-          streak.addColorStop(0, "rgba(0,0,0,0)");
-          streak.addColorStop(
-            0.5,
-            i % 2 === 0 ? "rgba(60,60,60,0.035)" : "rgba(255,255,255,0.05)",
-          );
-          streak.addColorStop(1, "rgba(0,0,0,0)");
-          clothContext.fillStyle = streak;
-          clothContext.fillRect(streakX, 0, streakW, 256);
-        }
-      }
-      const clothMap = new THREE.CanvasTexture(clothCanvas);
-      clothMap.wrapS = THREE.RepeatWrapping;
-      clothMap.wrapT = THREE.RepeatWrapping;
-      clothMap.repeat.set(4, 2);
-      clothMap.anisotropy = 4;
-      clothMap.colorSpace = THREE.SRGBColorSpace;
-      disposables.push(clothMap);
+      const loadSide = (key: "tee" | "trousers", slug: string, side: "front" | "back") => {
+        textureLoader.load(
+          `/sila-fit/${key}-${slug}-${side}.png`,
+          (tex) => {
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.anisotropy = 4;
+            const entry: PhotoEntry = (photoTextures[`${key}-${slug}`] ??= {
+              front: null,
+              back: null,
+            });
+            entry[side] = tex;
+            disposables.push(tex);
+            applyPhotoTextures(key);
+          },
+          undefined,
+          () => fallback(),
+        );
+      };
 
-      const fabricMaterial = (
-        hex: string,
-        roughness: number,
-        sheen: number,
-      ) =>
-        new THREE.MeshPhysicalMaterial({
-          color: new THREE.Color(hex),
-          roughness,
-          metalness: 0,
-          sheen,
-          sheenRoughness: 0.55,
-          sheenColor: new THREE.Color(hex),
-          map: clothMap,
-          bumpMap: fabricBump,
-          bumpScale: 0.5,
-          side: THREE.DoubleSide,
+      const curvedPhoto = (
+        width: number,
+        height: number,
+        transparent: boolean,
+        flip: boolean,
+      ) => {
+        const geo = new THREE.PlaneGeometry(width, height, 32, 1);
+        const pos = geo.attributes.position;
+        const radius = 5;
+        for (let i = 0; i < pos.count; i += 1) {
+          const x = pos.getX(i);
+          pos.setZ(i, Math.sqrt(Math.max(0.01, radius * radius - x * x)) - radius);
+        }
+        geo.computeVertexNormals();
+        const mat = new THREE.MeshBasicMaterial({
+          transparent,
+          alphaTest: transparent ? 0.08 : 0,
+          side: THREE.FrontSide,
         });
+        const mesh = new THREE.Mesh(geo, mat);
+        if (flip) mesh.rotation.y = Math.PI;
+        disposables.push(geo, mat);
+        return { mesh, mat };
+      };
 
-      const trimColor = (hex: string) =>
-        new THREE.Color(hex).multiplyScalar(0.78);
+      const buildPhotoGarment = (key: "tee" | "trousers") => {
+        const width = key === "tee" ? TEE_W : TROUSER_W;
+        const height = key === "tee" ? TEE_H : TROUSER_H;
+        const group = new THREE.Group();
+        const front = curvedPhoto(width, height, key === "tee", false);
+        const back = curvedPhoto(width, height, key === "tee", true);
+        group.add(front.mesh, back.mesh);
+        return { group, mats: { front: front.mat, back: back.mat } as PhotoMats };
+      };
 
-      const teeFabric = fabricMaterial(teeColorRef.current, 0.72, 0.4);
-      const teeTrim = new THREE.MeshStandardMaterial({
-        color: trimColor(teeColorRef.current),
-        roughness: 0.8,
-        metalness: 0,
-        bumpMap: fabricBump,
-        bumpScale: 0.35,
-      });
-      const trouserFabric = fabricMaterial(trouserColorRef.current, 0.8, 0.3);
-      const trouserTrim = new THREE.MeshStandardMaterial({
-        color: trimColor(trouserColorRef.current),
-        roughness: 0.86,
-        metalness: 0,
-        bumpMap: fabricBump,
-        bumpScale: 0.35,
-      });
-
-      const teeGroup = buildGarment(THREE, "tee", teeFabric, teeTrim);
-      const trouserGroup = buildGarment(
-        THREE,
-        "trousers",
-        trouserFabric,
-        trouserTrim,
-      );
+      const teeBuilt = buildPhotoGarment("tee");
+      const trouserBuilt = buildPhotoGarment("trousers");
+      const teeGroup = teeBuilt.group;
+      const trouserGroup = trouserBuilt.group;
       const turntable = new THREE.Group();
       turntable.add(teeGroup, trouserGroup);
       scene.add(turntable);
 
-      for (const group of [teeGroup, trouserGroup]) {
-        group.traverse((child) => {
-          if (child instanceof THREE.Mesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
-            disposables.push(child.geometry);
-          }
-        });
+      const applyPhotoTextures = (key: "tee" | "trousers") => {
+        const colors = key === "tee" ? tee.colors : trousers.colors;
+        const slugs = key === "tee" ? TEE_SLUGS : TROUSER_SLUGS;
+        const hex = key === "tee" ? teeColorRef.current : trouserColorRef.current;
+        const index = Math.max(0, colors.findIndex((c) => c.hex === hex));
+        const entry = photoTextures[`${key}-${slugs[index]}`];
+        const mats = key === "tee" ? teeBuilt.mats : trouserBuilt.mats;
+        if (entry?.front) {
+          mats.front.map = entry.front;
+          mats.front.needsUpdate = true;
+        }
+        if (entry?.back) {
+          mats.back.map = entry.back;
+          mats.back.needsUpdate = true;
+        }
+      };
+
+      for (const slug of TEE_SLUGS) {
+        loadSide("tee", slug, "front");
+        loadSide("tee", slug, "back");
       }
-      disposables.push(teeFabric, teeTrim, trouserFabric, trouserTrim);
+      for (const slug of TROUSER_SLUGS) {
+        loadSide("trousers", slug, "front");
+        loadSide("trousers", slug, "back");
+      }
+      applyPhotoTextures("tee");
+      applyPhotoTextures("trousers");
 
       // Anchors for the numbered detail markers.
       const anchors: { id: string; garment: "tee" | "trousers"; object: import("three").Object3D }[] = [];
       for (const spot of spots) {
         const anchor = new THREE.Object3D();
-        anchor.position.set(...spot.point);
+        const isTee = spot.garment === "tee";
+        const sx = isTee ? TEE_W / 3.0 : TROUSER_W / 1.7;
+        const sy = isTee ? TEE_H / 2.35 : TROUSER_H / 3.44;
+        const mirrored = spot.point[2] < 0;
+        anchor.position.set(
+          spot.point[0] * sx * (mirrored ? -1 : 1),
+          spot.point[1] * sy,
+          mirrored ? -0.03 : 0.03,
+        );
         (spot.garment === "tee" ? teeGroup : trouserGroup).add(anchor);
         anchors.push({ id: spot.id, garment: spot.garment, object: anchor });
       }
@@ -448,10 +410,6 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       let announced = false;
       let lastTeeHex = teeColorRef.current;
       let lastTrouserHex = trouserColorRef.current;
-      const teeTarget = new THREE.Color(teeColorRef.current);
-      const trouserTarget = new THREE.Color(trouserColorRef.current);
-      const teeTrimTarget = trimColor(teeColorRef.current);
-      const trouserTrimTarget = trimColor(trouserColorRef.current);
       const spotVector = new THREE.Vector3();
       const centerVector = new THREE.Vector3();
       const toCamera = new THREE.Vector3();
@@ -622,21 +580,12 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
 
         if (teeColorRef.current !== lastTeeHex) {
           lastTeeHex = teeColorRef.current;
-          teeTarget.set(lastTeeHex);
-          teeTrimTarget.copy(trimColor(lastTeeHex));
+          applyPhotoTextures("tee");
         }
         if (trouserColorRef.current !== lastTrouserHex) {
           lastTrouserHex = trouserColorRef.current;
-          trouserTarget.set(lastTrouserHex);
-          trouserTrimTarget.copy(trimColor(lastTrouserHex));
+          applyPhotoTextures("trousers");
         }
-        const colorEase = Math.min(1, dt * 6);
-        teeFabric.color.lerp(teeTarget, colorEase);
-        teeFabric.sheenColor.copy(teeFabric.color);
-        teeTrim.color.lerp(teeTrimTarget, colorEase);
-        trouserFabric.color.lerp(trouserTarget, colorEase);
-        trouserFabric.sheenColor.copy(trouserFabric.color);
-        trouserTrim.color.lerp(trouserTrimTarget, colorEase);
 
         time += dt;
         turntable.position.y = Math.sin(time * 0.6) * 0.008;
