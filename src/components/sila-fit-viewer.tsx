@@ -255,10 +255,10 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       // the pieces can be turned, flipped and zoomed like product photos
       // mounted in the studio. Tee photos are cut out with transparency;
       // trouser photos are full studio crops.
-      const TEE_W = 3.0;
-      const TEE_H = 2.84;
-      const TROUSER_W = 1.76;
-      const TROUSER_H = 3.4;
+      const TEE_W = 3.6;
+      const TEE_H = 3.41;
+      const TROUSER_W = 2.1;
+      const TROUSER_H = 4.05;
       const TEE_SLUGS = ["porcelain", "cobalt", "ink", "sage", "poppy"];
       const TROUSER_SLUGS = ["ecru", "slate", "ink", "cobalt"];
       type PhotoMats = {
@@ -363,7 +363,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       applyPhotoTextures("trousers");
 
       // Anchors for the numbered detail markers.
-      const anchors: { id: string; garment: "tee" | "trousers"; object: import("three").Object3D }[] = [];
+      const anchors: { id: string; garment: "tee" | "trousers"; object: import("three").Object3D; side: number }[] = [];
       for (const spot of spots) {
         const anchor = new THREE.Object3D();
         const isTee = spot.garment === "tee";
@@ -373,10 +373,10 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         anchor.position.set(
           spot.point[0] * sx * (mirrored ? -1 : 1),
           spot.point[1] * sy,
-          mirrored ? -0.03 : 0.03,
+          mirrored ? -0.32 : 0.32,
         );
         (spot.garment === "tee" ? teeGroup : trouserGroup).add(anchor);
-        anchors.push({ id: spot.id, garment: spot.garment, object: anchor });
+        anchors.push({ id: spot.id, garment: spot.garment, object: anchor, side: mirrored ? -1 : 1 });
       }
 
       // View staging.
@@ -413,6 +413,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       const spotVector = new THREE.Vector3();
       const centerVector = new THREE.Vector3();
       const toCamera = new THREE.Vector3();
+      const dirVector = new THREE.Vector3();
 
       const dom = gl.domElement;
 
@@ -509,11 +510,8 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
             centerVector,
           );
           toCamera.copy(camera.position).sub(spotVector).normalize();
-          const facing = spotVector
-            .clone()
-            .sub(centerVector)
-            .normalize()
-            .dot(toCamera);
+          anchor.object.getWorldDirection(dirVector);
+          const facing = dirVector.dot(toCamera) * anchor.side;
           spotVector.project(camera);
           const x = (spotVector.x * 0.5 + 0.5) * hostEl.clientWidth;
           const y = (-spotVector.y * 0.5 + 0.5) * hostEl.clientHeight;
