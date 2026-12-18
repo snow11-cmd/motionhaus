@@ -479,8 +479,8 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
 
       const applyView = (mode: FitView) => {
         const set = mode === "set";
-        teeGroup.visible = mode !== "trousers";
-        trouserGroup.visible = mode !== "tee";
+        teeGroup.visible = mode !== "trousers" && !glbTeeLoaded;
+        trouserGroup.visible = mode !== "tee" && !glbTrouserLoaded;
         teeGroup.position.copy(set ? teeSet : teeHome);
         trouserGroup.position.copy(set ? trouserSet : trouserHome);
         teeGroup.scale.setScalar(set ? 0.78 : 1);
