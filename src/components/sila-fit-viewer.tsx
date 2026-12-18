@@ -532,13 +532,15 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           canvas.height = src.height;
           const ctx = canvas.getContext("2d");
           if (!ctx) return;
+          ctx.filter = "blur(1.5px)";
           ctx.drawImage(src, 0, 0);
+          ctx.filter = "none";
           const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
           for (let i = 0; i < data.data.length; i += 4) {
             const lum =
               data.data[i] * 0.299 + data.data[i + 1] * 0.587 + data.data[i + 2] * 0.114;
             const shade = Math.min(1, Math.max(0, (lum - 4) / 85));
-            const v = 158 + shade * 78;
+            const v = 158 + shade * 52;
             data.data[i] = v;
             data.data[i + 1] = v;
             data.data[i + 2] = v;
