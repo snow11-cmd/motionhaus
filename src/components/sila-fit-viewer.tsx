@@ -391,6 +391,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       // Real-fabric photo textures: woven cotton cropped from a garment
       // photograph (seamless mirror tiles), swapped in once loaded so the
       // colourways keep their true colours over real cloth grain.
+      let fabricColorTex: import("three").Texture | null = null;
       const fabricLoader = new THREE.TextureLoader();
       fabricLoader.load(
         "/sila-fit/fabric-color.png",
@@ -404,6 +405,11 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           trouserFabric.map = tex;
           teeFabric.needsUpdate = true;
           trouserFabric.needsUpdate = true;
+          fabricColorTex = tex;
+          for (const m of [...glbTeeMats, ...glbTrouserMats]) {
+            m.roughnessMap = tex;
+            m.needsUpdate = true;
+          }
           disposables.push(tex);
         },
         undefined,
@@ -532,7 +538,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
             const lum =
               data.data[i] * 0.299 + data.data[i + 1] * 0.587 + data.data[i + 2] * 0.114;
             const shade = Math.min(1, Math.max(0, (lum - 4) / 85));
-            const v = 165 + shade * 90;
+            const v = 158 + shade * 78;
             data.data[i] = v;
             data.data[i + 1] = v;
             data.data[i + 2] = v;
@@ -562,6 +568,14 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
             }
           }
         });
+        for (const m of mats) {
+          m.metalness = 0;
+          m.envMapIntensity = 0.5;
+          m.roughness = isTee ? 0.92 : 0.95;
+          if (fabricColorTex) m.roughnessMap = fabricColorTex;
+          m.normalScale?.set(isTee ? 1.15 : 1.3, isTee ? 1.15 : 1.3);
+          m.needsUpdate = true;
+        }
         if (isTee) {
           glbTeeWrap = wrap;
           glbTeeLoaded = true;
