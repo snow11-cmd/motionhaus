@@ -108,10 +108,12 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
     async function init() {
       let THREE: typeof import("three");
       let RoomEnvironment: typeof import("three/examples/jsm/environments/RoomEnvironment.js").RoomEnvironment;
+      let GLTFLoader: typeof import("three/examples/jsm/loaders/GLTFLoader.js").GLTFLoader;
       try {
-        [THREE, { RoomEnvironment }] = await Promise.all([
+        [THREE, { RoomEnvironment }, { GLTFLoader }] = await Promise.all([
           import("three"),
           import("three/examples/jsm/environments/RoomEnvironment.js"),
+          import("three/examples/jsm/loaders/GLTFLoader.js"),
         ]);
       } catch {
         fallback();
@@ -447,13 +449,26 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       disposables.push(teeFabric, teeTrim, trouserFabric, trouserTrim);
 
       // Anchors for the numbered detail markers.
-      const anchors: { id: string; garment: "tee" | "trousers"; object: import("three").Object3D }[] = [];
+      const anchors: { id: string; garment: "tee" | "trousers"; object: import("three").Object3D; point: [number, number, number] }[] = [];
       for (const spot of spots) {
         const anchor = new THREE.Object3D();
         anchor.position.set(...spot.point);
         (spot.garment === "tee" ? teeGroup : trouserGroup).add(anchor);
-        anchors.push({ id: spot.id, garment: spot.garment, object: anchor });
+        anchors.push({ id: spot.id, garment: spot.garment, object: anchor, point: spot.point });
       }
+
+      let glbTeeWrap: import("three").Group | null = null;
+      let glbTrouserWrap: import("three").Group | null = null;
+      let glbTeeLoaded = false;
+      let glbTrouserLoaded = false;
+      const glbTeeMats: import("three").MeshStandardMaterial[] = [];
+      const glbTrouserMats: import("three").MeshStandardMaterial[] = [];
+      const applyGlbTint = (key: "tee" | "trousers") => {
+        const hex = key === "tee" ? teeColorRef.current : trouserColorRef.current;
+        for (const mat of key === "tee" ? glbTeeMats : glbTrouserMats) {
+          mat.color.set(hex);
+        }
+      };
 
       // View staging.
       const teeHome = new THREE.Vector3(0, 0.16, 0);
@@ -470,9 +485,126 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         trouserGroup.position.copy(set ? trouserSet : trouserHome);
         teeGroup.scale.setScalar(set ? 0.78 : 1);
         trouserGroup.scale.setScalar(set ? 0.84 : 1);
+        if (glbTeeWrap) {
+          glbTeeWrap.visible = glbTeeLoaded && mode !== "trousers";
+          glbTeeWrap.position.copy(teeGroup.position);
+          glbTeeWrap.scale.copy(teeGroup.scale);
+        }
+        if (glbTrouserWrap) {
+          glbTrouserWrap.visible = glbTrouserLoaded && mode !== "tee";
+          glbTrouserWrap.position.copy(trouserGroup.position);
+          glbTrouserWrap.scale.copy(trouserGroup.scale);
+        }
         lookTarget.set(0, mode === "trousers" ? -0.06 : set ? 0.2 : 0.1, 0);
       };
       applyView("tee");
+
+      // Photoreal scanned garments (CC0 GLBs with embedded PBR textures).
+      // They swap in over the procedural fallback once loaded and can be
+      // re-tinted per colourway; the trousers map is luminance-remapped so
+      // every colourway reads true over its shading and stitching.
+      const normalizeGlb = (obj: import("three").Object3D, targetH: number) => {
+        const box = new THREE.Box3().setFromObject(obj);
+        const size = box.getSize(new THREE.Vector3());
+        const centre = box.getCenter(new THREE.Vector3());
+        const s = targetH / Math.max(0.001, size.y);
+        obj.scale.setScalar(s);
+        obj.position.set(-centre.x * s, -centre.y * s, -centre.z * s);
+        const wrap = new THREE.Group();
+        wrap.add(obj);
+        return wrap;
+      };
+      const remapTrouserMap = (obj: import("three").Object3D) => {
+        obj.traverse((child) => {
+          if (!(child instanceof THREE.Mesh)) return;
+          const mat = child.material;
+          if (!(mat instanceof THREE.MeshStandardMaterial) || !mat.map) return;
+          const src = mat.map.image as HTMLCanvasElement | HTMLImageElement | undefined;
+          if (!src || !src.width) return;
+          const canvas = document.createElement("canvas");
+          canvas.width = src.width;
+          canvas.height = src.height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.drawImage(src, 0, 0);
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          for (let i = 0; i < data.data.length; i += 4) {
+            const lum =
+              data.data[i] * 0.299 + data.data[i + 1] * 0.587 + data.data[i + 2] * 0.114;
+            const shade = Math.min(1, Math.max(0, (lum - 4) / 85));
+            const v = 165 + shade * 90;
+            data.data[i] = v;
+            data.data[i + 1] = v;
+            data.data[i + 2] = v;
+          }
+          ctx.putImageData(data, 0, 0);
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 4;
+          mat.map = tex;
+          mat.needsUpdate = true;
+          disposables.push(tex);
+        });
+      };
+      const swapInGlb = (key: "tee" | "trousers", obj: import("three").Object3D) => {
+        const isTee = key === "tee";
+        const wrap = normalizeGlb(obj, isTee ? 2.35 : 3.44);
+        wrap.visible = false;
+        turntable.add(wrap);
+        const mats: import("three").MeshStandardMaterial[] = [];
+        obj.traverse((child) => {
+          if (child instanceof THREE.Mesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            const m = child.material;
+            if (m instanceof THREE.MeshStandardMaterial && !mats.includes(m)) {
+              mats.push(m);
+            }
+          }
+        });
+        if (isTee) {
+          glbTeeWrap = wrap;
+          glbTeeLoaded = true;
+          glbTeeMats.push(...mats);
+          teeGroup.visible = false;
+        } else {
+          glbTrouserWrap = wrap;
+          glbTrouserLoaded = true;
+          glbTrouserMats.push(...mats);
+          trouserGroup.visible = false;
+        }
+        for (const anchor of anchors) {
+          if (anchor.garment !== key) continue;
+          anchor.object.removeFromParent();
+          anchor.object.position.set(
+            anchor.point[0] * 0.72,
+            anchor.point[1],
+            anchor.point[2] * 0.85,
+          );
+          wrap.add(anchor.object);
+        }
+        applyGlbTint(key);
+        applyView(viewRef.current);
+      };
+      const gltfLoader = new GLTFLoader();
+      gltfLoader.load(
+        "/sila-fit/tee.glb",
+        (gltf) => {
+          if (!disposed) swapInGlb("tee", gltf.scene);
+        },
+        undefined,
+        () => undefined,
+      );
+      gltfLoader.load(
+        "/sila-fit/trousers.glb",
+        (gltf) => {
+          if (disposed) return;
+          remapTrouserMap(gltf.scene);
+          swapInGlb("trousers", gltf.scene);
+        },
+        undefined,
+        () => undefined,
+      );
 
       // Interaction state.
       let dragging = false;
@@ -662,11 +794,13 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           lastTeeHex = teeColorRef.current;
           teeTarget.set(lastTeeHex);
           teeTrimTarget.copy(trimColor(lastTeeHex));
+          applyGlbTint("tee");
         }
         if (trouserColorRef.current !== lastTrouserHex) {
           lastTrouserHex = trouserColorRef.current;
           trouserTarget.set(lastTrouserHex);
           trouserTrimTarget.copy(trimColor(lastTrouserHex));
+          applyGlbTint("trousers");
         }
         const colorEase = Math.min(1, dt * 6);
         teeFabric.color.lerp(teeTarget, colorEase);
