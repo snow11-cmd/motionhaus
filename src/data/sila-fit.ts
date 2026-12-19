@@ -24,6 +24,7 @@ export interface FitGarment {
   key: "tee" | "trousers";
   kicker: string;
   name: string;
+  caption: string;
   price: string;
   description: string;
   colors: FitColor[];
@@ -62,6 +63,10 @@ export interface FitCopy {
     setName: string;
     setPrice: string;
     setDescription: string;
+    setCaption: string;
+    shopRange: string;
+    pieceLabel: string;
+    lineupKicker: string;
     live: string;
     loading: string;
     drag: string;
@@ -141,6 +146,10 @@ const en: SilaFitData = {
       setPrice: "AED 760 · both pieces",
       setDescription:
         "Tee and trouser together — choose each colour separately. Concept set price, AED 760 instead of AED 800.",
+      setCaption: "Two pieces, one everyday set.",
+      shopRange: "Shop the full range",
+      pieceLabel: "The piece",
+      lineupKicker: "The line-up",
       live: "Live 3D",
       loading: "Cutting the pattern…",
       drag: "Drag to turn",
@@ -188,6 +197,7 @@ const en: SilaFitData = {
     key: "tee",
     kicker: "01 — T-shirt",
     name: "Sila Heavyweight Tee",
+    caption: "Soft, heavyweight cotton — cut for every day.",
     price: "AED 320",
     description:
       "A boxy, 240 gsm organic cotton tee with a ribbed crew neck, dropped shoulders and a clean twin-needle hem. Cut long enough to tuck or leave loose.",
@@ -256,6 +266,7 @@ const en: SilaFitData = {
     key: "trousers",
     kicker: "02 — Trousers",
     name: "Sila Relaxed Trouser",
+    caption: "Relaxed brushed twill — pressed and ready.",
     price: "AED 480",
     description:
       "A mid-rise, relaxed straight-leg trouser in brushed cotton twill, finished with belt loops, a covered button, pressed creases and a turned cuff.",
@@ -354,6 +365,10 @@ const ar: SilaFitData = {
       setPrice: "٧٦٠ درهمًا · القطعتان",
       setDescription:
         "التيشيرت والبنطلون معًا — اختر لون كل قطعة على حدة. سعر افتراضي للطقم ٧٦٠ درهمًا بدل ٨٠٠.",
+      setCaption: "قطعتان، طقم واحد لكل يوم.",
+      shopRange: "تسوّق التشكيلة كاملة",
+      pieceLabel: "القطعة",
+      lineupKicker: "التشكيلة",
       live: "ثلاثي الأبعاد حيّ",
       loading: "نُقصّ الباترون…",
       drag: "اسحب للتدوير",
@@ -401,6 +416,7 @@ const ar: SilaFitData = {
     key: "tee",
     kicker: "٠١ — تيشيرت",
     name: "تيشيرت صلة ثقيل الوزن",
+    caption: "قطن ثقيل ناعم — مصمّم لكل يوم.",
     price: "٣٢٠ درهمًا",
     description:
       "تيشيرت بقصّة مستقيمة من قطن عضوي بوزن ٢٤٠ غم، بياقة دائرية مضلّعة وأكتاف منسدلة وحاشية نظيفة مزدوجة الخياطة. طويل بما يكفي ليدخل في البنطلون أو يُترك حرًا.",
@@ -472,6 +488,7 @@ const ar: SilaFitData = {
     key: "trousers",
     kicker: "٠٢ — بنطلون",
     name: "بنطلون صلة المريح",
+    caption: "تويل قطني مريح — مكوي وجاهز.",
     price: "٤٨٠ درهمًا",
     description:
       "بنطلون متوسط الخصر بقصّة مستقيمة مريحة من قماش تويل قطني مفرّش — عُرى للحزام، زر مغلّف، ثنية أمامية مكوية وحاشية مطوية.",

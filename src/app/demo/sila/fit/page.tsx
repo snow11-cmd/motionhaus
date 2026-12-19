@@ -70,24 +70,24 @@ export default async function SilaFitPage() {
             <a className="sfit-back" href="/demo/sila">
               {copy.header.back}
             </a>
-            <span className="dm-kicker">{copy.header.kicker}</span>
-            <h1 className="sil-title sfit-title">
-              {copy.header.title1}
-              <br />
-              <em>{copy.header.titleEm}</em>
-            </h1>
-            <p className="sil-sub">{copy.header.sub}</p>
+            <div className="sfit-hero-row">
+              <div>
+                <span className="dm-kicker">{copy.header.kicker}</span>
+                <h1 className="sil-title sfit-title">
+                  {copy.header.title1} <em>{copy.header.titleEm}</em>
+                </h1>
+              </div>
+              <p className="sil-sub">{copy.header.sub}</p>
+            </div>
           </div>
         </header>
 
         <section className="sfit-main" aria-label={copy.header.kicker}>
-          <div className="dm-wrap">
-            <SilaFitViewer
-              tee={data.tee}
-              trousers={data.trousers}
-              labels={copy.viewer}
-            />
-          </div>
+          <SilaFitViewer
+            tee={data.tee}
+            trousers={data.trousers}
+            labels={copy.viewer}
+          />
         </section>
 
         <section className="sfit-guide">

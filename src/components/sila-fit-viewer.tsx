@@ -9,6 +9,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { FitCopy, FitGarment } from "@/data/sila-fit";
+import { ArrowUpRight } from "./icons";
 import { buildGarment } from "./sila-garments";
 
 type FitView = "tee" | "trousers" | "set";
@@ -24,6 +25,17 @@ interface SpotEntry {
   id: string;
   garment: "tee" | "trousers";
   point: [number, number, number];
+}
+
+/** Perceived brightness of a hex colour (0–255). Ink colourways drop the
+ * stage into the dark ember mood, everything else stays in the light studio. */
+function hexLuminance(hex: string) {
+  const raw = hex.replace("#", "");
+  if (raw.length !== 6) return 128;
+  const r = parseInt(raw.slice(0, 2), 16);
+  const g = parseInt(raw.slice(2, 4), 16);
+  const b = parseInt(raw.slice(4, 6), 16);
+  return r * 0.299 + g * 0.587 + b * 0.114;
 }
 
 /**
@@ -253,6 +265,116 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       sweep.receiveShadow = true;
       scene.add(sweep);
       disposables.push(sweepGeo, sweepMat);
+
+      // Giant ghost wordmark printed on the studio wall behind the garment —
+      // the editorial backdrop from fashion lookbooks, occluded by the cloth.
+      const ghostCanvas = document.createElement("canvas");
+      ghostCanvas.width = 2048;
+      ghostCanvas.height = 512;
+      const ghostContext = ghostCanvas.getContext("2d");
+      if (ghostContext) {
+        ghostContext.fillStyle = "#ffffff";
+        ghostContext.textAlign = "center";
+        ghostContext.textBaseline = "middle";
+        ghostContext.font =
+          '800 190px "Arial Black", "Helvetica Neue", Arial, sans-serif';
+        for (const x of [170, 810, 1450, 2090]) {
+          ghostContext.fillText("SILA", x, 130);
+        }
+        for (const x of [-150, 490, 1130, 1770, 2410]) {
+          ghostContext.fillText("SILA", x, 384);
+        }
+      }
+      const ghostTex = new THREE.CanvasTexture(ghostCanvas);
+      ghostTex.colorSpace = THREE.SRGBColorSpace;
+      ghostTex.anisotropy = 4;
+      const ghostMat = new THREE.MeshBasicMaterial({
+        map: ghostTex,
+        color: 0x6f695c,
+        transparent: true,
+        opacity: 0.17,
+        depthWrite: false,
+        toneMapped: false,
+      });
+      const ghostGeo = new THREE.PlaneGeometry(12, 3);
+      const ghostPlane = new THREE.Mesh(ghostGeo, ghostMat);
+      ghostPlane.position.set(0, 1.78, -2.36);
+      scene.add(ghostPlane);
+      disposables.push(ghostTex, ghostMat, ghostGeo);
+
+      // Ember backlight that blooms behind the garment in the dark mood.
+      const glowCanvas = document.createElement("canvas");
+      glowCanvas.width = 512;
+      glowCanvas.height = 512;
+      const glowContext = glowCanvas.getContext("2d");
+      if (glowContext) {
+        const glowGradient = glowContext.createRadialGradient(
+          256,
+          256,
+          8,
+          256,
+          256,
+          256,
+        );
+        glowGradient.addColorStop(0, "rgba(255,255,255,0.95)");
+        glowGradient.addColorStop(0.36, "rgba(255,255,255,0.4)");
+        glowGradient.addColorStop(0.7, "rgba(255,255,255,0.1)");
+        glowGradient.addColorStop(1, "rgba(255,255,255,0)");
+        glowContext.fillStyle = glowGradient;
+        glowContext.fillRect(0, 0, 512, 512);
+      }
+      const glowTex = new THREE.CanvasTexture(glowCanvas);
+      glowTex.colorSpace = THREE.SRGBColorSpace;
+      const glowMat = new THREE.MeshBasicMaterial({
+        map: glowTex,
+        color: 0xff4d2e,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        toneMapped: false,
+      });
+      const glowGeo = new THREE.PlaneGeometry(11, 6);
+      const glowPlane = new THREE.Mesh(glowGeo, glowMat);
+      glowPlane.position.set(0, 1.5, -2.38);
+      scene.add(glowPlane);
+      disposables.push(glowTex, glowMat, glowGeo);
+
+      // Two stage moods: neutral daylight studio and an ember-red night set.
+      const mood = {
+        light: {
+          sweep: new THREE.Color(0xd8d5cc),
+          hemiSky: new THREE.Color(0xffffff),
+          hemiGround: new THREE.Color(0xd8d4ca),
+          hemiInt: 0.55,
+          keyColor: new THREE.Color(0xfff8ee),
+          keyInt: 2.1,
+          fillColor: new THREE.Color(0xdfe7ff),
+          fillInt: 0.85,
+          rimColor: new THREE.Color(0xffffff),
+          rimInt: 1.1,
+          ghostColor: new THREE.Color(0x6f695c),
+          ghostOpacity: 0.17,
+          glowOpacity: 0,
+          exposure: 0.96,
+        },
+        dark: {
+          sweep: new THREE.Color(0x3a0c12),
+          hemiSky: new THREE.Color(0xffc2b0),
+          hemiGround: new THREE.Color(0x1c0507),
+          hemiInt: 0.32,
+          keyColor: new THREE.Color(0xffc9b4),
+          keyInt: 1.55,
+          fillColor: new THREE.Color(0xff4a30),
+          fillInt: 0.8,
+          rimColor: new THREE.Color(0xff7350),
+          rimInt: 2.5,
+          ghostColor: new THREE.Color(0xff9a80),
+          ghostOpacity: 0.16,
+          glowOpacity: 0.55,
+          exposure: 1.03,
+        },
+      };
 
       // Procedural cloth bump: woven threads, soft drape streaks, speckle.
       const fabricCanvas = document.createElement("canvas");
@@ -634,6 +756,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       let announced = false;
       let lastTeeHex = teeColorRef.current;
       let lastTrouserHex = trouserColorRef.current;
+      let moodMix = 0;
       const teeTarget = new THREE.Color(teeColorRef.current);
       const trouserTarget = new THREE.Color(trouserColorRef.current);
       const teeTrimTarget = trimColor(teeColorRef.current);
@@ -826,6 +949,35 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         trouserFabric.sheenColor.copy(trouserFabric.color);
         trouserTrim.color.lerp(trouserTrimTarget, colorEase);
 
+        // Mood: ink colourways fade the stage into the ember night set.
+        const moodHex =
+          viewRef.current === "trousers"
+            ? trouserColorRef.current
+            : teeColorRef.current;
+        const targetMood = hexLuminance(moodHex) < 30 ? 1 : 0;
+        moodMix += (targetMood - moodMix) * Math.min(1, dt * 2.2);
+        const ml = mood.light;
+        const md = mood.dark;
+        sweepMat.color.lerpColors(ml.sweep, md.sweep, moodMix);
+        hemi.color.lerpColors(ml.hemiSky, md.hemiSky, moodMix);
+        hemi.groundColor.lerpColors(ml.hemiGround, md.hemiGround, moodMix);
+        hemi.intensity = ml.hemiInt + (md.hemiInt - ml.hemiInt) * moodMix;
+        key.color.lerpColors(ml.keyColor, md.keyColor, moodMix);
+        key.intensity = ml.keyInt + (md.keyInt - ml.keyInt) * moodMix;
+        fill.color.lerpColors(ml.fillColor, md.fillColor, moodMix);
+        fill.intensity = ml.fillInt + (md.fillInt - ml.fillInt) * moodMix;
+        rim.color.lerpColors(ml.rimColor, md.rimColor, moodMix);
+        rim.intensity = ml.rimInt + (md.rimInt - ml.rimInt) * moodMix;
+        ghostMat.color.lerpColors(ml.ghostColor, md.ghostColor, moodMix);
+        ghostMat.opacity =
+          ml.ghostOpacity + (md.ghostOpacity - ml.ghostOpacity) * moodMix;
+        glowMat.opacity =
+          md.glowOpacity *
+          moodMix *
+          (0.92 + Math.sin(time * 0.8) * 0.08);
+        gl.toneMappingExposure =
+          ml.exposure + (md.exposure - ml.exposure) * moodMix;
+
         time += dt;
         turntable.position.y = Math.sin(time * 0.6) * 0.008;
         updateMarkers();
@@ -902,194 +1054,130 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
   };
 
   const activeGarment = view === "trousers" ? trousers : tee;
+  const stageInfo =
+    view === "set"
+      ? {
+          kicker: labels.setKicker,
+          name: labels.setName,
+          price: labels.setPrice,
+          caption: labels.setCaption,
+          description: labels.setDescription,
+          specs: [] as FitGarment["specs"],
+        }
+      : {
+          kicker: activeGarment.kicker,
+          name: activeGarment.name,
+          price: activeGarment.price,
+          caption: activeGarment.caption,
+          description: activeGarment.description,
+          specs: activeGarment.specs,
+        };
+  const moodHex =
+    view === "trousers"
+      ? trousers.colors[trouserColor]?.hex ?? "#dcd3c2"
+      : tee.colors[teeColor]?.hex ?? "#0b20a8";
+  const darkMood = hexLuminance(moodHex) < 30;
+  const lineup: { key: FitView; kicker: string; name: string; price: string }[] = [
+    { key: "tee", kicker: tee.kicker, name: tee.name, price: tee.price },
+    {
+      key: "trousers",
+      kicker: trousers.kicker,
+      name: trousers.name,
+      price: trousers.price,
+    },
+    {
+      key: "set",
+      kicker: labels.setKicker,
+      name: labels.setName,
+      price: labels.setPrice,
+    },
+  ];
 
   return (
-    <div className={`sfit sfit--${status} sfit--${view}`}>
-      <div
-        className="sfit-views"
-        role="tablist"
-        aria-label={labels.viewsLabel}
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={view === "tee"}
-          className={view === "tee" ? "is-active" : undefined}
-          onClick={() => chooseView("tee")}
-        >
-          {labels.viewTee}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={view === "trousers"}
-          className={view === "trousers" ? "is-active" : undefined}
-          onClick={() => chooseView("trousers")}
-        >
-          {labels.viewTrousers}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={view === "set"}
-          className={view === "set" ? "is-active" : undefined}
-          onClick={() => chooseView("set")}
-        >
-          {labels.viewSet}
-        </button>
-      </div>
+    <div
+      className={`sfit sfit--${status} sfit--${view} sfit--mood-${
+        darkMood ? "dark" : "light"
+      }`}
+    >
+      <div className="sfit-stage">
+        <div
+          className="sfit-canvas"
+          ref={hostRef}
+          role="img"
+          aria-label={labels.canvasAlt}
+        />
 
-      <div className="sfit-grid">
-        <div className="sfit-stage-wrap">
-          <div className="sfit-stage">
-            <div
-              className="sfit-canvas"
-              ref={hostRef}
-              role="img"
-              aria-label={labels.canvasAlt}
-            />
-
-            <div
-              className="sfit-fallback"
-              aria-hidden={status !== "fallback"}
-            >
-              <Image
-                src="/work/sila/fabric.jpg"
-                alt={status === "fallback" ? labels.fallbackAlt : ""}
-                fill
-                sizes="(max-width: 900px) 94vw, 58vw"
-              />
-              {status === "fallback" ? (
-                <span>{labels.fallbackNote}</span>
-              ) : null}
-            </div>
-
-            {status === "loading" ? (
-              <div className="sfit-loading" role="status">
-                <span aria-hidden="true" />
-                {labels.loading}
-              </div>
-            ) : null}
-
-            <div className="sfit-topline">
-              <span className="sfit-live">
-                <i aria-hidden="true" />
-                {labels.live}
-              </span>
-              {status === "ready" ? (
-                <button
-                  type="button"
-                  className="sfit-pause"
-                  onClick={togglePause}
-                  aria-pressed={paused}
-                >
-                  {paused ? labels.play : labels.pause}
-                </button>
-              ) : null}
-            </div>
-
-            {status === "ready"
-              ? (view === "tee" ? tee : view === "trousers" ? trousers : null)
-                  ?.hotspots.map((spot) => (
-                    <button
-                      key={spot.id}
-                      type="button"
-                      ref={(node) => {
-                        markerRefs.current[spot.id] = node;
-                      }}
-                      className={`sfit-marker${
-                        activeSpot === spot.id ? " is-active" : ""
-                      }`}
-                      aria-label={`${labels.detailsAria}: ${spot.title}`}
-                      aria-pressed={activeSpot === spot.id}
-                      onClick={() => toggleSpot(spot.id)}
-                    >
-                      {spot.num}
-                    </button>
-                  ))
-              : null}
-
-            {status === "ready" ? (
-              <div className="sfit-hint" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                >
-                  <path d="M4 12h16" />
-                  <path d="m7 9-3 3 3 3M17 9l3 3-3 3" />
-                </svg>
-                {labels.drag}
-              </div>
-            ) : null}
-
-            {status === "ready" ? (
-              <div className="sfit-controls" aria-label={labels.controlsLabel}>
-                <div className="sfit-control-group">
-                  <button type="button" onClick={() => flip("front")}>
-                    {labels.front}
-                  </button>
-                  <button type="button" onClick={() => flip("back")}>
-                    {labels.back}
-                  </button>
-                </div>
-                <div className="sfit-control-group">
-                  <button
-                    type="button"
-                    onClick={() => zoomBy(1.22)}
-                    aria-label={labels.zoomIn}
-                  >
-                    +
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => zoomBy(0.82)}
-                    aria-label={labels.zoomOut}
-                  >
-                    −
-                  </button>
-                  <button
-                    type="button"
-                    onClick={resetView}
-                    aria-label={labels.reset}
-                  >
-                    ⟲
-                  </button>
-                </div>
-              </div>
-            ) : null}
-          </div>
-          <p className="sfit-zoom-note">{labels.zoomHint}</p>
+        <div className="sfit-fallback" aria-hidden={status !== "fallback"}>
+          <Image
+            src="/work/sila/fabric.jpg"
+            alt={status === "fallback" ? labels.fallbackAlt : ""}
+            fill
+            sizes="100vw"
+          />
+          {status === "fallback" ? <span>{labels.fallbackNote}</span> : null}
         </div>
 
-        <aside className="sfit-panel">
-          {view === "set" ? (
-            <>
-              <span className="sfit-kicker">{labels.setKicker}</span>
-              <h2 className="sfit-name">{labels.setName}</h2>
-              <span className="sfit-price">{labels.setPrice}</span>
-              <p className="sfit-desc">{labels.setDescription}</p>
-            </>
-          ) : (
-            <>
-              <span className="sfit-kicker">{activeGarment.kicker}</span>
-              <h2 className="sfit-name">{activeGarment.name}</h2>
-              <span className="sfit-price">{activeGarment.price}</span>
-              <p className="sfit-desc">{activeGarment.description}</p>
-              <dl className="sfit-specs">
-                {activeGarment.specs.map((spec) => (
-                  <div key={spec.label}>
-                    <dt>{spec.label}</dt>
-                    <dd>{spec.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </>
-          )}
+        {status === "loading" ? (
+          <div className="sfit-loading" role="status">
+            <span aria-hidden="true" />
+            {labels.loading}
+          </div>
+        ) : null}
 
-          <div className="sfit-swatches">
+        <div className="sfit-stage-top">
+          <span className="sfit-live">
+            <i aria-hidden="true" />
+            {labels.live}
+          </span>
+          <div className="sfit-caption">
+            <span>{stageInfo.kicker}</span>
+            <strong>{stageInfo.caption}</strong>
+          </div>
+          <a className="sfit-shop" href="/demo/sila#collection">
+            {labels.shopRange}
+            <ArrowUpRight />
+          </a>
+        </div>
+
+        {status === "ready"
+          ? (view === "tee" ? tee : view === "trousers" ? trousers : null)
+              ?.hotspots.map((spot) => (
+                <button
+                  key={spot.id}
+                  type="button"
+                  ref={(node) => {
+                    markerRefs.current[spot.id] = node;
+                  }}
+                  className={`sfit-marker${
+                    activeSpot === spot.id ? " is-active" : ""
+                  }`}
+                  aria-label={`${labels.detailsAria}: ${spot.title}`}
+                  aria-pressed={activeSpot === spot.id}
+                  onClick={() => toggleSpot(spot.id)}
+                >
+                  {spot.num}
+                </button>
+              ))
+          : null}
+
+        {status === "ready" ? (
+          <div className="sfit-hint" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            >
+              <path d="M4 12h16" />
+              <path d="m7 9-3 3 3 3M17 9l3 3-3 3" />
+            </svg>
+            {labels.drag}
+          </div>
+        ) : null}
+
+        {status === "ready" ? (
+          <div className="sfit-dock">
             {view !== "trousers" ? (
               <div className="sfit-swatch-group">
                 <span className="sfit-swatch-label">
@@ -1146,8 +1234,111 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
               </div>
             ) : null}
           </div>
-        </aside>
+        ) : null}
+
+        {status === "ready" ? (
+          <div className="sfit-stage-bottom">
+            <div className="sfit-buy">
+              <span className="sfit-buy-kicker">{stageInfo.kicker}</span>
+              <strong className="sfit-buy-name">{stageInfo.name}</strong>
+              <span className="sfit-buy-price">{stageInfo.price}</span>
+            </div>
+            <div className="sfit-controls" aria-label={labels.controlsLabel}>
+              <div className="sfit-control-group">
+                <button
+                  type="button"
+                  onClick={togglePause}
+                  aria-pressed={paused}
+                >
+                  {paused ? labels.play : labels.pause}
+                </button>
+              </div>
+              <div className="sfit-control-group">
+                <button type="button" onClick={() => flip("front")}>
+                  {labels.front}
+                </button>
+                <button type="button" onClick={() => flip("back")}>
+                  {labels.back}
+                </button>
+              </div>
+              <div className="sfit-control-group">
+                <button
+                  type="button"
+                  onClick={() => zoomBy(1.22)}
+                  aria-label={labels.zoomIn}
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  onClick={() => zoomBy(0.82)}
+                  aria-label={labels.zoomOut}
+                >
+                  −
+                </button>
+                <button
+                  type="button"
+                  onClick={resetView}
+                  aria-label={labels.reset}
+                >
+                  ⟲
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
       </div>
+
+      <div className="dm-wrap sfit-body">
+        <div className="sfit-lineup-wrap">
+          <span className="sfit-lineup-label">{labels.lineupKicker}</span>
+          <div
+            className="sfit-lineup"
+            role="tablist"
+            aria-label={labels.viewsLabel}
+          >
+            {lineup.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                role="tab"
+                aria-selected={view === item.key}
+                className={`sfit-lineup-card${
+                  view === item.key ? " is-active" : ""
+                }`}
+                onClick={() => chooseView(item.key)}
+              >
+                <span className="sfit-lineup-kicker">{item.kicker}</span>
+                <strong>{item.name}</strong>
+                <span className="sfit-lineup-price">{item.price}</span>
+                <ArrowUpRight aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <section className="sfit-info" aria-label={labels.pieceLabel}>
+          <div className="sfit-info-copy">
+            <span className="sfit-kicker">{labels.pieceLabel}</span>
+            <h2 className="sfit-name">{stageInfo.name}</h2>
+            <p className="sfit-desc">{stageInfo.description}</p>
+          </div>
+          <dl className="sfit-specs">
+            {(view === "set"
+              ? [
+                  { label: tee.name, value: tee.price },
+                  { label: trousers.name, value: trousers.price },
+                  { label: labels.setName, value: labels.setPrice },
+                ]
+              : stageInfo.specs
+            ).map((spec) => (
+              <div key={spec.label}>
+                <dt>{spec.label}</dt>
+                <dd>{spec.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
       <section className="sfit-details" aria-labelledby="sfit-details-title">
         <div className="sfit-details-head">
@@ -1234,6 +1425,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           )}
         </div>
       </section>
+      </div>
     </div>
   );
 }
