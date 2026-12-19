@@ -156,7 +156,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       gl.toneMappingExposure = 0.96;
       gl.outputColorSpace = THREE.SRGBColorSpace;
       gl.shadowMap.enabled = true;
-      gl.shadowMap.type = THREE.PCFSoftShadowMap;
+      gl.shadowMap.type = THREE.PCFShadowMap;
       gl.domElement.setAttribute("aria-hidden", "true");
       gl.domElement.style.display = "block";
       gl.domElement.style.width = "100%";
