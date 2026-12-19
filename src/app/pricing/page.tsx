@@ -54,7 +54,7 @@ const copy = {
             aed: "≈ AED 1,470",
             timeline: "1–2 weeks",
             description:
-              "A focused one-page website for a new studio, a personal practice, a café or a single offer.",
+              "A focused one-page website for a new studio, a personal practice or a single offer.",
             features: [
               "One-page design, up to 5 sections",
               "Responsive build for phone, tablet and desktop",
@@ -232,7 +232,7 @@ const copy = {
             aed: "≈ 1,470 درهم",
             timeline: "1–2 أسبوع",
             description:
-              "موقع مركّز من صفحة واحدة لاستوديو جديد، ممارسة شخصية، مقهى أو عرض واحد واضح.",
+              "موقع مركّز من صفحة واحدة لاستوديو جديد، ممارسة شخصية أو عرض واحد واضح.",
             features: [
               "تصميم صفحة واحدة حتى 5 أقسام",
               "بناء متجاوب للهاتف والجهاز اللوحي والحاسوب",

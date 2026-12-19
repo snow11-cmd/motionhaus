@@ -24,7 +24,7 @@ const copy = {
       metaMid: "Algiers · working worldwide",
       metaRight: "Booking new projects",
       kicker:
-        "Websites for cafés, clinics, clothing labels and everything in between",
+        "Websites for small businesses and brands of every kind",
       title1: "A website that makes people trust you",
       titleEm: "before they call.",
       sub: "I'm Abdo Osmani. I design and build fast, clear, bilingual websites for small businesses — from $400, live in one to three weeks.",
@@ -60,8 +60,8 @@ const copy = {
       lead: "Different businesses need different things from a website. I start with what your customer actually needs to do — call, book, order, visit, browse — and build around that.",
       items: [
         {
-          title: "Cafés & restaurants",
-          body: "Menu, map, hours, WhatsApp and delivery links — all in one place.",
+          title: "Small businesses & brands",
+          body: "Services, products, hours, map and contact links — all in one place.",
         },
         {
           title: "Clinics & hospitals",
@@ -219,7 +219,7 @@ const copy = {
         },
         {
           q: "What do I need to prepare?",
-          a: "Your logo, photos, menu or list of services, address and opening hours, plus two or three websites you like. If your copy isn't ready, I'll help you structure it.",
+          a: "Your logo, photos, list of services, address and opening hours, plus two or three websites you like. If your copy isn't ready, I'll help you structure it.",
         },
         {
           q: "Can my site be in Arabic and English?",
@@ -246,8 +246,7 @@ const copy = {
       body: "Send your business name, what you do and what you need. I read every message myself and reply within one working day — with honest next steps, even if I'm not the right fit.",
       note: "Prefer Instagram? DM me — I check it daily.",
       subject: "Project enquiry — tell me about your business",
-      cafes: "Running a café or restaurant? See the café page",
-    },
+      },
   },
   ar: {
     hero: {
@@ -255,7 +254,7 @@ const copy = {
       metaMid: "الجزائر · أعمل عن بُعد مع عملاء حول العالم",
       metaRight: "متاح لمشاريع جديدة",
       kicker:
-        "مواقع للمقاهي والعيادات وعلامات الملابس… ولأي عمل بينها",
+        "مواقع للأعمال الصغيرة والعلامات التجارية من كل نوع",
       title1: "موقع يجعل الناس يثقون بك",
       titleEm: "قبل أن يتصلوا.",
       sub: "أنا عبدو عثماني. أصمّم وأبني مواقع سريعة وواضحة وثنائية اللغة للأعمال الصغيرة — تبدأ من 400$ وتُطلق خلال أسبوع إلى ثلاثة أسابيع.",
@@ -291,8 +290,8 @@ const copy = {
       lead: "كل نشاط يحتاج شيئًا مختلفًا من موقعه. أبدأ بما يحتاجه عميلك فعلًا — اتصال، حجز، طلب، زيارة، تصفّح — ثم أبني حول ذلك.",
       items: [
         {
-          title: "المقاهي والمطاعم",
-          body: "المنيو والموقع وساعات العمل والواتساب وروابط التوصيل في مكان واحد.",
+          title: "الأعمال الصغيرة والعلامات التجارية",
+          body: "الخدمات والمنتجات والساعات والموقع وروابط التواصل في مكان واحد.",
         },
         {
           title: "العيادات والمستشفيات",
@@ -450,7 +449,7 @@ const copy = {
         },
         {
           q: "ماذا أحتاج أن أجهّز؟",
-          a: "شعارك، صورك، المنيو أو قائمة الخدمات، العنوان وساعات العمل، ورابطين أو ثلاثة لمواقع تعجبك. إن لم تكن النصوص جاهزة، أساعدك في ترتيبها.",
+          a: "شعارك، صورك، قائمة الخدمات، العنوان وساعات العمل، ورابطين أو ثلاثة لمواقع تعجبك. إن لم تكن النصوص جاهزة، أساعدك في ترتيبها.",
         },
         {
           q: "هل يمكن أن يكون الموقع بالعربية والإنجليزية؟",
@@ -477,7 +476,6 @@ const copy = {
       body: "أرسل اسم عملك، وما تفعله، وما تحتاجه. أقرأ كل رسالة بنفسي وأرد خلال يوم عمل واحد — بخطوات واضحة وصادقة، حتى لو لم أكن الشخص المناسب.",
       note: "تفضّل إنستغرام؟ راسلني هناك — أتابعه يوميًا.",
       subject: "استفسار عن مشروع",
-      cafes: "تدير مقهى أو مطعمًا؟ اذهب إلى صفحة المقاهي",
     },
   },
 } as const;
@@ -857,10 +855,6 @@ export default async function Home() {
               <p>{t.contact.body}</p>
               <ContactButtons subject={t.contact.subject} />
               <span className="al-contact-note">{t.contact.note}</span>
-              <Link href="/cafes" className="al-contact-link">
-                {t.contact.cafes}
-                <ArrowUpRight />
-              </Link>
             </div>
           </div>
         </div>

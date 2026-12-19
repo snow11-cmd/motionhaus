@@ -23,59 +23,59 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title:
       locale === "ar"
-        ? "مواقع للمقاهي والمطاعم"
-        : "Websites for cafés & restaurants",
+        ? "مواقع للأعمال الصغيرة"
+        : "Websites for Small Businesses",
     description:
       locale === "ar"
-        ? "مواقع سريعة وثنائية اللغة للمقاهي والمطاعم: منيو، موقع، ساعات عمل، واتساب وروابط التوصيل. من 400$ (حوالي 1,470 درهم) وخلال 7–10 أيام."
-        : "Fast, bilingual websites for cafés and restaurants — menu, location, hours, WhatsApp and delivery links. From $400 (≈ AED 1,470), live in 7–10 days.",
+        ? "مواقع سريعة وثنائية اللغة للأعمال الصغيرة: خدمات، موقع، ساعات عمل، واتساب وروابط تواصل. من 400$ (حوالي 1,470 درهم) وخلال 7–10 أيام."
+        : "Fast, bilingual websites for small businesses — services, location, hours, WhatsApp and contact links. From $400 (≈ AED 1,470), live in 7–10 days.",
   };
 }
 
 const copy = {
   en: {
     hero: {
-      badge: "For cafés & restaurants",
-      title1: "Your café lives on Instagram.",
+      badge: "For small businesses & brands",
+      title1: "Your business lives on Instagram.",
       titleEm: "Is it on Google?",
-      sub: "I design and build fast, bilingual websites for cafés and restaurants — with your menu, location, hours and WhatsApp in one place.",
+      sub: "I design and build fast, bilingual websites for small businesses — with your services, location, hours and WhatsApp in one place.",
       priceLine: "Launch package from $400 (≈ AED 1,470) · Live in 7–10 days",
-      primary: "See the café demo",
+      primary: "See a live demo",
       secondary: "Message me on Instagram",
-      note: "Demo: Nahla Coffee — a concept café I designed and built from scratch.",
+      note: "Demo: Nahla Coffee — a concept site I designed and built from scratch.",
       imageTag: "Concept demo — Nahla Coffee",
-      imageAlt: "Nahla Coffee website concept — café interior in warm light",
+      imageAlt: "Nahla Coffee website concept — warm-lit interior",
     },
     symptoms: {
       kicker: "Sound familiar?",
       title1: "Your customers are looking for you.",
       titleEm: "Make sure they find you.",
       items: [
-        "The “menu” link in your bio opens a photo from 2023.",
+        "The “services” link in your bio opens an old photo from 2023.",
         "Your old website shows a 404 error — or a “coming soon” page.",
         "People DM you every day asking for the location and closing time.",
         "Competitors show up on Google Maps. You don't.",
-        "Delivery links, menu and photos are scattered across five different apps.",
+        "Booking links, services and photos are scattered across five different apps.",
       ],
       closer:
         "A good website fixes all of this in one place — and it doesn't need to cost like an agency project.",
     },
     offer: {
-      kicker: "The café package",
+      kicker: "The launch package",
       title1: "One clear price.",
-      titleEm: "Everything a café needs.",
-      name: "Café Launch",
+      titleEm: "Everything a small business needs.",
+      name: "Launch",
       price: "$400",
       aed: "≈ AED 1,470",
       timeline: "7–10 days",
-      desc: "A complete one-page website, designed around your café — in English and Arabic.",
+      desc: "A complete one-page website, designed around your business — in English and Arabic.",
       features: [
         "One-page website designed for your brand — no template",
         "Arabic + English, with proper right-to-left layout",
-        "Your menu, organised to read easily on a phone",
+        "Your services or products, organised to read easily on a phone",
         "Hours, address, Google Maps and click-to-call",
         "WhatsApp button for orders and questions",
-        "Links to Talabat, Deliveroo, Careem or any delivery app",
+        "Links to your ordering or booking platforms",
         "Instagram link and your best photos",
         "Local SEO setup so Google can find you",
         "One revision round and launch on your domain",
@@ -94,27 +94,27 @@ const copy = {
     demo: {
       kicker: "See it before you commit",
       title1: "This is Nahla Coffee —",
-      titleEm: "a café concept I built from scratch.",
-      body: "Open the demo on your phone. Try the menu, check the hours, see how the Arabic and English work. It's a fictional café, built to show exactly what your website could feel like.",
+      titleEm: "a concept site I built from scratch.",
+      body: "Open the demo on your phone. Try the services list, check the hours, see how the Arabic and English work. It's a fictional business, built to show exactly what your website could feel like.",
       bullets: [
-        "Menu designed for mobile",
+        "Services designed for mobile",
         "English & Arabic",
         "Visit info & maps",
         "Works on any phone",
       ],
-      cta: "Open the café demo",
+      cta: "Open the live demo",
       secondary: "Or preview Naar, the restaurant concept",
-      note: "Want a tailored preview for your café first? I can mock up your homepage before you commit.",
+      note: "Want a tailored preview for your business first? I can mock up your homepage before you commit.",
       alt: "Nahla Coffee concept — plated breakfast and coffee",
     },
     process: {
       kicker: "How it works",
-      title1: "From menu to live",
+      title1: "From brief to live",
       titleEm: "in about a week.",
       steps: [
         {
-          title: "Send your menu & photos",
-          body: "On Instagram or email. Three or four good photos and your menu are enough to start.",
+          title: "Send your details & photos",
+          body: "On Instagram or email. Three or four good photos and a short services list are enough to start.",
         },
         {
           title: "I design, write & build",
@@ -140,17 +140,17 @@ const copy = {
       cta: "More about me",
     },
     faq: {
-      kicker: "Café questions",
+      kicker: "Questions",
       title1: "Before you say yes.",
       hourLabel: "Opening hours",
       items: [
         {
           q: "I only have Instagram. Can I still get a website?",
-          a: "Yes — that's who this is for. Send me your logo (or just your name), a few photos and your menu on Instagram or email. I'll take it from there.",
+          a: "Yes — that's who this is for. Send me your logo (or just your name), a few photos and your services list on Instagram or email. I'll take it from there.",
         },
         {
           q: "Can customers order directly through the website?",
-          a: "The $400 Café Launch sends orders to your WhatsApp and links to your delivery apps. A full ordering system with online payment is a bigger project and quoted separately.",
+          a: "The $400 Launch sends enquiries to your WhatsApp and links to your booking or ordering platforms. A full ordering system with online payment is a bigger project and quoted separately.",
         },
         {
           q: "Is Arabic really included?",
@@ -172,57 +172,57 @@ const copy = {
     },
     contact: {
       kicker: "Next step",
-      title1: "Send me your café",
+      title1: "Tell me about your business",
       titleEm: "and I'll send a plan.",
-      body: "Tell me the name of your café, your city and what's not working with your current site or Instagram. I'll reply within one working day.",
-      subject: "Café website",
+      body: "Tell me the name of your business, your city and what's not working with your current site or Instagram. I'll reply within one working day.",
+      subject: "Website project",
       note: "No pushy calls, no contracts with small print. Just a clear answer and a fixed price.",
       back: "See other industries I work with",
     },
   },
   ar: {
     hero: {
-      badge: "للمقاهي والمطاعم",
-      title1: "مقهاك موجود على إنستغرام.",
+      badge: "للأعمال الصغيرة والعلامات التجارية",
+      title1: "نشاطك موجود على إنستغرام.",
       titleEm: "لكن هل يجده عملاؤك على قوقل؟",
-      sub: "أصمّم وأبني مواقع سريعة وثنائية اللغة (عربي/إنجليزي) للمقاهي والمطاعم — المنيو والموقع وساعات العمل والواتساب في مكان واحد.",
+      sub: "أصمّم وأبني مواقع سريعة وثنائية اللغة (عربي/إنجليزي) للأعمال الصغيرة — الخدمات والموقع وساعات العمل والواتساب في مكان واحد.",
       priceLine: "باقة الإطلاق من 400$ (حوالي 1,470 درهم) · جاهز خلال 7–10 أيام",
-      primary: "شاهد نموذج المقهى",
+      primary: "شاهد نموذجًا حيًّا",
       secondary: "راسلني على إنستغرام",
-      note: "النموذج: نهلة كوفي — مقهى افتراضي صمّمته وبنيتُه من الصفر.",
+      note: "النموذج: نهلة كوفي — موقع افتراضي صمّمته وبنيتُه من الصفر.",
       imageTag: "نموذج — نهلة كوفي",
-      imageAlt: "نموذج موقع نهلة كوفي — مقهى بإضاءة دافئة",
+      imageAlt: "نموذج موقع نهلة كوفي — إضاءة دافئة",
     },
     symptoms: {
       kicker: "هل يبدو هذا مألوفًا؟",
       title1: "عملاؤك يبحثون عنك.",
       titleEm: "تأكد أنهم يجدونك.",
       items: [
-        "رابط «المنيو» في البايو يفتح صورة من 2023.",
+        "رابط «الخدمات» في البايو يفتح صورة قديمة من 2023.",
         "موقعك القديم يظهر خطأ 404 — أو صفحة «قريبًا».",
         "الناس تراسلك كل يوم تسأل عن الموقع ووقت الإغلاق.",
         "منافسوك يظهرون على خرائط قوقل، وأنت لا.",
-        "روابط التوصيل والمنيو والصور موزعة على خمس تطبيقات مختلفة.",
+        "روابط الحجز والخدمات والصور موزعة على خمس تطبيقات مختلفة.",
       ],
       closer:
         "موقع جيد يحل كل هذا في مكان واحد — وبسعر لا يشبه أسعار الوكالات.",
     },
     offer: {
-      kicker: "باقة المقاهي",
+      kicker: "باقة الإطلاق",
       title1: "سعر واحد واضح.",
-      titleEm: "كل ما يحتاجه مقهى.",
-      name: "إطلاق المقهى",
+      titleEm: "كل ما يحتاجه أي نشاط.",
+      name: "الإطلاق",
       price: "$400",
       aed: "≈ 1,470 درهم",
       timeline: "7–10 أيام",
-      desc: "موقع كامل من صفحة واحدة، مصمّم حول مقهاك — بالعربية والإنجليزية.",
+      desc: "موقع كامل من صفحة واحدة، مصمّم حول نشاطك — بالعربية والإنجليزية.",
       features: [
         "موقع من صفحة واحدة مصمّم لعلامتك — بلا قوالب",
         "عربي + إنجليزي بتخطيط صحيح من اليمين لليسار",
-        "منيوك منظّم وسهل القراءة على الجوال",
+        "خدماتك أو منتجاتك منظّمة وسهلة القراءة على الجوال",
         "ساعات العمل والعنوان وخرائط قوقل والاتصال بضغطة",
         "زر واتساب للطلبات والاستفسارات",
-        "روابط تطبيقات التوصيل: طلبات، كريم، دليفري أو أي تطبيق",
+        "روابط منصات الطلب أو الحجز الخاصة بك",
         "رابط إنستغرام وأفضل صورك",
         "إعداد أساسي للظهور في بحث قوقل",
         "جولة مراجعة واحدة والإطلاق على نطاقك",
@@ -241,27 +241,27 @@ const copy = {
     demo: {
       kicker: "شاهده قبل أن تلتزم",
       title1: "هذا نموذج نهلة كوفي —",
-      titleEm: "مقهى افتراضي بنيتُه من الصفر.",
-      body: "افتح النموذج على جوالك. جرّب المنيو، شاهد ساعات العمل، ولاحظ كيف تعمل العربية والإنجليزية معًا. المقهى افتراضي، بُني ليريك كيف يمكن أن يبدو موقعك.",
+      titleEm: "موقع افتراضي بنيتُه من الصفر.",
+      body: "افتح النموذج على جوالك. جرّب قائمة الخدمات، شاهد ساعات العمل، ولاحظ كيف تعمل العربية والإنجليزية معًا. الموقع افتراضي، بُني ليريك كيف يمكن أن يبدو موقعك.",
       bullets: [
-        "منيو مصمم للجوال",
+        "خدمات مصممة للجوال",
         "عربي وإنجليزي",
         "الموقع والخرائط",
         "يعمل على أي هاتف",
       ],
-      cta: "افتح نموذج المقهى",
+      cta: "افتح النموذج الحي",
       secondary: "أو عاين «نار»، نموذج المطعم",
-      note: "تريد نموذجًا مخصصًا لمقهاك أولًا؟ أستطيع تجهيز واجهة تجريبية قبل أن تلتزم.",
+      note: "تريد نموذجًا مخصصًا لنشاطك أولًا؟ أستطيع تجهيز واجهة تجريبية قبل أن تلتزم.",
       alt: "نموذج نهلة كوفي — فطور وقهوة",
     },
     process: {
       kicker: "كيف نعمل",
-      title1: "من المنيو إلى الإطلاق",
+      title1: "من الفكرة إلى الإطلاق",
       titleEm: "خلال أسبوع تقريبًا.",
       steps: [
         {
-          title: "أرسل المنيو والصور",
-          body: "على إنستغرام أو البريد. ثلاث أو أربع صور جيدة ومنيوك يكفيان للبدء.",
+          title: "أرسل التفاصيل والصور",
+          body: "على إنستغرام أو البريد. ثلاث أو أربع صور جيدة وقائمة خدماتك يكفيان للبدء.",
         },
         {
           title: "أصمّم وأكتب وأبني",
@@ -287,17 +287,17 @@ const copy = {
       cta: "المزيد عني",
     },
     faq: {
-      kicker: "أسئلة أصحاب المقاهي",
+      kicker: "أسئلة شائعة",
       title1: "قبل أن تقول نعم.",
       hourLabel: "ساعات العمل",
       items: [
         {
           q: "عندي إنستغرام فقط. هل يمكنني الحصول على موقع؟",
-          a: "نعم، هذه الصفحة صُممت لهذا تحديدًا. أرسل لي شعارك (أو اسمك فقط)، وبعض الصور، والمنيو على إنستغرام أو البريد، وأتولى الباقي.",
+          a: "نعم، هذه الصفحة صُممت لهذا تحديدًا. أرسل لي شعارك (أو اسمك فقط)، وبعض الصور، وقائمة خدماتك على إنستغرام أو البريد، وأتولى الباقي.",
         },
         {
           q: "هل يمكن للعملاء الطلب مباشرة من الموقع؟",
-          a: "باقة إطلاق المقهى بـ 400$ تحوّل الطلبات إلى واتساب وتضع روابط تطبيقات التوصيل. نظام طلب كامل مع دفع إلكتروني مشروع أكبر ويُسعّر بشكل منفصل.",
+          a: "باقة الإطلاق بـ 400$ توجّه الاستفسارات إلى واتساب وتضع روابط منصات الحجز والطلب الخاصة بك. نظام طلب كامل مع دفع إلكتروني مشروع أكبر ويُسعّر بشكل منفصل.",
         },
         {
           q: "هل العربية مشمولة فعلًا؟",
@@ -319,10 +319,10 @@ const copy = {
     },
     contact: {
       kicker: "الخطوة التالية",
-      title1: "أرسل لي اسم مقهاك",
+      title1: "أخبرني عن نشاطك",
       titleEm: "وأرسل لك خطة.",
-      body: "أخبرني باسم مقهاك ومدينتك وما لا يعجبك في موقعك الحالي أو حسابك. أرد خلال يوم عمل واحد.",
-      subject: "موقع مقهى",
+      body: "أخبرني باسم نشاطك ومدينتك وما لا يعجبك في موقعك الحالي أو حسابك. أرد خلال يوم عمل واحد.",
+      subject: "مشروع موقع",
       note: "بلا مكالمات ملحّة ولا عقود بحروف صغيرة. فقط جواب واضح وسعر ثابت.",
       back: "شاهد مجالات أخرى أعمل معها",
     },

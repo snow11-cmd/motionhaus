@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: locale === "ar" ? "عني" : "About",
     description:
       locale === "ar"
-        ? "عبدو عثماني مصمم ومطوّر مواقع مستقل من الجزائر. أصمّم وأبني مواقع سريعة وواضحة وثنائية اللغة للمقاهي والعيادات وعلامات الملابس والأعمال الصغيرة — من الفكرة إلى الإطلاق."
-        : "Abdo Osmani is an independent web designer and front-end developer in Algiers, building fast, clear, bilingual websites for cafés, clinics, clothing labels and small businesses.",
+        ? "عبدو عثماني مصمم ومطوّر مواقع مستقل من الجزائر. أصمّم وأبني مواقع سريعة وواضحة وثنائية اللغة للأعمال الصغيرة والعلامات التجارية — من الفكرة إلى الإطلاق."
+        : "Abdo Osmani is an independent web designer and front-end developer in Algiers, building fast, clear, bilingual websites for small businesses and brands.",
   };
 }
 
@@ -36,7 +36,7 @@ const copy = {
       h2a: "Why one person?",
       p2: "You don't need an agency, three freelancers and a project manager to get a good website. You need one person who understands what the business does, makes the design decisions and ships the code properly. That's the whole idea behind AbdoLabs.",
       h2b: "Who I build for",
-      p3: "Cafés and restaurants. Clinics and hospitals. Clothing labels, salons, studios and independent businesses of every kind. Different industries need different things from a website — a menu, a booking, a lookbook, a reason to trust you — so I start with what your customer needs to do and build around that.",
+      p3: "Small businesses and brands of every kind. Different businesses need different things from a website — a service list, a booking, a catalogue, a reason to trust you — so I start with what your customer needs to do and build around that.",
       inlineLink: "See six full concept builds",
       noteLabel: "A note on the work on this site",
       note: "The six projects in my portfolio are self-initiated concept builds, clearly labelled as concepts. They are real, working pages I designed and coded from scratch to show how I think — not paid client work dressed up as something else. Client projects are added as they launch.",
@@ -56,7 +56,7 @@ const copy = {
       kicker: "How I work",
       title1: "Principles,",
       titleEm: "not buzzwords.",
-      lead: "Three rules that shape every project — whether it's a one-page café site or a 3D launch.",
+      lead: "Three rules that shape every project — whether it's a one-page site or a 3D launch.",
       items: [
         {
           title: "Clarity before decoration.",
@@ -115,7 +115,7 @@ const copy = {
       h2a: "لماذا شخص واحد؟",
       p2: "لست بحاجة إلى وكالة وثلاثة مستقلين ومدير مشروع لتحصل على موقع جيد. تحتاج شخصًا واحدًا يفهم ما يفعله العمل، ويتخذ قرارات التصميم، ويطلق الكود كما يجب. هذه هي الفكرة كلها وراء AbdoLabs.",
       h2b: "لمن أبني",
-      p3: "المقاهي والمطاعم. العيادات والمستشفيات. علامات الملابس والصالونات والاستوديوهات والأعمال المستقلة من كل نوع. كل مجال يحتاج شيئًا مختلفًا من موقعه — منيو، حجز، لوك بوك، سبب للثقة — لذلك أبدأ بما يحتاجه عميلك فعله وأبني حوله.",
+      p3: "الأعمال الصغيرة والعلامات التجارية من كل نوع. كل نشاط يحتاج شيئًا مختلفًا من موقعه — قائمة خدمات، حجز، كتالوج، سبب للثقة — لذلك أبدأ بما يحتاجه عميلك فعله وأبني حوله.",
       inlineLink: "شاهد ستة نماذج كاملة",
       noteLabel: "ملاحظة عن الأعمال المعروضة هنا",
       note: "المشاريع الستة في أعمالي هي نماذج طوّرتها بنفسي، وموسومة بوضوح كنماذج. هي صفحات حقيقية تعمل، صمّمتها وكتبت كودها من الصفر لأريك طريقة تفكيري — وليست مشاريع عملاء مدفوعة تتنكّر في ثوب آخر. تُضاف مشاريع العملاء فور إطلاقها.",
@@ -135,7 +135,7 @@ const copy = {
       kicker: "طريقة عملي",
       title1: "مبادئ،",
       titleEm: "لا شعارات.",
-      lead: "ثلاث قواعد تشكّل كل مشروع — سواء كان موقع مقهى من صفحة واحدة أو إطلاقًا ثلاثي الأبعاد.",
+      lead: "ثلاث قواعد تشكّل كل مشروع — سواء كان موقعًا من صفحة واحدة أو إطلاقًا ثلاثي الأبعاد.",
       items: [
         {
           title: "الوضوح قبل الزينة.",

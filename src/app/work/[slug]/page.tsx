@@ -62,7 +62,7 @@ const copy = {
       "This is the real concept build running in a live frame. Scroll through every section, switch to the mobile view, or open it full screen in its own tab.",
     conceptNoteLabel: "A note on this project",
     conceptNote:
-      "This is a self-initiated concept build, not paid client work. The business, menu, prices, people and location are fictional and labelled as a concept inside the demo.",
+      "This is a self-initiated concept build, not paid client work. The business, services, prices, people and location are fictional and labelled as a concept inside the demo.",
     factsKicker: "Project notes",
     factsTitle: "What this concept shows.",
     deliverable: "Deliverable",
@@ -99,7 +99,7 @@ const copy = {
       "هذا هو النموذج الحقيقي يعمل داخل إطار حي. مرّر في كل الأقسام، بدّل إلى عرض الجوال، أو افتحه بملء الشاشة في تبويب مستقل.",
     conceptNoteLabel: "ملاحظة عن هذا المشروع",
     conceptNote:
-      "هذا نموذج طوّرته بنفسي وليس مشروع عميل مدفوع. النشاط والمنيو والأسعار والأشخاص والموقع افتراضية وموسومة بوضوح داخل النموذج.",
+      "هذا نموذج طوّرته بنفسي وليس مشروع عميل مدفوع. النشاط والخدمات والأسعار والأشخاص والموقع افتراضية وموسومة بوضوح داخل النموذج.",
     factsKicker: "ملاحظات المشروع",
     factsTitle: "ماذا يُظهر هذا النموذج؟",
     deliverable: "المُخرَج",

@@ -101,12 +101,12 @@ export async function generateMetadata(): Promise<Metadata> {
         template: "%s — عبدو عثماني",
       },
       description:
-        "عبدو عثماني مصمم ومطوّر مواقع مستقل. مواقع سريعة وواضحة وثنائية اللغة للمقاهي والمطاعم والعيادات والمستشفيات وعلامات الملابس والأعمال الصغيرة — من 400$.",
+        "عبدو عثماني مصمم ومطوّر مواقع مستقل. مواقع سريعة وواضحة وثنائية اللغة للأعمال الصغيرة والعلامات التجارية — من 400$.",
       keywords: [
         "تصميم مواقع",
-        "موقع مقهى",
-        "موقع عيادة",
-        "تصميم متجر ملابس",
+        "تصميم مواقع الأعمال الصغيرة",
+        "مواقع العلامات التجارية",
+        "مواقع الشركات الصغيرة",
         "مواقع ثنائية اللغة",
         "عبدو عثماني",
         "AbdoLabs",
@@ -114,7 +114,7 @@ export async function generateMetadata(): Promise<Metadata> {
       openGraph: {
         title: "عبدو عثماني — تصميم وتطوير مواقع للأعمال الصغيرة",
         description:
-          "مواقع سريعة وواضحة وثنائية اللغة للمقاهي والعيادات وعلامات الملابس والأعمال الصغيرة. تصميم وكود من الصفر، من 400$.",
+          "مواقع سريعة وواضحة وثنائية اللغة للأعمال الصغيرة والعلامات التجارية. تصميم وكود من الصفر، من 400$.",
         type: "website",
         locale: "ar_AR",
         images: [
@@ -122,7 +122,7 @@ export async function generateMetadata(): Promise<Metadata> {
             url: "/work/nahla/hero.jpg",
             width: 1600,
             height: 1067,
-            alt: "نهلة كوفي — نموذج موقع مقهى من تصميم عبدو عثماني",
+            alt: "نهلة كوفي — نموذج موقع من تصميم عبدو عثماني",
           },
         ],
       },
@@ -130,7 +130,7 @@ export async function generateMetadata(): Promise<Metadata> {
         card: "summary_large_image",
         title: "عبدو عثماني — تصميم وتطوير مواقع للأعمال الصغيرة",
         description:
-          "مواقع سريعة وواضحة وثنائية اللغة للمقاهي والعيادات وعلامات الملابس والأعمال الصغيرة. من 400$.",
+          "مواقع سريعة وواضحة وثنائية اللغة للأعمال الصغيرة والعلامات التجارية. من 400$.",
         images: ["/work/nahla/hero.jpg"],
       },
       alternates: {
@@ -147,12 +147,11 @@ export async function generateMetadata(): Promise<Metadata> {
       template: "%s — Abdo Osmani",
     },
     description:
-      "Abdo Osmani is an independent web designer and developer. Fast, clear, bilingual websites for cafés, clinics, clothing labels and small businesses — designed and coded from scratch, from $400.",
+      "Abdo Osmani is an independent web designer and developer. Fast, clear, bilingual websites for small businesses and brands — designed and coded from scratch, from $400.",
     keywords: [
       "web design",
-      "café website design",
-      "clinic website design",
-      "fashion website design",
+      "small business website design",
+      "brand website design",
       "freelance web developer",
       "bilingual website",
       "Arabic website design",
@@ -162,7 +161,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: "Abdo Osmani — Web design & development for small businesses",
       description:
-        "Fast, clear, bilingual websites for cafés, clinics, clothing labels and small businesses. Designed and coded from scratch, from $400.",
+        "Fast, clear, bilingual websites for small businesses and brands. Designed and coded from scratch, from $400.",
       type: "website",
       locale: "en_US",
       images: [
@@ -170,7 +169,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/work/nahla/hero.jpg",
           width: 1600,
           height: 1067,
-          alt: "Nahla Coffee — café website concept by Abdo Osmani",
+          alt: "Nahla Coffee — website concept by Abdo Osmani",
         },
       ],
     },
@@ -178,7 +177,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "Abdo Osmani — Web design & development for small businesses",
       description:
-        "Fast, clear, bilingual websites for cafés, clinics, clothing labels and small businesses. From $400.",
+        "Fast, clear, bilingual websites for small businesses and brands. From $400.",
       images: ["/work/nahla/hero.jpg"],
     },
     alternates: {
