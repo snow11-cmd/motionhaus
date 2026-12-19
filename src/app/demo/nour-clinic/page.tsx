@@ -39,7 +39,7 @@ const copy = {
     nav: ["Services", "Doctors", "Visit"],
     navCta: "Book a visit",
     hero: {
-      kicker: "Family medicine & dental · Jumeirah, Dubai",
+      kicker: "Family medicine & dental · Jumeirah",
       title1: "Care that takes",
       titleEm: "its time.",
       sub: "A neighbourhood clinic for families — general medicine, dental care and pediatrics under one calm roof, in Arabic and English.",
@@ -123,7 +123,7 @@ const copy = {
       titleEm: "We keep it simple.",
       p1: "Call or message us with what you need and we will find the next suitable slot. Most visits are confirmed the same day.",
       addressLabel: "Address",
-      address: "Jumeirah Beach Road, Jumeirah 2, Dubai — illustrative",
+      address: "Jumeirah Beach Road, Jumeirah 2 — illustrative",
       hoursLabel: "Opening hours",
       hours: [
         { day: "Saturday – Thursday", time: "8:00 – 20:00" },
@@ -155,7 +155,7 @@ const copy = {
     nav: ["الخدمات", "الأطباء", "الزيارة"],
     navCta: "احجز زيارة",
     hero: {
-      kicker: "طب العائلة والأسنان · جميرا، دبي",
+      kicker: "طب العائلة والأسنان · جميرا",
       title1: "رعاية تمنحك",
       titleEm: "وقتها.",
       sub: "عيادة حيّ للعائلات — طب عام، عناية بالأسنان وطب أطفال تحت سقف هادئ واحد، بالعربية والإنجليزية.",
@@ -239,7 +239,7 @@ const copy = {
       titleEm: "نجعلها بسيطة.",
       p1: "اتصل أو راسلنا بما تحتاجه وسنجد أقرب موعد مناسب. معظم الزيارات تُؤكَّد في اليوم نفسه.",
       addressLabel: "العنوان",
-      address: "شارع كورنيش جميرا، جميرا ٢، دبي — للتوضيح",
+      address: "شارع كورنيش جميرا، جميرا ٢ — للتوضيح",
       hoursLabel: "ساعات العمل",
       hours: [
         { day: "السبت – الخميس", time: "٨:٠٠ – ٢٠:٠٠" },

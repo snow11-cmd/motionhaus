@@ -35,7 +35,7 @@ const copy = {
     nav: ["Menu", "Our story", "Visit"],
     navCta: "Find us",
     hero: {
-      kicker: "Specialty coffee · Al Wasl, Dubai",
+      kicker: "Specialty coffee · Al Wasl",
       title1: "Slow mornings.",
       titleEm: "Serious coffee.",
       sub: "A neighbourhood café for long breakfasts, single-origin pour-overs and the kind of flat white that makes you sit down for one more.",
@@ -50,7 +50,7 @@ const copy = {
       "Single origin",
       "House baked",
       "All-day breakfast",
-      "Roasted in Dubai",
+      "Roasted locally",
     ],
     story: {
       kicker: "Our story",
@@ -60,7 +60,7 @@ const copy = {
       p2: "We roast in small batches with a partner roastery in Al Quoz, bake every morning before we open, and keep the menu short on purpose. Everything on it is something we actually want to eat.",
       facts: [
         { strong: "12 seats", span: "Inside and on the terrace" },
-        { strong: "Al Quoz", span: "Roasted in Dubai" },
+        { strong: "Al Quoz", span: "Roasted locally" },
         { strong: "7 days", span: "Open every morning" },
       ],
       signature: "Nahla",
@@ -152,7 +152,7 @@ const copy = {
       titleEm: "Al Wasl Road.",
       p1: "We're a short walk from the Al Wasl Road shops, with a small terrace out front and street parking on the side streets behind us.",
       addressLabel: "Address",
-      address: "Al Wasl Road, Jumeirah 1, Dubai",
+      address: "Al Wasl Road, Jumeirah 1",
       hoursLabel: "Opening hours",
       hours: [
         { day: "Monday – Thursday", time: "7:00 – 23:00" },
@@ -171,7 +171,7 @@ const copy = {
       subject: "Café website — I liked the Nahla Coffee demo",
       note: "Concept demo by AbdoLabs — Nahla Coffee is not a real business.",
       back: "See all work",
-      cafes: "Running a café in Dubai? See the café page",
+      cafes: "Running a café? See the café page",
     },
   },
   ar: {
@@ -183,7 +183,7 @@ const copy = {
     nav: ["المنيو", "الحكاية", "زيارتنا"],
     navCta: "موقعنا",
     hero: {
-      kicker: "قهوة مختصة · شارع الوصل، دبي",
+      kicker: "قهوة مختصة · شارع الوصل",
       title1: "صباحات هادئة.",
       titleEm: "وقهوة بجدّية.",
       sub: "مقهى حيّ لفطور طويل وقهوة مقطرة من أصل واحد، وفلات وايت يجعلك تجلس من أجل فنجان آخر.",
@@ -198,7 +198,7 @@ const copy = {
       "أصل واحد",
       "مخبوز بالبيت",
       "فطور طوال اليوم",
-      "محمّص في دبي",
+      "محمّص محليًا",
     ],
     story: {
       kicker: "حكايتنا",
@@ -208,7 +208,7 @@ const copy = {
       p2: "نحمّص بكميات صغيرة مع محمصة شريكة في القوز، ونخبز كل صباح قبل أن نفتح، ونبقي المنيو قصيرًا عن قصد. كل ما فيه شيء نرغب فعلًا في تناوله.",
       facts: [
         { strong: "١٢ مقعدًا", span: "في الداخل وعلى التراس" },
-        { strong: "القوز", span: "محمّص في دبي" },
+        { strong: "القوز", span: "محمّص محليًا" },
         { strong: "٧ أيام", span: "نفتح كل صباح" },
       ],
       signature: "نهلة",
@@ -300,7 +300,7 @@ const copy = {
       titleEm: "شارع الوصل.",
       p1: "نحن على بُعد خطوات من متاجر شارع الوصل، مع تراس صغير في الأمام ومواقف في الشوارع الجانبية خلفنا.",
       addressLabel: "العنوان",
-      address: "شارع الوصل، جميرا ١، دبي",
+      address: "شارع الوصل، جميرا ١",
       hoursLabel: "ساعات العمل",
       hours: [
         { day: "الاثنين – الخميس", time: "٧:٠٠ – ٢٣:٠٠" },
@@ -319,7 +319,7 @@ const copy = {
       subject: "موقع مقهى — أعجبني نموذج نهلة كوفي",
       note: "نموذج من AbdoLabs — نهلة كوفي ليست علامة حقيقية.",
       back: "شاهد كل الأعمال",
-      cafes: "تدير مقهى في دبي؟ شاهد صفحة المقاهي",
+      cafes: "تدير مقهى؟ شاهد صفحة المقاهي",
     },
   },
 } as const;

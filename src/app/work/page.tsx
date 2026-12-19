@@ -19,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: locale === "ar" ? "الأعمال المختارة" : "Selected work",
     description:
       locale === "ar"
-        ? "ستة نماذج أعمال من تصميم وتطوير عبدو عثماني: مقهى ومطعم في دبي، علامتا أزياء إحداهما ثلاثية الأبعاد، استوديو تصميم داخلي، وعيادة — معاينات حية داخل المتصفح."
-        : "Six concept builds by Abdo Osmani: a Dubai café and restaurant, two fashion labels including a 3D cloth study, an interiors studio and a clinic — each previewable live in the browser.",
+        ? "ستة نماذج أعمال من تصميم وتطوير عبدو عثماني: مقهى ومطعم، علامتا أزياء إحداهما ثلاثية الأبعاد، استوديو تصميم داخلي، وعيادة — معاينات حية داخل المتصفح."
+        : "Six concept builds by Abdo Osmani: a café and a restaurant, two fashion labels including a 3D cloth study, an interiors studio and a clinic — each previewable live in the browser.",
   };
 }
 

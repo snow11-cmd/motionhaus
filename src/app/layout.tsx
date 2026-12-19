@@ -104,7 +104,6 @@ export async function generateMetadata(): Promise<Metadata> {
         "عبدو عثماني مصمم ومطوّر مواقع مستقل. مواقع سريعة وواضحة وثنائية اللغة للمقاهي والمطاعم والعيادات والمستشفيات وعلامات الملابس والأعمال الصغيرة — من 400$.",
       keywords: [
         "تصميم مواقع",
-        "تصميم مواقع دبي",
         "موقع مقهى",
         "موقع عيادة",
         "تصميم متجر ملابس",
@@ -151,7 +150,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "Abdo Osmani is an independent web designer and developer. Fast, clear, bilingual websites for cafés, clinics, clothing labels and small businesses — designed and coded from scratch, from $400.",
     keywords: [
       "web design",
-      "web designer Dubai",
       "café website design",
       "clinic website design",
       "fashion website design",

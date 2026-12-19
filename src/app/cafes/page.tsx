@@ -23,27 +23,27 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title:
       locale === "ar"
-        ? "مواقع للمقاهي والمطاعم في دبي"
-        : "Websites for cafés & restaurants in Dubai",
+        ? "مواقع للمقاهي والمطاعم"
+        : "Websites for cafés & restaurants",
     description:
       locale === "ar"
-        ? "مواقع سريعة وثنائية اللغة للمقاهي والمطاعم في دبي: منيو، موقع، ساعات عمل، واتساب وروابط التوصيل. من 400$ (حوالي 1,470 درهم) وخلال 7–10 أيام."
-        : "Fast, bilingual websites for cafés and restaurants in Dubai — menu, location, hours, WhatsApp and delivery links. From $400 (≈ AED 1,470), live in 7–10 days.",
+        ? "مواقع سريعة وثنائية اللغة للمقاهي والمطاعم: منيو، موقع، ساعات عمل، واتساب وروابط التوصيل. من 400$ (حوالي 1,470 درهم) وخلال 7–10 أيام."
+        : "Fast, bilingual websites for cafés and restaurants — menu, location, hours, WhatsApp and delivery links. From $400 (≈ AED 1,470), live in 7–10 days.",
   };
 }
 
 const copy = {
   en: {
     hero: {
-      badge: "For cafés & restaurants in Dubai",
+      badge: "For cafés & restaurants",
       title1: "Your café lives on Instagram.",
       titleEm: "Is it on Google?",
-      sub: "I design and build fast, bilingual websites for cafés and restaurants in Dubai — with your menu, location, hours and WhatsApp in one place.",
+      sub: "I design and build fast, bilingual websites for cafés and restaurants — with your menu, location, hours and WhatsApp in one place.",
       priceLine: "Launch package from $400 (≈ AED 1,470) · Live in 7–10 days",
       primary: "See the café demo",
       secondary: "Message me on Instagram",
       note: "Demo: Nahla Coffee — a concept café I designed and built from scratch.",
-      imageTag: "Concept demo — Nahla Coffee, Dubai",
+      imageTag: "Concept demo — Nahla Coffee",
       imageAlt: "Nahla Coffee website concept — café interior in warm light",
     },
     symptoms: {
@@ -161,7 +161,7 @@ const copy = {
           a: "The domain (usually a small yearly fee) and hosting, both registered in your name and billed at cost. Nothing else is hidden.",
         },
         {
-          q: "How do I pay from Dubai?",
+          q: "How do payments work?",
           a: "50% deposit to start and 50% before launch. Payment by Stripe or bank transfer. Prices are in USD; the AED amounts shown are indicative at about 3.67 AED per USD.",
         },
         {
@@ -174,23 +174,23 @@ const copy = {
       kicker: "Next step",
       title1: "Send me your café",
       titleEm: "and I'll send a plan.",
-      body: "Tell me the name of your café, your area in Dubai and what's not working with your current site or Instagram. I'll reply within one working day.",
-      subject: "Café website — Dubai",
+      body: "Tell me the name of your café, your city and what's not working with your current site or Instagram. I'll reply within one working day.",
+      subject: "Café website",
       note: "No pushy calls, no contracts with small print. Just a clear answer and a fixed price.",
       back: "See other industries I work with",
     },
   },
   ar: {
     hero: {
-      badge: "للمقاهي والمطاعم في دبي",
+      badge: "للمقاهي والمطاعم",
       title1: "مقهاك موجود على إنستغرام.",
       titleEm: "لكن هل يجده عملاؤك على قوقل؟",
-      sub: "أصمّم وأبني مواقع سريعة وثنائية اللغة (عربي/إنجليزي) للمقاهي والمطاعم في دبي — المنيو والموقع وساعات العمل والواتساب في مكان واحد.",
+      sub: "أصمّم وأبني مواقع سريعة وثنائية اللغة (عربي/إنجليزي) للمقاهي والمطاعم — المنيو والموقع وساعات العمل والواتساب في مكان واحد.",
       priceLine: "باقة الإطلاق من 400$ (حوالي 1,470 درهم) · جاهز خلال 7–10 أيام",
       primary: "شاهد نموذج المقهى",
       secondary: "راسلني على إنستغرام",
       note: "النموذج: نهلة كوفي — مقهى افتراضي صمّمته وبنيتُه من الصفر.",
-      imageTag: "نموذج — نهلة كوفي، دبي",
+      imageTag: "نموذج — نهلة كوفي",
       imageAlt: "نموذج موقع نهلة كوفي — مقهى بإضاءة دافئة",
     },
     symptoms: {
@@ -308,7 +308,7 @@ const copy = {
           a: "النطاق (عادة رسم سنوي بسيط) والاستضافة، وكلاهما باسمك وبسعر التكلفة. لا توجد تكاليف مخفية أخرى.",
         },
         {
-          q: "كيف أدفع من دبي؟",
+          q: "كيف تتم المدفوعات؟",
           a: "50% دفعة أولى للبدء و50% قبل الإطلاق. الدفع عبر Stripe أو تحويل بنكي. الأسعار بالدولار، ومبالغ الدرهم المعروضة تقريبية بسعر 3.67 درهم للدولار.",
         },
         {
@@ -321,8 +321,8 @@ const copy = {
       kicker: "الخطوة التالية",
       title1: "أرسل لي اسم مقهاك",
       titleEm: "وأرسل لك خطة.",
-      body: "أخبرني باسم مقهاك ومنطقتك في دبي وما لا يعجبك في موقعك الحالي أو حسابك. أرد خلال يوم عمل واحد.",
-      subject: "موقع مقهى — دبي",
+      body: "أخبرني باسم مقهاك ومدينتك وما لا يعجبك في موقعك الحالي أو حسابك. أرد خلال يوم عمل واحد.",
+      subject: "موقع مقهى",
       note: "بلا مكالمات ملحّة ولا عقود بحروف صغيرة. فقط جواب واضح وسعر ثابت.",
       back: "شاهد مجالات أخرى أعمل معها",
     },

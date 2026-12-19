@@ -35,7 +35,7 @@ const copy = {
     nav: ["The fire", "Menu", "Visit"],
     navCta: "Book a table",
     hero: {
-      kicker: "Wood-fired grill · Al Quoz, Dubai",
+      kicker: "Wood-fired grill · Al Quoz",
       title1: "Cooked by fire.",
       titleEm: "Kept simple.",
       sub: "A wood-fired grill for long dinners, mezze to share and whole fish kissed by ember. Dark room, warm light, nothing rushed.",
@@ -50,7 +50,7 @@ const copy = {
       "Wood-fired grill",
       "Mezze & small plates",
       "Whole fish",
-      "Al Quoz, Dubai",
+      "Al Quoz",
     ],
     fire: {
       kicker: "The fire",
@@ -128,7 +128,7 @@ const copy = {
       titleEm: "Al Quoz.",
       p1: "Tucked behind the galleries on Alserkal Avenue, with a long counter for solo dinners and a courtyard for cooler evenings. Parking is available on the avenue after 6pm.",
       addressLabel: "Address",
-      address: "Warehouse 14, Alserkal Avenue, Al Quoz 1, Dubai — illustrative",
+      address: "Warehouse 14, Alserkal Avenue, Al Quoz 1 — illustrative",
       hoursLabel: "Dinner service",
       hours: [
         { day: "Tuesday – Thursday", time: "18:00 – 00:00" },
@@ -161,7 +161,7 @@ const copy = {
     nav: ["الحطب", "المنيو", "زيارتنا"],
     navCta: "احجز طاولة",
     hero: {
-      kicker: "مشوى على الحطب · القوز، دبي",
+      kicker: "مشوى على الحطب · القوز",
       title1: "مطهوّ على النار.",
       titleEm: "بلا تعقيد.",
       sub: "مشوى على الحطب لعشاءات طويلة، ومقبلات للمشاركة، وسمك كامل يلامس الجمر. قاعة داكنة، ضوء دافئ، ولا شيء يستعجل.",
@@ -176,7 +176,7 @@ const copy = {
       "مشوى على الحطب",
       "مقبلات وأطباق صغيرة",
       "سمك كامل",
-      "القوز، دبي",
+      "القوز",
     ],
     fire: {
       kicker: "الحطب",
@@ -254,7 +254,7 @@ const copy = {
       titleEm: "القوز.",
       p1: "خلف صالات العرض في السركال أفنيو، مع بار طويل لعشاء فردي وفناء للأمسيات الباردة. تتوفر مواقف في الأفنيو بعد السادسة مساءً.",
       addressLabel: "العنوان",
-      address: "المستودع ١٤، السركال أفنيو، القوز ١، دبي — للتوضيح",
+      address: "المستودع ١٤، السركال أفنيو، القوز ١ — للتوضيح",
       hoursLabel: "خدمة العشاء",
       hours: [
         { day: "الثلاثاء – الخميس", time: "١٨:٠٠ – ٠٠:٠٠" },

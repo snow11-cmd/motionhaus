@@ -36,7 +36,7 @@ const copy = {
       sub: "Pick a starting point. Every price below is agreed in writing before any work begins — and if your project needs something different, I quote it clearly instead of surprising you later.",
     },
     intro:
-      "Most small businesses start with Launch at $400. Dubai clients can think of it as roughly AED 1,470. Payments are in USD, split 50% to book and 50% before launch.",
+      "Most small businesses start with Launch at $400 (roughly AED 1,470). Payments are in USD, split 50% to book and 50% before launch.",
     timelineLabel: "Timeline",
     actionPrefix: "Start with",
     groups: [
@@ -214,7 +214,7 @@ const copy = {
       sub: "اختر نقطة البداية. كل سعر أدناه يُتفق عليه كتابيًا قبل بدء أي عمل — وإن كان مشروعك يحتاج شيئًا مختلفًا، أرسل لك عرضًا واضحًا بدل المفاجآت لاحقًا.",
     },
     intro:
-      "معظم الأعمال الصغيرة تبدأ بفئة الإطلاق بـ 400$. لعملاء دبي، هذا يعادل حوالي 1,470 درهمًا. الدفع بالدولار الأمريكي، 50% لحجز الموعد و50% قبل الإطلاق.",
+      "معظم الأعمال الصغيرة تبدأ بفئة الإطلاق بـ 400$ (حوالي 1,470 درهمًا). الدفع بالدولار الأمريكي، 50% لحجز الموعد و50% قبل الإطلاق.",
     timelineLabel: "المدة",
     actionPrefix: "ابدأ بـ",
     groups: [

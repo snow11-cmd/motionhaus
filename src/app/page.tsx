@@ -190,7 +190,7 @@ const copy = {
           featured: false,
         },
       ],
-      note: "Prices in USD. 50% deposit to book, 50% before launch. Domain and hosting at cost. Dubai clients: Launch is about AED 1,470.",
+      note: "Prices in USD. 50% deposit to book, 50% before launch. Domain and hosting at cost.",
     },
     about: {
       kicker: "06 — About",
@@ -246,7 +246,7 @@ const copy = {
       body: "Send your business name, what you do and what you need. I read every message myself and reply within one working day — with honest next steps, even if I'm not the right fit.",
       note: "Prefer Instagram? DM me — I check it daily.",
       subject: "Project enquiry — tell me about your business",
-      cafes: "Running a café or restaurant in Dubai? See the café page",
+      cafes: "Running a café or restaurant? See the café page",
     },
   },
   ar: {
@@ -421,7 +421,7 @@ const copy = {
           featured: false,
         },
       ],
-      note: "الأسعار بالدولار الأمريكي. دفعة 50% للحجز و50% قبل الإطلاق. النطاق والاستضافة بسعر التكلفة. لعملاء دبي: الإطلاق حوالي 1,470 درهم.",
+      note: "الأسعار بالدولار الأمريكي. دفعة 50% للحجز و50% قبل الإطلاق. النطاق والاستضافة بسعر التكلفة.",
     },
     about: {
       kicker: "٠٦ — عني",
@@ -477,7 +477,7 @@ const copy = {
       body: "أرسل اسم عملك، وما تفعله، وما تحتاجه. أقرأ كل رسالة بنفسي وأرد خلال يوم عمل واحد — بخطوات واضحة وصادقة، حتى لو لم أكن الشخص المناسب.",
       note: "تفضّل إنستغرام؟ راسلني هناك — أتابعه يوميًا.",
       subject: "استفسار عن مشروع",
-      cafes: "تدير مقهى أو مطعمًا في دبي؟ اذهب إلى صفحة المقاهي",
+      cafes: "تدير مقهى أو مطعمًا؟ اذهب إلى صفحة المقاهي",
     },
   },
 } as const;

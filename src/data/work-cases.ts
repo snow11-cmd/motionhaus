@@ -139,7 +139,7 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
         title: "The brief",
         body: [
           "Fine-dining templates often look the same: black background, tiny centred text, and a menu you have to download. Naar needed the atmosphere of a late dinner without making guests work to find a dish or a phone number.",
-          "It also had to feel local: mezze and whole fish beside a fire-led grill, written for Dubai in Arabic and English.",
+          "It also had to feel local: mezze and whole fish beside a fire-led grill, written in Arabic and English.",
         ],
       },
       approach: {
@@ -190,7 +190,7 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
         title: "الفكرة",
         body: [
           "قوالب المطاعم الفاخرة تتشابه كثيرًا: خلفية سوداء، نص صغير في المنتصف، ومنيو عليك تنزيله. احتاجت نار أجواء عشاء متأخر دون أن تُتعب الضيف في البحث عن طبق أو رقم هاتف.",
-          "وكان لا بد أن تبدو محلية: مقبلات وسمك كامل بجانب جريل على الحطب، مكتوبة لدبي بالعربية والإنجليزية.",
+          "وكان لا بد أن تبدو محلية: مقبلات وسمك كامل بجانب جريل على الحطب، مكتوبة بالعربية والإنجليزية.",
         ],
       },
       approach: {
@@ -454,7 +454,7 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
     en: {
       headline: "Rooms that hold their quiet.",
       intro:
-        "Mada is a fictional interior design studio working between warm minimalism and everyday life in Dubai. The site behaves like a well-made portfolio: generous images, short captions, nothing shouting.",
+        "Mada is a fictional interior design studio working between warm minimalism and everyday life. The site behaves like a well-made portfolio: generous images, short captions, nothing shouting.",
       brief: {
         title: "The brief",
         body: [
@@ -489,7 +489,7 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
           },
           {
             title: "Project index",
-            body: "Three fictional Dubai spaces with numbered entries, material notes and large photography.",
+            body: "Three fictional spaces with numbered entries, material notes and large photography.",
           },
           {
             title: "Materials & approach",
@@ -505,7 +505,7 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
     ar: {
       headline: "غرفٌ تحتفظ بهدوئها.",
       intro:
-        "مدى استوديو تصميم داخلي افتراضي يعمل بين البساطة الدافئة والحياة اليومية في دبي. يتصرف الموقع كبورتفوليو مصنوع بعناية: صور سخية، تعليقات قصيرة، ولا شيء يصرخ.",
+        "مدى استوديو تصميم داخلي افتراضي يعمل بين البساطة الدافئة والحياة اليومية. يتصرف الموقع كبورتفوليو مصنوع بعناية: صور سخية، تعليقات قصيرة، ولا شيء يصرخ.",
       brief: {
         title: "الفكرة",
         body: [
@@ -540,7 +540,7 @@ export const workCases: Record<string, Record<Locale, WorkCaseCopy>> = {
           },
           {
             title: "فهرس المشاريع",
-            body: "ثلاثة مساحات افتراضية في دبي بمداخل مرقّمة وملاحظات مواد وصور كبيرة.",
+            body: "ثلاثة مساحات افتراضية بمداخل مرقّمة وملاحظات مواد وصور كبيرة.",
           },
           {
             title: "المواد والمنهج",

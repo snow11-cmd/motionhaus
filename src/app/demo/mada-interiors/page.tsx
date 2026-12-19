@@ -38,13 +38,13 @@ const copy = {
     navCta: "Start a conversation",
     logoSub: "Interiors",
     hero: {
-      kicker: "Interior design studio · Dubai",
+      kicker: "Interior design studio",
       title1: "Rooms that",
       titleEm: "hold their quiet.",
       sub: "A concept studio for warm, restrained interiors: plaster that catches the afternoon, oak that ages well, and rooms planned around the way people actually live.",
       primary: "View spaces",
       secondary: "Our approach",
-      meta: ["Residential & hospitality", "Dubai · working across the Gulf"],
+      meta: ["Residential & hospitality", "working across the Gulf"],
       tag: "Palm House · Jumeirah",
       alt: "Warm living room with an arched doorway, deep green sofa and limewashed walls",
     },
@@ -52,7 +52,7 @@ const copy = {
       "Warm minimalism",
       "Natural materials",
       "Residential & hospitality",
-      "Based in Dubai",
+      "Independent studio",
     ],
     projects: {
       kicker: "Selected spaces",
@@ -63,7 +63,7 @@ const copy = {
         {
           num: "01",
           name: "Palm House",
-          place: "Jumeirah, Dubai",
+          place: "Jumeirah",
           year: "2026",
           desc: "A family villa stripped back to plaster, oak and linen. The old formal salon became a long, low room for everyday evenings — one arch, one deep sofa, nothing asking for attention.",
           materials: ["Lime plaster", "European oak", "Washed linen"],
@@ -73,7 +73,7 @@ const copy = {
         {
           num: "02",
           name: "Courtyard Apartment",
-          place: "Al Barsha, Dubai",
+          place: "Al Barsha",
           year: "2025",
           desc: "A compact apartment reorganised around daylight. A pale corridor now borrows light from every room it passes, and a single walnut bench does the work of three pieces of furniture.",
           materials: ["Tadelakt", "Walnut", "Bouclé"],
@@ -83,7 +83,7 @@ const copy = {
         {
           num: "03",
           name: "Majlis Study",
-          place: "Al Khawaneej, Dubai",
+          place: "Al Khawaneej",
           year: "2025",
           desc: "A reading room shaped by one sculptural wall. Recessed niches hold books and objects while a low stool and clay-toned plaster keep the space grounded and unhurried.",
           materials: ["Clay plaster", "Travertine", "Jute"],
@@ -171,13 +171,13 @@ const copy = {
     navCta: "ابدأ حوارًا",
     logoSub: "للتصميم الداخلي",
     hero: {
-      kicker: "استوديو تصميم داخلي · دبي",
+      kicker: "استوديو تصميم داخلي",
       title1: "غرفٌ تحتفظ",
       titleEm: "بهدوئها.",
       sub: "استوديو افتراضي لتصميم داخلي دافئ ومتحفّظ: جص يلتقط ضوء العصر، بلوط يزداد جمالًا مع الوقت، ومساحات مخططة حول طريقة عيش الناس فعلًا.",
       primary: "شاهد المساحات",
       secondary: "منهجنا",
-      meta: ["سكني وضيافة", "دبي · نعمل في أنحاء الخليج"],
+      meta: ["سكني وضيافة", "نعمل في أنحاء الخليج"],
       tag: "بيت النخلة · جميرا",
       alt: "غرفة معيشة دافئة بمدخل مقوّس وأريكة خضراء داكنة وجدران جصية",
     },
@@ -185,7 +185,7 @@ const copy = {
       "بساطة دافئة",
       "مواد طبيعية",
       "سكني وضيافة",
-      "من دبي",
+      "استوديو مستقل",
     ],
     projects: {
       kicker: "مساحات مختارة",
@@ -196,7 +196,7 @@ const copy = {
         {
           num: "٠١",
           name: "بيت النخلة",
-          place: "جميرا، دبي",
+          place: "جميرا",
           year: "٢٠٢٦",
           desc: "فيلا عائلية جُرّدت حتى الجص والبلوط والكتان. تحوّلت الصالونات الرسمية القديمة إلى غرفة طويلة منخفضة لأمسيات كل يوم — قوس واحد، أريكة عميقة، ولا شيء يطلب الانتباه.",
           materials: ["جص جيري", "بلوط أوروبي", "كتان مغسول"],
@@ -206,7 +206,7 @@ const copy = {
         {
           num: "٠٢",
           name: "شقة الفناء",
-          place: "البرشاء، دبي",
+          place: "البرشاء",
           year: "٢٠٢٥",
           desc: "شقة صغيرة أُعيد ترتيبها حول ضوء النهار. ممر فاتح يستعير الضوء من كل غرفة يمرّ بها، ومقعد واحد من خشب الجوز يقوم بعمل ثلاث قطع أثاث.",
           materials: ["تادلاكت", "جوز", "بوكليه"],
@@ -216,7 +216,7 @@ const copy = {
         {
           num: "٠٣",
           name: "مجلس القراءة",
-          place: "الخوانيج، دبي",
+          place: "الخوانيج",
           year: "٢٠٢٥",
           desc: "غرفة قراءة يشكّلها جدار نحتي واحد. تحتضن التجاويف الكتب والأشياء، بينما يبقي المقعد المنخفض والجص الطيني المكان راسخًا وغير مستعجل.",
           materials: ["جص طيني", "ترافرتين", "خيش"],

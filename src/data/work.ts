@@ -38,8 +38,8 @@ export const workProjects: WorkProject[] = [
     year: "2026",
     name: { en: "Nahla Coffee", ar: "نهلة كوفي" },
     meta: {
-      en: "Specialty café · Dubai · Concept",
-      ar: "مقهى قهوة مختصة · دبي · نموذج",
+      en: "Specialty café · Concept",
+      ar: "مقهى قهوة مختصة · نموذج",
     },
     summary: {
       en: "A neighbourhood café with a menu that reads beautifully on a phone, plus the story, hours and location — in English and Arabic.",
@@ -55,8 +55,8 @@ export const workProjects: WorkProject[] = [
       ar: "إدارة فنية، ترتيب المحتوى، تصميم، تطوير واجهة",
     },
     sector: {
-      en: "Hospitality / Café · Al Wasl, Dubai",
-      ar: "ضيافة / مقهى · شارع الوصل، دبي",
+      en: "Hospitality / Café · Al Wasl",
+      ar: "ضيافة / مقهى · شارع الوصل",
     },
     stack: {
       en: "Next.js, TypeScript, hand-written CSS, next/image",
@@ -78,8 +78,8 @@ export const workProjects: WorkProject[] = [
     year: "2026",
     name: { en: "Naar", ar: "نار" },
     meta: {
-      en: "Wood-fired restaurant · Al Quoz, Dubai · Concept",
-      ar: "مطعم على الحطب · القوز، دبي · نموذج",
+      en: "Wood-fired restaurant · Al Quoz · Concept",
+      ar: "مطعم على الحطب · القوز · نموذج",
     },
     summary: {
       en: "A dark, confident restaurant site built around fire: a menu that reads like a reason to book, a moody room and a clear path to the table.",
@@ -95,8 +95,8 @@ export const workProjects: WorkProject[] = [
       ar: "إدارة فنية، هيكلة المنيو، تصميم، تطوير واجهة",
     },
     sector: {
-      en: "Hospitality / Restaurant · Al Quoz, Dubai",
-      ar: "ضيافة / مطعم · القوز، دبي",
+      en: "Hospitality / Restaurant · Al Quoz",
+      ar: "ضيافة / مطعم · القوز",
     },
     stack: {
       en: "Next.js, TypeScript, hand-written CSS, next/image",
@@ -159,8 +159,8 @@ export const workProjects: WorkProject[] = [
     year: "2026",
     name: { en: "Sila", ar: "صلة" },
     meta: {
-      en: "3D clothing label · Dubai · Concept",
-      ar: "علامة ملابس ثلاثية الأبعاد · دبي · نموذج",
+      en: "3D clothing label · Concept",
+      ar: "علامة ملابس ثلاثية الأبعاد · نموذج",
     },
     summary: {
       en: "A fashion label built around an interactive 3D fit room: turn a heavyweight T-shirt and relaxed trousers in several colourways, inspect seams and read the measurements, then move through the collection and fabric notes.",
@@ -176,8 +176,8 @@ export const workProjects: WorkProject[] = [
       ar: "إدارة ثلاثية الأبعاد، تطوير WebGL، إدارة فنية، تصميم، تطوير واجهة",
     },
     sector: {
-      en: "Fashion / 3D retail · Dubai",
-      ar: "أزياء / تجزئة ثلاثية الأبعاد · دبي",
+      en: "Fashion / 3D retail ",
+      ar: "أزياء / تجزئة ثلاثية الأبعاد ",
     },
     stack: {
       ar: "Next.js، TypeScript، Three.js / WebGL، هندسة مجسّمات قطع بيدويًا، CSS مكتوب يدويًا",
@@ -199,12 +199,12 @@ export const workProjects: WorkProject[] = [
     year: "2026",
     name: { en: "Mada Interiors", ar: "مدى للتصميم الداخلي" },
     meta: {
-      en: "Interior design studio · Dubai · Concept",
-      ar: "استوديو تصميم داخلي · دبي · نموذج",
+      en: "Interior design studio · Concept",
+      ar: "استوديو تصميم داخلي · نموذج",
     },
     summary: {
-      en: "A restrained, gallery-like portfolio for an interiors studio: fictional Dubai projects, a materials ethos and an enquiry path that feels like the start of a conversation.",
-      ar: "بورتفوليو هادئ يشبه صالة عرض لاستوديو تصميم داخلي: مشاريع دبي افتراضية، فلسفة مواد، ومسار استفسار يبدو كبداية حوار.",
+      en: "A restrained, gallery-like portfolio for an interiors studio: fictional projects, a materials ethos and an enquiry path that feels like the start of a conversation.",
+      ar: "بورتفوليو هادئ يشبه صالة عرض لاستوديو تصميم داخلي: مشاريع افتراضية، فلسفة مواد، ومسار استفسار يبدو كبداية حوار.",
     },
     tags: {
       en: ["Portfolio", "Project index", "Editorial layout", "Bilingual EN / AR"],
@@ -216,8 +216,8 @@ export const workProjects: WorkProject[] = [
       ar: "إدارة فنية، ترتيب المحتوى، تصميم، تطوير واجهة",
     },
     sector: {
-      en: "Interiors / Architecture · Dubai",
-      ar: "تصميم داخلي / عمارة · دبي",
+      en: "Interiors / Architecture ",
+      ar: "تصميم داخلي / عمارة ",
     },
     stack: {
       en: "Next.js, TypeScript, hand-written CSS, next/image",
@@ -239,8 +239,8 @@ export const workProjects: WorkProject[] = [
     year: "2026",
     name: { en: "Nour Clinic", ar: "نور كلينك" },
     meta: {
-      en: "Family medicine & dental · Dubai · Concept",
-      ar: "طب عائلة وأسنان · دبي · نموذج",
+      en: "Family medicine & dental · Concept",
+      ar: "طب عائلة وأسنان · نموذج",
     },
     summary: {
       en: "Calm, credible healthcare design: services, fictional doctors, visiting hours and an appointment journey that stays simple.",
@@ -256,8 +256,8 @@ export const workProjects: WorkProject[] = [
       ar: "هيكلة المحتوى، إدارة فنية، تصميم، تطوير واجهة",
     },
     sector: {
-      en: "Healthcare / Clinic · Jumeirah, Dubai",
-      ar: "رعاية صحية / عيادة · جميرا، دبي",
+      en: "Healthcare / Clinic · Jumeirah",
+      ar: "رعاية صحية / عيادة · جميرا",
     },
     stack: {
       en: "Next.js, TypeScript, hand-written CSS, next/image",
