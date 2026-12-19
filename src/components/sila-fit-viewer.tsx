@@ -510,10 +510,9 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         bumpScale: 0.35,
       });
 
-      // Real-fabric photo textures: woven cotton cropped from a garment
-      // photograph (seamless mirror tiles), swapped in once loaded so the
-      // colourways keep their true colours over real cloth grain.
-      let fabricColorTex: import("three").Texture | null = null;
+      // Real-fabric photo texture for the procedural fallback garments: woven
+      // cotton cropped from a garment photograph (seamless mirror tile), so
+      // each colourway reads true over real cloth grain.
       const fabricLoader = new THREE.TextureLoader();
       fabricLoader.load(
         "/sila-fit/fabric-color.png",
@@ -527,11 +526,6 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
           trouserFabric.map = tex;
           teeFabric.needsUpdate = true;
           trouserFabric.needsUpdate = true;
-          fabricColorTex = tex;
-          for (const m of [...glbTeeMats, ...glbTrouserMats]) {
-            m.roughnessMap = tex;
-            m.needsUpdate = true;
-          }
           disposables.push(tex);
         },
         undefined,
@@ -591,13 +585,6 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       let glbTrouserLoaded = false;
       const glbTeeMats: import("three").MeshStandardMaterial[] = [];
       const glbTrouserMats: import("three").MeshStandardMaterial[] = [];
-      const applyGlbTint = (key: "tee" | "trousers") => {
-        const hex = key === "tee" ? teeColorRef.current : trouserColorRef.current;
-        for (const mat of key === "tee" ? glbTeeMats : glbTrouserMats) {
-          mat.color.set(hex);
-        }
-      };
-
       // View staging.
       const teeHome = new THREE.Vector3(0, 0.16, 0);
       const trouserHome = new THREE.Vector3(0, -0.08, 0);
@@ -627,10 +614,88 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       };
       applyView("tee");
 
-      // Photoreal scanned garments (CC0 GLBs with embedded PBR textures).
-      // They swap in over the procedural fallback once loaded and can be
-      // re-tinted per colourway; the trousers map is luminance-remapped so
-      // every colourway reads true over its shading and stitching.
+      // Photoreal scanned garments (CC0 GLBs). The scans arrive as watertight
+      // meshes with baked textures: the trousers are sealed shut and the tee's
+      // lining goes unshaded. We re-open them into real cloth shells — caps
+      // removed, lining added, interior sunk into shadow — and tint a neutral
+      // weave so every colourway reads true instead of the noisy scan maps.
+      const weaveCanvas = document.createElement("canvas");
+      weaveCanvas.width = 256;
+      weaveCanvas.height = 256;
+      const weaveCtx = weaveCanvas.getContext("2d");
+      if (weaveCtx) {
+        weaveCtx.fillStyle = "#fbfaf7";
+        weaveCtx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 2) {
+          weaveCtx.fillStyle =
+            y % 4 === 0 ? "rgba(48,38,28,0.04)" : "rgba(255,255,255,0.045)";
+          weaveCtx.fillRect(0, y, 256, 1);
+        }
+        for (let x = 0; x < 256; x += 2) {
+          weaveCtx.fillStyle =
+            x % 4 === 0 ? "rgba(48,38,28,0.032)" : "rgba(255,255,255,0.04)";
+          weaveCtx.fillRect(x, 0, 1, 256);
+        }
+        let seed = 48271;
+        const rnd = () => {
+          seed = (seed * 16807) % 2147483647;
+          return seed / 2147483647;
+        };
+        for (let i = 0; i < 170; i += 1) {
+          const px = rnd() * 256;
+          const py = rnd() * 256;
+          const len = 5 + rnd() * 24;
+          weaveCtx.fillStyle =
+            rnd() > 0.45
+              ? "rgba(92,78,62,0.055)"
+              : "rgba(255,255,255,0.085)";
+          if (i % 2 === 0) weaveCtx.fillRect(px, py, len, 1);
+          else weaveCtx.fillRect(px, py, 1, len);
+        }
+        for (let i = 0; i < 14; i += 1) {
+          const px = rnd() * 256;
+          const py = rnd() * 256;
+          const w = 6 + rnd() * 10;
+          const streak = weaveCtx.createLinearGradient(px, 0, px + w, 0);
+          streak.addColorStop(0, "rgba(0,0,0,0)");
+          streak.addColorStop(0.5, "rgba(110,96,78,0.045)");
+          streak.addColorStop(1, "rgba(0,0,0,0)");
+          weaveCtx.fillStyle = streak;
+          weaveCtx.fillRect(px, py, w, 12 + rnd() * 24);
+        }
+      }
+      const weaveTex = new THREE.CanvasTexture(weaveCanvas);
+      weaveTex.wrapS = THREE.RepeatWrapping;
+      weaveTex.wrapT = THREE.RepeatWrapping;
+      weaveTex.repeat.set(5, 5);
+      weaveTex.colorSpace = THREE.SRGBColorSpace;
+      weaveTex.anisotropy = 4;
+      disposables.push(weaveTex);
+
+      const glbTeeInner = new THREE.MeshStandardMaterial({
+        color: 0x1c1c1f,
+        roughness: 1,
+        metalness: 0,
+        map: weaveTex,
+      });
+      const glbTrouserInner = new THREE.MeshStandardMaterial({
+        color: 0x1c1c1f,
+        roughness: 1,
+        metalness: 0,
+        map: weaveTex,
+      });
+      disposables.push(glbTeeInner, glbTrouserInner);
+
+      const applyGlbTint = (key: "tee" | "trousers") => {
+        const hex = key === "tee" ? teeColorRef.current : trouserColorRef.current;
+        for (const mat of key === "tee" ? glbTeeMats : glbTrouserMats) {
+          mat.color.set(hex);
+        }
+        (key === "tee" ? glbTeeInner : glbTrouserInner).color
+          .set(hex)
+          .multiplyScalar(0.16);
+      };
+
       const normalizeGlb = (obj: import("three").Object3D, targetH: number) => {
         const box = new THREE.Box3().setFromObject(obj);
         const size = box.getSize(new THREE.Vector3());
@@ -642,64 +707,310 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
         wrap.add(obj);
         return wrap;
       };
-      const remapTrouserMap = (obj: import("three").Object3D) => {
-        obj.traverse((child) => {
-          if (!(child instanceof THREE.Mesh)) return;
-          const mat = child.material;
-          if (!(mat instanceof THREE.MeshStandardMaterial) || !mat.map) return;
-          const src = mat.map.image as HTMLCanvasElement | HTMLImageElement | undefined;
-          if (!src || !src.width) return;
-          const canvas = document.createElement("canvas");
-          canvas.width = src.width;
-          canvas.height = src.height;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return;
-          ctx.filter = "blur(4px)";
-          ctx.drawImage(src, 0, 0);
-          ctx.filter = "none";
-          const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          for (let i = 0; i < data.data.length; i += 4) {
-            const lum =
-              data.data[i] * 0.299 + data.data[i + 1] * 0.587 + data.data[i + 2] * 0.114;
-            const shade = Math.min(1, Math.max(0, (lum - 4) / 85));
-            const v = 158 + shade * 37;
-            data.data[i] = v;
-            data.data[i + 1] = v;
-            data.data[i + 2] = v;
-          }
-          ctx.putImageData(data, 0, 0);
-          const tex = new THREE.CanvasTexture(canvas);
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = 4;
-          mat.map = tex;
-          mat.needsUpdate = true;
-          disposables.push(tex);
-        });
+
+      // Scanned materials keep only the cloth silhouette; their maps are
+      // replaced with the neutral weave so the chosen hex stays accurate.
+      const configureOuterMaterial = (
+        m: import("three").MeshStandardMaterial,
+        isTee: boolean,
+      ) => {
+        m.color.set(0xffffff);
+        m.map = weaveTex;
+        m.normalMap = null;
+        m.roughnessMap = null;
+        m.metalnessMap = null;
+        m.aoMap = null;
+        m.emissiveMap = null;
+        m.metalness = 0;
+        m.roughness = isTee ? 0.86 : 0.9;
+        m.envMapIntensity = 0.55;
+        m.side = THREE.FrontSide;
+        m.needsUpdate = true;
       };
-      const swapInGlb = (key: "tee" | "trousers", obj: import("three").Object3D) => {
+
+      // The tee is already a double-walled shell: split its walls so the
+      // outward cloth keeps the colourway and the lining falls into shadow.
+      const splitTeeShell = (geom: import("three").BufferGeometry) => {
+        const posAttr = geom.getAttribute("position");
+        const norAttr = geom.getAttribute("normal");
+        if (!posAttr || !norAttr) return false;
+        const src = geom.index
+          ? Array.from(geom.index.array)
+          : Array.from({ length: posAttr.count }, (_, i) => i);
+        const outerIdx: number[] = [];
+        const innerIdx: number[] = [];
+        for (let i = 0; i + 2 < src.length; i += 3) {
+          const a = src[i];
+          const b = src[i + 1];
+          const c = src[i + 2];
+          const cx = (posAttr.getX(a) + posAttr.getX(b) + posAttr.getX(c)) / 3;
+          const cy = (posAttr.getY(a) + posAttr.getY(b) + posAttr.getY(c)) / 3;
+          const cz = (posAttr.getZ(a) + posAttr.getZ(b) + posAttr.getZ(c)) / 3;
+          const nx = (norAttr.getX(a) + norAttr.getX(b) + norAttr.getX(c)) / 3;
+          const ny = (norAttr.getY(a) + norAttr.getY(b) + norAttr.getY(c)) / 3;
+          const nz = (norAttr.getZ(a) + norAttr.getZ(b) + norAttr.getZ(c)) / 3;
+          const radial =
+            Math.abs(cx) > 0.52
+              ? ny * (cy - 0.28) + nz * cz
+              : nx * cx + nz * cz;
+          if (radial < 0) innerIdx.push(a, b, c);
+          else outerIdx.push(a, b, c);
+        }
+        if (!outerIdx.length || !innerIdx.length) return false;
+        geom.setIndex([...outerIdx, ...innerIdx]);
+        geom.clearGroups();
+        geom.addGroup(0, outerIdx.length, 0);
+        geom.addGroup(outerIdx.length, innerIdx.length, 1);
+        return true;
+      };
+
+      // The trousers scan is a sealed single wall (flat caps across the waist
+      // and both hems, which made it read like a statue). Cut the caps away,
+      // mirror the cloth into a lining set inward, and bridge the openings
+      // with a hem rim so the garment is genuinely hollow.
+      const buildTrouserShell = (
+        geom: import("three").BufferGeometry,
+        thickness: number,
+      ) => {
+        const posAttr = geom.getAttribute("position");
+        const norAttr = geom.getAttribute("normal");
+        const uvAttr = geom.getAttribute("uv");
+        if (!posAttr || !norAttr || !uvAttr) return null;
+        const src = geom.index
+          ? Array.from(geom.index.array)
+          : Array.from({ length: posAttr.count }, (_, i) => i);
+        const kept: [number, number, number][] = [];
+        for (let i = 0; i + 2 < src.length; i += 3) {
+          const a = src[i];
+          const b = src[i + 1];
+          const c = src[i + 2];
+          const ax = posAttr.getX(a);
+          const ay = posAttr.getY(a);
+          const az = posAttr.getZ(a);
+          const bx = posAttr.getX(b);
+          const by = posAttr.getY(b);
+          const bz = posAttr.getZ(b);
+          const cx = posAttr.getX(c);
+          const cy = posAttr.getY(c);
+          const cz = posAttr.getZ(c);
+          const my = (ay + by + cy) / 3;
+          const e1x = bx - ax;
+          const e1y = by - ay;
+          const e1z = bz - az;
+          const e2x = cx - ax;
+          const e2y = cy - ay;
+          const e2z = cz - az;
+          let fnx = e1y * e2z - e1z * e2y;
+          let fny = e1z * e2x - e1x * e2z;
+          let fnz = e1x * e2y - e1y * e2x;
+          const vnx = norAttr.getX(a) + norAttr.getX(b) + norAttr.getX(c);
+          const vny = norAttr.getY(a) + norAttr.getY(b) + norAttr.getY(c);
+          const vnz = norAttr.getZ(a) + norAttr.getZ(b) + norAttr.getZ(c);
+          if (fnx * vnx + fny * vny + fnz * vnz < 0) {
+            fnx = -fnx;
+            fny = -fny;
+            fnz = -fnz;
+          }
+          const fl = Math.hypot(fnx, fny, fnz) || 1;
+          const ny = fny / fl;
+          const cap = (my > 0.925 && ny > 0.4) || (my < -0.925 && ny < -0.4);
+          if (!cap) kept.push([a, b, c]);
+        }
+        if (!kept.length) return null;
+
+        const outPos: number[] = [];
+        const outNor: number[] = [];
+        const outUv: number[] = [];
+        const inPos: number[] = [];
+        const inNor: number[] = [];
+        const inUv: number[] = [];
+        for (const [a, b, c] of kept) {
+          for (const vi of [a, b, c]) {
+            outPos.push(posAttr.getX(vi), posAttr.getY(vi), posAttr.getZ(vi));
+            outNor.push(norAttr.getX(vi), norAttr.getY(vi), norAttr.getZ(vi));
+            outUv.push(uvAttr.getX(vi), uvAttr.getY(vi));
+          }
+          for (const vi of [a, c, b]) {
+            const px = posAttr.getX(vi);
+            const py = posAttr.getY(vi);
+            const pz = posAttr.getZ(vi);
+            const nx = norAttr.getX(vi);
+            const ny = norAttr.getY(vi);
+            const nz = norAttr.getZ(vi);
+            inPos.push(
+              px - nx * thickness,
+              py - ny * thickness,
+              pz - nz * thickness,
+            );
+            inNor.push(-nx, -ny, -nz);
+            inUv.push(uvAttr.getX(vi), uvAttr.getY(vi));
+          }
+        }
+
+        // Weld by position (the scan splits vertices along UV seams) to find
+        // the three opening loops left behind by the removed caps.
+        const weldIds = new Int32Array(posAttr.count);
+        const weldMap = new Map<string, number>();
+        let weldCount = 0;
+        for (let i = 0; i < posAttr.count; i += 1) {
+          const key = `${Math.round(posAttr.getX(i) * 1e4)}_${Math.round(
+            posAttr.getY(i) * 1e4,
+          )}_${Math.round(posAttr.getZ(i) * 1e4)}`;
+          let id = weldMap.get(key);
+          if (id === undefined) {
+            id = weldCount;
+            weldCount += 1;
+            weldMap.set(key, id);
+          }
+          weldIds[i] = id;
+        }
+        const edgeInfo = new Map<
+          string,
+          { count: number; a: number; b: number }
+        >();
+        for (const [a, b, c] of kept) {
+          const pairs: [number, number][] = [
+            [a, b],
+            [b, c],
+            [c, a],
+          ];
+          for (const [u, v] of pairs) {
+            const wu = weldIds[u];
+            const wv = weldIds[v];
+            const key = wu < wv ? `${wu}_${wv}` : `${wv}_${wu}`;
+            const found = edgeInfo.get(key);
+            if (found) found.count += 1;
+            else edgeInfo.set(key, { count: 1, a: u, b: v });
+          }
+        }
+
+        const innerPoint = (vi: number): [number, number, number] => [
+          posAttr.getX(vi) - norAttr.getX(vi) * thickness,
+          posAttr.getY(vi) - norAttr.getY(vi) * thickness,
+          posAttr.getZ(vi) - norAttr.getZ(vi) * thickness,
+        ];
+        const rimPos: number[] = [];
+        const rimNor: number[] = [];
+        const rimUv: number[] = [];
+        for (const edge of edgeInfo.values()) {
+          if (edge.count !== 1) continue;
+          const { a, b } = edge;
+          const pa: [number, number, number] = [
+            posAttr.getX(a),
+            posAttr.getY(a),
+            posAttr.getZ(a),
+          ];
+          const pb: [number, number, number] = [
+            posAttr.getX(b),
+            posAttr.getY(b),
+            posAttr.getZ(b),
+          ];
+          const ia = innerPoint(a);
+          const ib = innerPoint(b);
+          const ua: [number, number] = [uvAttr.getX(a), uvAttr.getY(a)];
+          const ub: [number, number] = [uvAttr.getX(b), uvAttr.getY(b)];
+          const desiredY = (pa[1] + pb[1]) / 2 > 0 ? 1 : -1;
+          const tris: { p: [number, number, number]; uv: [number, number] }[][] =
+            [
+              [
+                { p: pb, uv: ub },
+                { p: pa, uv: ua },
+                { p: ia, uv: ua },
+              ],
+              [
+                { p: pb, uv: ub },
+                { p: ia, uv: ua },
+                { p: ib, uv: ub },
+              ],
+            ];
+          for (const tri of tris) {
+            let verts = tri;
+            const q0 = verts[0].p;
+            const q1 = verts[1].p;
+            const q2 = verts[2].p;
+            const e1x = q1[0] - q0[0];
+            const e1y = q1[1] - q0[1];
+            const e1z = q1[2] - q0[2];
+            const e2x = q2[0] - q0[0];
+            const e2y = q2[1] - q0[1];
+            const e2z = q2[2] - q0[2];
+            let nx = e1y * e2z - e1z * e2y;
+            let ny = e1z * e2x - e1x * e2z;
+            let nz = e1x * e2y - e1y * e2x;
+            const nl = Math.hypot(nx, ny, nz) || 1;
+            nx /= nl;
+            ny /= nl;
+            nz /= nl;
+            if (ny * desiredY < 0) {
+              verts = [verts[0], verts[2], verts[1]];
+              nx = -nx;
+              ny = -ny;
+              nz = -nz;
+            }
+            for (const v of verts) {
+              rimPos.push(v.p[0], v.p[1], v.p[2]);
+              rimNor.push(nx, ny, nz);
+              rimUv.push(v.uv[0], v.uv[1]);
+            }
+          }
+        }
+
+        const shell = new THREE.BufferGeometry();
+        shell.setAttribute(
+          "position",
+          new THREE.Float32BufferAttribute([...outPos, ...inPos, ...rimPos], 3),
+        );
+        shell.setAttribute(
+          "normal",
+          new THREE.Float32BufferAttribute([...outNor, ...inNor, ...rimNor], 3),
+        );
+        shell.setAttribute(
+          "uv",
+          new THREE.Float32BufferAttribute([...outUv, ...inUv, ...rimUv], 2),
+        );
+        const outerCount = outPos.length / 3;
+        const innerCount = inPos.length / 3;
+        const rimCount = rimPos.length / 3;
+        shell.addGroup(0, outerCount, 0);
+        shell.addGroup(outerCount, innerCount, 1);
+        shell.addGroup(outerCount + innerCount, rimCount, 0);
+        shell.computeBoundingBox();
+        shell.computeBoundingSphere();
+        return shell;
+      };
+
+      const swapInGlb = (
+        key: "tee" | "trousers",
+        obj: import("three").Object3D,
+      ) => {
         const isTee = key === "tee";
         const wrap = normalizeGlb(obj, isTee ? 2.35 : 3.44);
         wrap.visible = false;
         turntable.add(wrap);
         const mats: import("three").MeshStandardMaterial[] = [];
+        const innerMat = isTee ? glbTeeInner : glbTrouserInner;
         obj.traverse((child) => {
-          if (child instanceof THREE.Mesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
-            const m = child.material;
-            if (m instanceof THREE.MeshStandardMaterial && !mats.includes(m)) {
-              mats.push(m);
+          if (!(child instanceof THREE.Mesh)) return;
+          child.castShadow = true;
+          child.receiveShadow = true;
+          const source = child.material;
+          if (!(source instanceof THREE.MeshStandardMaterial)) return;
+          if (!mats.includes(source)) mats.push(source);
+          configureOuterMaterial(source, isTee);
+          const geom = child.geometry as import("three").BufferGeometry;
+          if (isTee) {
+            if (splitTeeShell(geom)) child.material = [source, innerMat];
+          } else {
+            const shell = buildTrouserShell(geom, 0.018);
+            if (shell) {
+              geom.dispose();
+              child.geometry = shell;
+              child.material = [source, innerMat];
+              disposables.push(shell);
             }
           }
         });
-        for (const m of mats) {
-          m.metalness = 0;
-          m.envMapIntensity = 0.5;
-          m.roughness = isTee ? 0.92 : 0.95;
-          if (fabricColorTex) m.roughnessMap = fabricColorTex;
-          m.normalScale?.set(isTee ? 1.15 : 1.3, isTee ? 1.15 : 1.3);
-          m.needsUpdate = true;
-        }
+        disposables.push(...mats);
         if (isTee) {
           glbTeeWrap = wrap;
           glbTeeLoaded = true;
@@ -736,9 +1047,7 @@ export function SilaFitViewer({ tee, trousers, labels }: SilaFitViewerProps) {
       gltfLoader.load(
         "/sila-fit/trousers.glb",
         (gltf) => {
-          if (disposed) return;
-          remapTrouserMap(gltf.scene);
-          swapInGlb("trousers", gltf.scene);
+          if (!disposed) swapInGlb("trousers", gltf.scene);
         },
         undefined,
         () => undefined,
